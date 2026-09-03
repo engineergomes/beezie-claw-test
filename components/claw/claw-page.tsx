@@ -1,8 +1,27 @@
 'use client'
 import { useQuery } from '@tanstack/react-query'
 import { machinesOptions } from '@/lib/api'
+import { useClawStore } from '@/lib/store'
+import { MachineHero } from './machine-hero'
+import { MachinePanel } from './machine-panel'
+import { MobileActionBar } from './mobile-action-bar'
+
+export function useCurrentMachine() {
+  const machineId = useClawStore((s) => s.machineId)
+  const { data } = useQuery(machinesOptions)
+  return data?.find((m) => m.id === machineId) ?? data?.[0]
+}
 
 export function ClawPage() {
-  const { data: machines } = useQuery(machinesOptions)
-  return <pre className="p-6 text-xs">{JSON.stringify(machines?.map((m) => m.name), null, 2)}</pre>
+  const machine = useCurrentMachine()
+  if (!machine) return null
+  return (
+    <main className="mx-auto max-w-[1440px] px-4 pb-28 md:px-12 md:pb-12">
+      <section className="grid gap-4 md:grid-cols-[560px_1fr] md:gap-6">
+        <MachineHero machine={machine} />
+        <MachinePanel machine={machine} />
+      </section>
+      <MobileActionBar machine={machine} />
+    </main>
+  )
 }
