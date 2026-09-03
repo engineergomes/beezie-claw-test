@@ -5,6 +5,8 @@ import { useClawStore } from '@/lib/store'
 import { MachineHero } from './machine-hero'
 import { MachinePanel } from './machine-panel'
 import { MobileActionBar } from './mobile-action-bar'
+import { RecentPulls } from './recent-pulls'
+import { TopItems } from './top-items'
 
 export function useCurrentMachine() {
   const machineId = useClawStore((s) => s.machineId)
@@ -20,6 +22,10 @@ export function ClawPage() {
       <section className="grid gap-4 md:grid-cols-[560px_1fr] md:gap-6">
         <MachineHero machine={machine} />
         <MachinePanel machine={machine} />
+      </section>
+      <section className="mt-4 grid gap-4 md:mt-6 md:grid-cols-2 md:gap-6">
+        <TopItems />
+        <RecentPulls />
       </section>
       <MobileActionBar machine={machine} />
     </main>
