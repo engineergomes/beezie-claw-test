@@ -1,5 +1,6 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
 import { ClawPage } from '@/components/claw/claw-page'
+import { Header } from '@/components/header'
 import { machinesOptions, recentPullsOptions, topItemsOptions, walletOptions } from '@/lib/api'
 import { getMachines, getRecentPulls, getTopItems, getWallet } from '@/lib/mock-data'
 import { getQueryClient } from '@/lib/query-client'
@@ -17,6 +18,7 @@ export default async function Page() {
   ])
   return (
     <HydrationBoundary state={dehydrate(qc)}>
+      <Header />
       <ClawPage />
     </HydrationBoundary>
   )
