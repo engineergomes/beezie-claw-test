@@ -4,9 +4,9 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { postSwap, recentPullsOptions } from '@/lib/api'
+import { postSwap, recentPullsOptions, walletOptions } from '@/lib/api'
 import { useClawStore } from '@/lib/store'
-import type { Item, Pull } from '@/lib/types'
+import type { Item, Pull, Wallet } from '@/lib/types'
 import { RevealMulti } from './reveal-multi'
 import { RevealSingle } from './reveal-single'
 
@@ -26,6 +26,7 @@ export function useFinishReveal() {
       if (swapIds.length) {
         const r = await swap.mutateAsync({ pullId: pull.pullId, itemIds: swapIds })
         toast.success('Swap success', { description: `Credited ${r.credited.toLocaleString('en-US')} to your wallet.` })
+        qc.setQueryData<Wallet>(walletOptions.queryKey, (w) => w && { ...w, beezie: w.beezie + r.credited })
       }
       qc.setQueryData<Pull[]>(recentPullsOptions.queryKey, (prev = []) => [
         ...items.map((item, i) => ({ id: `${pull.pullId}-${i}`, item, user: 'You', price: item.swapValue, at: new Date().toISOString() })),

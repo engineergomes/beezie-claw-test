@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { ChevronDown } from 'lucide-react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { postPromo } from '@/lib/api'
@@ -15,6 +16,7 @@ export function PromoCode() {
   const apply = useMutation({
     mutationFn: postPromo,
     onSuccess: (r) => setPromo(r.valid ? { code: r.code, discount: r.discount } : null),
+    onError: () => toast.error('Could not apply code', { description: 'Please try again.' }),
   })
   const invalid = apply.data && !apply.data.valid
 

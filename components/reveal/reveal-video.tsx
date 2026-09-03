@@ -12,7 +12,7 @@ export function RevealVideo() {
   useEffect(() => {
     const v = ref.current
     if (!v) return
-    if (active) { v.currentTime = 0; v.play().catch(showReveal) } else { v.pause() }
+    if (active) { v.currentTime = 0; v.play().catch(showReveal); v.focus() } else { v.pause() }
   }, [active, showReveal])
 
   return (
@@ -24,6 +24,8 @@ export function RevealVideo() {
       poster="/images/reveal-poster.webp"
       onEnded={showReveal}
       onClick={showReveal}
+      tabIndex={active ? 0 : -1}
+      onKeyDown={(e) => { if (e.key === 'Escape' || e.key === 'Enter') showReveal() }}
       aria-hidden={!active}
       className={`fixed inset-0 z-50 size-full cursor-pointer bg-black object-cover ${active ? '' : 'hidden'}`}
     >

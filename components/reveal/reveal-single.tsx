@@ -8,7 +8,7 @@ type Props = { item: Item; busy: boolean; onFinish: (items: Item[], swapIds?: st
 
 export function RevealSingle({ item, busy, onFinish }: Props) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-8 overflow-y-auto p-6 md:flex-row md:gap-16 md:p-16">
+    <div className="flex flex-1 flex-col items-center justify-center gap-8 overflow-y-auto p-6 pt-14 md:flex-row md:gap-16 md:p-16">
       <div className="w-full max-w-[320px] md:max-w-[650px]">
         <ItemImage item={item} sizes="(min-width: 768px) 650px, 320px" priority />
       </div>

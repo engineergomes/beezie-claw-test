@@ -57,9 +57,10 @@ export function getTopItems(): Item[] {
 
 export function getRecentPulls(): Pull[] {
   const users = ['Lebnani', 'kaito', 'mira.eth', 'slabking', 'noor', 'tj']
-  return users.map((user, i) => ({
-    id: `pull-${i}`, item: ITEMS[(i + 8) % ITEMS.length], user, price: 100, at: new Date(Date.now() - i * 60_000).toISOString(),
-  }))
+  return users.map((user, i) => {
+    const item = ITEMS[(i + 8) % ITEMS.length]
+    return { id: `pull-${i}`, item, user, price: item.swapValue, at: new Date(Date.now() - i * 60_000).toISOString() }
+  })
 }
 
 export function getWallet(): Wallet {

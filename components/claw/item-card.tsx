@@ -9,7 +9,7 @@ const FMV_COLOR: Record<Rarity, string> = {
 export function ItemImage({ item, sizes, priority }: { item: Item; sizes: string; priority?: boolean }) {
   return (
     <div className="relative aspect-square overflow-hidden rounded-lg bg-white">
-      <Image src={item.image} alt={item.name} fill sizes={sizes} priority={priority} className="object-contain p-4" />
+      <Image src={item.image} alt="" fill sizes={sizes} priority={priority} className="object-contain p-4" />
     </div>
   )
 }

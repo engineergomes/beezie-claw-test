@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 
+// Floors at "0 min 00 sec" once expired; expiry has no further effect in this mock.
 const fmt = (ms: number) => {
   const s = Math.max(0, Math.floor(ms / 1000))
   return `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} sec`

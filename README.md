@@ -4,12 +4,15 @@ Claw pull + reveal experience from the Figma spec. Next.js 16 App Router, Tailwi
 
 ## Run
 
+```bash
 pnpm install
 pnpm dev        # http://localhost:3000
 pnpm test       # vitest
 pnpm lint
 pnpm typecheck
 pnpm build
+pnpm start      # after build
+```
 
 ## Notes
 
