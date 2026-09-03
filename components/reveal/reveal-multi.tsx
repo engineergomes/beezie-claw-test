@@ -8,9 +8,9 @@ import { useClawStore } from '@/lib/store'
 import type { Item } from '@/lib/types'
 import { useCountdown } from './use-countdown'
 
-type Props = { items: Item[]; expiresAt: string; onFinish: (items: Item[], swapIds?: string[]) => void }
+type Props = { items: Item[]; expiresAt: string; busy: boolean; onFinish: (items: Item[], swapIds?: string[]) => void }
 
-export function RevealMulti({ items, expiresAt, onFinish }: Props) {
+export function RevealMulti({ items, expiresAt, busy, onFinish }: Props) {
   const selected = useClawStore((s) => s.selected)
   const toggle = useClawStore((s) => s.toggleSelect)
   const selectAll = useClawStore((s) => s.selectAll)
@@ -50,7 +50,7 @@ export function RevealMulti({ items, expiresAt, onFinish }: Props) {
           <Button variant="ghost" onClick={() => (allSelected ? clear() : selectAll(items.map((i) => i.id)))}>
             {allSelected ? 'Clear all' : 'Select all'}
           </Button>
-          <Button size="lg" className="h-11 flex-1 font-semibold md:w-72" disabled={!selected.length} onClick={() => onFinish(items, selected)}>
+          <Button size="lg" className="h-11 flex-1 font-semibold md:w-72" disabled={!selected.length || busy} onClick={() => onFinish(items, selected)}>
             Swap{selected.length ? ` ${selected.length} for ${usd(total)}` : ''}
           </Button>
           <TooltipProvider>

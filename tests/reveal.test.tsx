@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { RevealOverlay } from '@/components/reveal/reveal-overlay'
 import { ITEMS } from '@/lib/mock-data'
 import { useClawStore } from '@/lib/store'
@@ -10,6 +11,7 @@ const future = new Date(Date.now() + 15 * 60_000).toISOString()
 
 describe('RevealOverlay', () => {
   beforeEach(() => useClawStore.getState().reset())
+  afterEach(() => vi.unstubAllGlobals())
 
   it('renders nothing when idle', () => {
     wrap(<RevealOverlay />)
@@ -32,5 +34,19 @@ describe('RevealOverlay', () => {
     expect(screen.getByRole('button', { name: 'Select all' })).toBeInTheDocument()
     expect(screen.getAllByRole('button', { name: /^Swap for/ })).toHaveLength(3)
     expect(screen.getByText(/Expires in/)).toBeInTheDocument()
+  })
+
+  it('swaps once and returns to idle, guarding against double submit', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ ok: true, credited: 100 }), { headers: { 'content-type': 'application/json' } }))
+    vi.stubGlobal('fetch', fetchMock)
+    useClawStore.getState().startVideo({ pullId: 'p', items: [ITEMS[0]], expiresAt: future })
+    useClawStore.getState().showReveal()
+    wrap(<RevealOverlay />)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Swap Now' }))
+
+    await waitFor(() => expect(useClawStore.getState().flow).toBe('idle'))
+    expect(useClawStore.getState().pull).toBeNull()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 })

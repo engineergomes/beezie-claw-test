@@ -2,6 +2,7 @@
 import { Dialog } from 'radix-ui'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { X } from 'lucide-react'
+import { useState } from 'react'
 import { toast } from 'sonner'
 import { postSwap, recentPullsOptions } from '@/lib/api'
 import { useClawStore } from '@/lib/store'
@@ -14,31 +15,41 @@ export function useFinishReveal() {
   const pull = useClawStore((s) => s.pull)
   const reset = useClawStore((s) => s.reset)
   const swap = useMutation({ mutationFn: postSwap })
+  const [busy, setBusy] = useState(false)
 
-  return async (items: Item[], swapIds: string[] = []) => {
-    if (!pull) return
-    if (swapIds.length) {
-      const r = await swap.mutateAsync({ pullId: pull.pullId, itemIds: swapIds })
-      toast.success('Swap success', { description: `Credited ${r.credited.toLocaleString('en-US')} to your wallet.` })
+  const finish = async (items: Item[], swapIds: string[] = []) => {
+    if (!pull || busy) return
+    setBusy(true)
+    try {
+      if (swapIds.length) {
+        const r = await swap.mutateAsync({ pullId: pull.pullId, itemIds: swapIds })
+        toast.success('Swap success', { description: `Credited ${r.credited.toLocaleString('en-US')} to your wallet.` })
+      }
+      qc.setQueryData<Pull[]>(recentPullsOptions.queryKey, (prev = []) => [
+        ...items.map((item, i) => ({ id: `${pull.pullId}-${i}`, item, user: 'You', price: item.swapValue, at: new Date().toISOString() })),
+        ...prev,
+      ])
+      reset()
+    } catch {
+      toast.error('Swap failed', { description: 'Please try again.' })
+    } finally {
+      setBusy(false)
     }
-    qc.setQueryData<Pull[]>(recentPullsOptions.queryKey, (prev = []) => [
-      ...items.map((item, i) => ({ id: `${pull.pullId}-${i}`, item, user: 'You', price: item.swapValue, at: new Date().toISOString() })),
-      ...prev,
-    ])
-    reset()
   }
+
+  return { finish, busy }
 }
 
 export function RevealOverlay() {
   const flow = useClawStore((s) => s.flow)
   const pull = useClawStore((s) => s.pull)
-  const finish = useFinishReveal()
+  const { finish, busy } = useFinishReveal()
   const open = flow === 'reveal' && !!pull
   if (!open) return null
   const items = pull.items
 
   return (
-    <Dialog.Root open onOpenChange={(o) => !o && finish(items)}>
+    <Dialog.Root open onOpenChange={(o) => { if (!o) void finish(items) }}>
       <Dialog.Portal>
         <Dialog.Content className="fixed inset-0 z-50 flex flex-col bg-background outline-none md:inset-4 md:rounded-2xl md:border md:border-border">
           <Dialog.Title className="sr-only">Your pull</Dialog.Title>
@@ -46,7 +57,7 @@ export function RevealOverlay() {
           <Dialog.Close aria-label="Close" className="absolute top-4 right-4 z-10 rounded-md p-1 text-muted-foreground hover:text-foreground">
             <X className="size-5" />
           </Dialog.Close>
-          {items.length === 1 ? <RevealSingle item={items[0]} onFinish={finish} /> : <RevealMulti items={items} expiresAt={pull.expiresAt} onFinish={finish} />}
+          {items.length === 1 ? <RevealSingle item={items[0]} busy={busy} onFinish={finish} /> : <RevealMulti items={items} expiresAt={pull.expiresAt} busy={busy} onFinish={finish} />}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
