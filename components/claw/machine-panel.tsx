@@ -30,7 +30,7 @@ export function MachinePanel({ machine }: { machine: Machine }) {
           {restocking ? 'Restocking soon' : 'Start Now'}
         </Button>
       </div>
-      <PromoCode />
+      <PromoCode key={machine.id} />
       <hr className="border-border" />
       <OddsGrid odds={machine.odds} avgValue={machine.avgValue} />
       <MachineSwitcher machines={machines} currentId={machine.id} />

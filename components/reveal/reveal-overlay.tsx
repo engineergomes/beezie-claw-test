@@ -2,7 +2,7 @@
 import { Dialog } from 'radix-ui'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { X } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { postSwap, recentPullsOptions } from '@/lib/api'
 import { useClawStore } from '@/lib/store'
@@ -16,9 +16,11 @@ export function useFinishReveal() {
   const reset = useClawStore((s) => s.reset)
   const swap = useMutation({ mutationFn: postSwap })
   const [busy, setBusy] = useState(false)
+  const busyRef = useRef(false)
 
   const finish = async (items: Item[], swapIds: string[] = []) => {
-    if (!pull || busy) return
+    if (!pull || busyRef.current) return
+    busyRef.current = true
     setBusy(true)
     try {
       if (swapIds.length) {
@@ -33,6 +35,7 @@ export function useFinishReveal() {
     } catch {
       toast.error('Swap failed', { description: 'Please try again.' })
     } finally {
+      busyRef.current = false
       setBusy(false)
     }
   }
