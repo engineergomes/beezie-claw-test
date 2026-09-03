@@ -2,6 +2,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { machinesOptions } from '@/lib/api'
 import { useClawStore } from '@/lib/store'
+import { PaymentModal } from '@/components/payment/payment-modal'
 import { MachineHero } from './machine-hero'
 import { MachinePanel } from './machine-panel'
 import { MobileActionBar } from './mobile-action-bar'
@@ -28,6 +29,7 @@ export function ClawPage() {
         <RecentPulls />
       </section>
       <MobileActionBar machine={machine} />
+      <PaymentModal machine={machine} />
     </main>
   )
 }
