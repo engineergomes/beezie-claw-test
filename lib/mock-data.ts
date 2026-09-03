@@ -1,25 +1,33 @@
-import type { Item, Machine, Pull, PullResult, PromoResult, Wallet } from './types'
+import type { Item, Machine, Pull, PullResult, PromoResult, Rarity, Wallet } from './types'
 
-const card = (id: string, name: string, file: string, fmv: number, rarity: Item['rarity'], swapValue: number): Item => ({
-  id, name, image: `/images/cards/${file}.webp`, fmv, rarity, swapValue,
+export function rarityFor(fmv: number): Rarity {
+  if (fmv >= 8001) return 'ultra-rare'
+  if (fmv >= 5001) return 'rare'
+  if (fmv >= 1501) return 'uncommon'
+  if (fmv >= 501) return 'common'
+  return 'base'
+}
+
+const card = (id: string, name: string, file: string, fmv: number, swapValue: number): Item => ({
+  id, name, image: `/images/cards/${file}.webp`, fmv, rarity: rarityFor(fmv), swapValue,
 })
 
 export const ITEMS: Item[] = [
-  card('pikachu-poncho', '2016 Japanese Promo Poncho Wear Pikachu #231 PSA 10', 'pikachu-poncho', 14200, 'ultra-rare', 3500),
-  card('mewtwo', '2002 Legendary Collection Mewtwo #29 CGC 10', 'mewtwo', 4200, 'rare', 5000),
-  card('umbreon', '2021 Evolving Skies Umbreon VMAX #215 PSA 10', 'umbreon', 1800, 'rare', 900),
-  card('togepi', '2019 Cosmic Eclipse Togepi & Cleffa & Igglybuff GX #143 PSA 10', 'togepi', 600, 'uncommon', 200),
-  card('rayquaza', '2021 Evolving Skies Rayquaza VMAX #218 PSA 10', 'rayquaza', 1200, 'uncommon', 600),
-  card('gengar', '2021 Fusion Strike Gengar VMAX #271 PSA 10', 'gengar', 900, 'uncommon', 450),
-  card('karen-umbreon', "2001 Japanese VS 1st Edition Karen's Umbreon #91 PSA 9", 'snorlax', 2500, 'rare', 1200),
-  card('mega-etb', 'Pokemon Mega Evolution Elite Trainer Box', 'mega-evolution-etb', 120, 'base', 60),
-  card('garchomp', '2024 Paldean Fates Garchomp EX #260 PSA 9', 'garchomp', 100, 'base', 50),
-  card('pikachu-art', '2023 Pokemon SV-P Pikachu Art Rare PSA 10', 'pikachu-art', 800, 'uncommon', 400),
-  card('pikachu-special', '2023 Pokemon Special Box Pikachu PSA 10', 'pikachu-special', 700, 'common', 350),
-  card('venusaur', '2013 Japanese XY Venusaur EX PSA 10', 'venusaur', 950, 'common', 475),
-  card('nba-prizm', '2020-21 Panini Prizm NBA Blaster Box', 'nba-prizm', 300, 'base', 150),
-  card('nba-hoops', '2020-21 Panini NBA Hoops Hobby Box', 'nba-hoops', 250, 'base', 125),
-  card('topps', '2021 Topps Heritage Baseball Blaster Box', 'topps-baseball', 80, 'base', 40),
+  card('pikachu-poncho', '2016 Japanese Promo Poncho Wear Pikachu #231 PSA 10', 'pikachu-poncho', 14200, 3500),
+  card('mewtwo', '2002 Legendary Collection Mewtwo #29 CGC 10', 'mewtwo', 4200, 3800),
+  card('umbreon', '2021 Evolving Skies Umbreon VMAX #215 PSA 10', 'umbreon', 1800, 900),
+  card('togepi', '2019 Cosmic Eclipse Togepi & Cleffa & Igglybuff GX #143 PSA 10', 'togepi', 600, 200),
+  card('rayquaza', '2021 Evolving Skies Rayquaza VMAX #218 PSA 10', 'rayquaza', 1200, 600),
+  card('gengar', '2021 Fusion Strike Gengar VMAX #271 PSA 10', 'gengar', 900, 450),
+  card('karen-umbreon', "2001 Japanese VS 1st Edition Karen's Umbreon #91 PSA 9", 'karen-umbreon', 2500, 1200),
+  card('mega-etb', 'Pokemon Mega Evolution Elite Trainer Box', 'mega-evolution-etb', 120, 60),
+  card('garchomp', '2024 Paldean Fates Garchomp EX #260 PSA 9', 'garchomp', 100, 50),
+  card('pikachu-art', '2023 Pokemon SV-P Pikachu Art Rare PSA 10', 'pikachu-art', 800, 400),
+  card('pikachu-special', '2023 Pokemon Special Box Pikachu PSA 10', 'pikachu-special', 700, 350),
+  card('venusaur', '2013 Japanese XY Venusaur EX PSA 10', 'venusaur', 950, 475),
+  card('nba-prizm', '2020-21 Panini Prizm NBA Blaster Box', 'nba-prizm', 300, 150),
+  card('nba-hoops', '2020-21 Panini NBA Hoops Hobby Box', 'nba-hoops', 250, 125),
+  card('topps', '2021 Topps Heritage Baseball Blaster Box', 'topps-baseball', 80, 40),
 ]
 
 const ODDS: Machine['odds'] = [
