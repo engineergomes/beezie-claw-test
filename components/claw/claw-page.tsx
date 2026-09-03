@@ -3,6 +3,8 @@ import { useQuery } from '@tanstack/react-query'
 import { machinesOptions } from '@/lib/api'
 import { useClawStore } from '@/lib/store'
 import { PaymentModal } from '@/components/payment/payment-modal'
+import { RevealOverlay } from '@/components/reveal/reveal-overlay'
+import { RevealVideo } from '@/components/reveal/reveal-video'
 import { MachineHero } from './machine-hero'
 import { MachinePanel } from './machine-panel'
 import { MobileActionBar } from './mobile-action-bar'
@@ -30,6 +32,8 @@ export function ClawPage() {
       </section>
       <MobileActionBar machine={machine} />
       <PaymentModal machine={machine} />
+      <RevealVideo />
+      <RevealOverlay />
     </main>
   )
 }
