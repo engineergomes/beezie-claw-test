@@ -12,7 +12,15 @@ export function usePromoCode() {
   const setPromo = useClawStore((state) => state.setPromo)
   const apply = useMutation({
     mutationFn: postPromo,
-    onSuccess: (result) => setPromo(result.valid ? { code: result.code, discount: result.discount } : null),
+    onSuccess: (result) => {
+      if (result.valid) {
+        setPromo({ code: result.code, discount: result.discount })
+        toast.success(`${result.code} applied`, { description: `${result.discount * 100}% off your pull` })
+      } else {
+        setPromo(null)
+        toast.error('Invalid code', { description: 'Check the code and try again.' })
+      }
+    },
     onError: () => toast.error('Could not apply code', { description: 'Please try again.' }),
   })
   return {
@@ -24,5 +32,6 @@ export function usePromoCode() {
     invalid: !!apply.data && !apply.data.valid,
     canSubmit: !!code && !apply.isPending,
     submit: (event: React.FormEvent) => { event.preventDefault(); apply.mutate(code) },
+    cancel: () => { setPromo(null); apply.reset() },
   }
 }

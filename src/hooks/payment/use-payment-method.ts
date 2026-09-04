@@ -1,4 +1,5 @@
 'use client'
+import { useEffect } from 'react'
 import { usd } from '@/lib/format'
 import { useClawStore } from '@/lib/store'
 import type { Machine, PaymentMethod } from '@/lib/types'
@@ -13,9 +14,13 @@ export function usePaymentMethod(machine: Machine) {
   const method = useClawStore((state) => state.paymentMethod)
   const setMethod = useClawStore((state) => state.setPaymentMethod)
   const balance = method === 'card' ? undefined : wallet?.[method]
-  const wallets: { value: PaymentMethod; label: string; amount: string }[] = [
-    { value: 'beezie', label: 'Beezie wallet', amount: wallet ? usd(wallet.beezie) : '' },
-    { value: 'external', label: 'External wallet', amount: wallet ? usd(wallet.external) : '' },
+  const insufficient = balance !== undefined && balance < total
+  // Wallets that can't cover the total are disabled; if the selected one becomes disabled
+  // (qty/promo changed, or it was the default) fall back to card so Confirm stays reachable.
+  useEffect(() => { if (insufficient) setMethod('card') }, [insufficient, setMethod])
+  const wallets: { value: PaymentMethod; label: string; amount: string; disabled: boolean }[] = [
+    { value: 'beezie', label: 'Beezie wallet', amount: wallet ? usd(wallet.beezie) : '', disabled: !!wallet && wallet.beezie < total },
+    { value: 'external', label: 'External wallet', amount: wallet ? usd(wallet.external) : '', disabled: !!wallet && wallet.external < total },
   ]
   return {
     method,
@@ -23,6 +28,6 @@ export function usePaymentMethod(machine: Machine) {
     tab: (method === 'card' ? 'card' : 'wallet') as PaymentTab,
     setTab: (tab: PaymentTab) => setMethod(tab === 'card' ? 'card' : 'beezie'),
     wallets,
-    insufficient: balance !== undefined && balance < total,
+    insufficient,
   }
 }

@@ -1,5 +1,6 @@
 'use client'
-import { motion } from 'motion/react'
+import { motion, useInView } from 'motion/react'
+import { useRef } from 'react'
 import { useTopItems } from '@/hooks/queries/use-top-items'
 import { inView, pop, press, stagger } from '@/lib/motion'
 import { GalleryCard } from './gallery-card'
@@ -7,9 +8,11 @@ import { ItemCard } from './item-card'
 
 export function TopItems() {
   const { data: items = [] } = useTopItems()
+  const ref = useRef<HTMLUListElement>(null)
+  const seen = useInView(ref, inView)
   return (
     <GalleryCard title="Top Items">
-      <motion.ul variants={stagger()} initial="hidden" whileInView="show" viewport={inView} className="grid grid-cols-2 gap-2.5 md:grid-cols-3">
+      <motion.ul ref={ref} variants={stagger()} initial="hidden" animate={seen ? 'show' : 'hidden'} className="grid grid-cols-2 gap-3.5 p-3 md:grid-cols-3">
         {items.map((it) => (
           <motion.li key={it.id} variants={pop} {...press}>
             <ItemCard item={it} />

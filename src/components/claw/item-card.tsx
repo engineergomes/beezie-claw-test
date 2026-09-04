@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { usd } from '@/lib/format'
+import { rarityGlow, usd } from '@/lib/format'
 import type { Item, Rarity } from '@/lib/types'
 
 const FMV_COLOR: Record<Rarity, string> = {
@@ -16,7 +16,7 @@ export function ItemImage({ item, sizes, priority }: { item: Item; sizes: string
 
 export function ItemCard({ item, children }: { item: Item; children?: React.ReactNode }) {
   return (
-    <article className="flex h-full flex-col gap-1 rounded-[10px] border border-border-strong bg-secondary p-1">
+    <article className="rarity-glow flex h-full flex-col gap-1 rounded-[10px] border border-border-strong bg-secondary p-1" style={{ '--glow': rarityGlow(item.rarity) } as React.CSSProperties}>
       <ItemImage item={item} sizes="(min-width: 768px) 200px, 45vw" />
       <div className="flex flex-1 flex-col gap-2 px-2 py-1 md:py-1.5">
         <h4 className="line-clamp-2 min-h-[2.6em] text-[10px] font-medium leading-[1.3]">{item.name}</h4>

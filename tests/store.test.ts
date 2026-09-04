@@ -13,10 +13,14 @@ describe('claw store', () => {
     store.setQty(4); expect(useClawStore.getState().qty).toBe(4)
   })
 
-  it('walks flow idle → payment → video → reveal → idle', () => {
+  it('walks flow idle → payment → preparing → video → reveal → idle', () => {
     const store = useClawStore.getState()
     expect(store.flow).toBe('idle')
     store.openPayment(); expect(useClawStore.getState().flow).toBe('payment')
+    store.startPreparing('signing'); expect(useClawStore.getState()).toMatchObject({ flow: 'preparing', stage: 'signing' })
+    store.cancelPreparing(); expect(useClawStore.getState().flow).toBe('payment')
+    store.startPreparing('confirming'); store.setStage('fulfilling')
+    store.cancelPreparing(); expect(useClawStore.getState().flow).toBe('preparing') // no way back once paid
     store.startVideo(pull); expect(useClawStore.getState().flow).toBe('video')
     expect(useClawStore.getState().pull).toEqual(pull)
     store.showReveal(); expect(useClawStore.getState().flow).toBe('reveal')

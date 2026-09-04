@@ -20,10 +20,12 @@ export function RevealOverlay() {
         <Dialog.Overlay className="fixed inset-0 z-50 bg-background/90 backdrop-blur-lg" />
         <Dialog.Content asChild>
           <motion.div
-            initial={{ opacity: 0, y: 32, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={spring.bouncy}
-            className="fixed inset-x-0 top-20 bottom-0 z-50 flex flex-col overflow-hidden rounded-t-2xl border border-border bg-card outline-none md:inset-4 md:rounded-2xl"
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ ...spring.bouncy, damping: 18 }}
+            // Mobile: a bottom sheet. Single sizes to its content (buttons end up at the bottom); multi keeps
+            // the full height because its grid divides a definite height between rows instead of scrolling.
+            className={`fixed inset-x-0 bottom-0 z-50 flex flex-col overflow-hidden rounded-t-2xl border border-border bg-card outline-none md:inset-4 md:rounded-2xl ${items.length === 1 ? 'max-h-[calc(100dvh-5rem)]' : 'top-20'}`}
           >
             <Dialog.Title className="sr-only">Your pull</Dialog.Title>
             <Dialog.Description className="sr-only">{items.length === 1 ? 'You pulled one item.' : `You pulled ${items.length} items.`}</Dialog.Description>

@@ -2,6 +2,8 @@
 import { motion } from 'motion/react'
 import { useCurrentMachine } from '@/hooks/claw/use-current-machine'
 import { PaymentModal } from '@/components/payment/payment-modal'
+import { PreparingModal } from '@/components/payment/preparing-modal'
+import { useResumePull } from '@/hooks/payment/use-resume-pull'
 import { RevealOverlay } from '@/components/reveal/reveal-overlay'
 import { RevealVideo } from '@/components/reveal/reveal-video'
 import { stagger } from '@/lib/motion'
@@ -13,6 +15,7 @@ import { TopItems } from './top-items'
 
 export function ClawPage() {
   const machine = useCurrentMachine()
+  useResumePull()
   if (!machine) return null
   return (
     <motion.main variants={stagger(0.08)} initial="hidden" animate="show" className="mx-auto max-w-[1440px] px-4 pb-28 md:px-12 md:pb-12">
@@ -26,6 +29,7 @@ export function ClawPage() {
       </section>
       <MobileActionBar machine={machine} />
       <PaymentModal machine={machine} />
+      <PreparingModal />
       <RevealVideo />
       <RevealOverlay />
     </motion.main>

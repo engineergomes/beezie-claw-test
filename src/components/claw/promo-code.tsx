@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input'
 import { usePromoCode } from '@/hooks/claw/use-promo-code'
 
 export function PromoCode() {
-  const { open, toggleOpen, code, setCode, promo, invalid, canSubmit, submit } = usePromoCode()
+  const { open, toggleOpen, code, setCode, promo, invalid, canSubmit, submit, cancel } = usePromoCode()
   return (
     <section className="flex flex-col gap-2.5">
       <button type="button" className="flex items-center gap-1 text-xs font-medium md:hidden" onClick={toggleOpen} aria-expanded={open}>
@@ -17,17 +17,18 @@ export function PromoCode() {
         <form className="flex min-h-0 gap-2 overflow-hidden" onSubmit={submit}>
           <Input
             value={code}
-            onChange={(event) => setCode(event.target.value)}
+            onChange={(event) => setCode(event.target.value.toUpperCase())}
             placeholder="Enter Code"
             aria-label="Promo code"
             aria-invalid={invalid || undefined}
-            className="h-9 rounded-md border-[#232323] bg-[#232323] px-3 text-xs font-medium md:text-xs dark:bg-[#232323]"
+            disabled={!!promo}
+            className={`h-9 rounded-md bg-[#232323] px-3 text-xs font-medium uppercase transition-colors focus-visible:ring-0 aria-invalid:ring-0 disabled:opacity-100 disabled:bg-[#232323] md:text-xs dark:bg-[#232323] ${promo ? 'border-rarity-uncommon text-rarity-uncommon' : 'border-[#232323]'} aria-invalid:border-destructive`}
           />
-          <Button type="submit" variant="secondary" className="h-9 rounded-md bg-[#232323] px-6 text-xs font-medium text-[#7c7c7c]" disabled={!canSubmit}>Apply</Button>
+          {promo
+            ? <Button key="cancel" type="button" variant="secondary" className="h-9 rounded-md bg-[#232323] px-6 text-xs font-medium text-foreground" onClick={cancel}>Cancel</Button>
+            : <Button key="apply" type="submit" className="h-9 rounded-md px-6 text-xs font-medium disabled:bg-[#232323] disabled:text-[#7c7c7c] disabled:opacity-100" disabled={!canSubmit}>Apply</Button>}
         </form>
       </div>
-      {promo && <p className="text-xs text-rarity-uncommon">{promo.code} applied — {promo.discount * 100}% off</p>}
-      {invalid && <p className="text-xs text-destructive">Invalid code</p>}
     </section>
   )
 }

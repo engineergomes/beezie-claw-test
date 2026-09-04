@@ -1,8 +1,8 @@
 import { create } from 'zustand'
-import type { PaymentMethod, PullResult } from './types'
+import type { PaymentMethod, PrepareStage, PullResult } from './types'
 
 export const MAX_QTY = 10
-export type Flow = 'idle' | 'payment' | 'video' | 'reveal'
+export type Flow = 'idle' | 'payment' | 'preparing' | 'video' | 'reveal'
 type Promo = { code: string; discount: number }
 
 type State = {
@@ -11,6 +11,8 @@ type State = {
   paymentMethod: PaymentMethod
   promo: Promo | null
   flow: Flow
+  stage: PrepareStage
+  videoReady: boolean
   pull: PullResult | null
   selected: string[]
 }
@@ -21,6 +23,10 @@ type Actions = {
   setPromo: (promo: Promo | null) => void
   openPayment: () => void
   closePayment: () => void
+  startPreparing: (stage: PrepareStage) => void
+  setStage: (stage: PrepareStage) => void
+  cancelPreparing: () => void
+  setVideoReady: () => void
   startVideo: (pull: PullResult) => void
   showReveal: () => void
   toggleSelect: (id: string) => void
@@ -37,6 +43,8 @@ export const useClawStore = create<State & Actions>()((set) => ({
   paymentMethod: 'beezie',
   promo: null,
   flow: 'idle',
+  stage: 'confirming',
+  videoReady: false,
   pull: null,
   selected: [],
   setMachine: (machineId) => set({ machineId, qty: 1, promo: null }),
@@ -45,6 +53,11 @@ export const useClawStore = create<State & Actions>()((set) => ({
   setPromo: (promo) => set({ promo }),
   openPayment: () => set({ flow: 'payment' }),
   closePayment: () => set({ flow: 'idle' }),
+  startPreparing: (stage) => set({ flow: 'preparing', stage }),
+  setStage: (stage) => set({ stage }),
+  // Only the signing step is cancellable; once the tx is sent there is no going back to payment.
+  cancelPreparing: () => set((state) => (state.stage === 'signing' ? { flow: 'payment' } : {})),
+  setVideoReady: () => set({ videoReady: true }),
   startVideo: (pull) => set({ flow: 'video', pull, selected: [] }),
   showReveal: () => set({ flow: 'reveal' }),
   toggleSelect: (id) =>

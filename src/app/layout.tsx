@@ -23,7 +23,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} dark`}>
-      <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
+      {/* Browser extensions (e.g. ColorZilla) add attributes to <body> before hydration; ignore just that. */}
+      <body suppressHydrationWarning className="min-h-dvh bg-background font-sans text-foreground antialiased">
         <QueryProvider>{children}</QueryProvider>
         <Toaster position="top-center" />
       </body>

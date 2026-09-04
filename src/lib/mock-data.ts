@@ -8,6 +8,8 @@ export function rarityFor(fmv: number): Rarity {
   return 'base'
 }
 
+const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)]
+
 const card = (id: string, name: string, file: string, fmv: number, swapValue: number): Item => ({
   id, name, image: `/images/cards/${file}.webp`, fmv, rarity: rarityFor(fmv), swapValue,
 })
@@ -28,21 +30,42 @@ export const ITEMS: Item[] = [
   card('nba-prizm', '2020-21 Panini Prizm NBA Blaster Box', 'nba-prizm', 300, 150),
   card('nba-hoops', '2020-21 Panini NBA Hoops Hobby Box', 'nba-hoops', 250, 125),
   card('topps', '2021 Topps Heritage Baseball Blaster Box', 'topps-baseball', 80, 40),
+  // Higher grades of the same cards, so the rare/ultra-rare tiers show up in Top Items and the feed.
+  card('karen-umbreon-10', "2001 Japanese VS 1st Edition Karen's Umbreon #91 PSA 10", 'karen-umbreon', 12000, 9500),
+  card('mewtwo-psa10', '2002 Legendary Collection Mewtwo #29 PSA 10', 'mewtwo', 9500, 8000),
+  card('gengar-pristine', '2021 Fusion Strike Gengar VMAX #271 CGC 10 Pristine', 'gengar', 6200, 5000),
+  card('rayquaza-pristine', '2021 Evolving Skies Rayquaza VMAX #218 CGC 10 Pristine', 'rayquaza', 5600, 4500),
+  card('umbreon-cgc', '2021 Evolving Skies Umbreon VMAX #215 CGC 10', 'umbreon', 2200, 1100),
 ]
 
+// Monotonic (rarer = less likely) and summing to 100. Only the recent-pulls feed rolls against these;
+// the claw's own draw (createPull) stays uniform so a demo reveal shows the whole spread of items.
 const ODDS: Machine['odds'] = [
-  { rarity: 'ultra-rare', pct: 0.72, range: '$8001+' },
-  { rarity: 'rare', pct: 0.19, range: '$5001 - $8000' },
-  { rarity: 'uncommon', pct: 3.48, range: '$1501 - $5000' },
-  { rarity: 'common', pct: 21.08, range: '$501 - $1500' },
-  { rarity: 'base', pct: 75.05, range: '$250 - $500' },
+  { rarity: 'ultra-rare', pct: 0.4, range: '$8001+' },
+  { rarity: 'rare', pct: 1.1, range: '$5001 - $8000' },
+  { rarity: 'uncommon', pct: 3.5, range: '$1501 - $5000' },
+  { rarity: 'common', pct: 20, range: '$501 - $1500' },
+  { rarity: 'base', pct: 75, range: 'Up to $500' },
 ]
+
+const BY_RARITY = Object.groupBy(ITEMS, (item) => item.rarity) as Record<Rarity, Item[]>
+
+// The feed rolls against a warmer table than the machine advertises, so common/uncommon show up often enough
+// to keep the list lively. ponytail: demo-only; the real feed is whatever the backend streams.
+const FEED_ODDS: Machine['odds'] = ODDS.map((odd) => ({ ...odd, pct: { 'ultra-rare': 1, rare: 2, uncommon: 12, common: 35, base: 50 }[odd.rarity] }))
+
+/** Rolls a rarity by the odds table, then a random item of that rarity. `roll` is 0-100 (injectable for tests). */
+export function drawItem(odds: Machine['odds'] = ODDS, roll = Math.random() * 100): Item {
+  let acc = 0
+  const hit = odds.find((odd) => (acc += odd.pct) > roll) ?? odds[odds.length - 1]
+  return pick(BY_RARITY[hit.rarity])
+}
 
 export const MACHINES: Machine[] = [
-  { id: 'gold', name: 'Pokémon Gold Claw', description: "Every pull is a statement piece, every grail secured with Brink's and tokenized on Beezie.", price: 500, points: 250, image: '/images/machine-gold.webp', video: '/video/idle.mp4', avgValue: 505, status: 'active', odds: ODDS },
-  { id: 'platinum', name: 'TCG Platinum', description: 'Top-tier TCG slabs only. Restocking with fresh grails.', price: 500, points: 250, image: '/images/machine-platinum.webp', video: '/video/idle.mp4', avgValue: 540, status: 'restocking', odds: ODDS },
-  { id: 'silver', name: 'Silver Claw', description: 'Graded slabs and sealed product, vaulted and tokenized on Beezie.', price: 100, points: 500, image: '/images/machine-silver.webp', video: '/video/idle.mp4', avgValue: 120, status: 'active', odds: ODDS },
-  { id: 'wildcard', name: 'Wildcard', description: 'Anything goes: cards, boxes, collectibles.', price: 30, points: 15, image: '/images/machine-wildcard.webp', video: '/video/idle.mp4', avgValue: 35, status: 'active', odds: ODDS },
+  { id: 'gold', name: 'Pokémon Gold Claw', description: "Every pull is a statement piece, every grail secured with Brink's and tokenized on Beezie.", price: 500, points: 250, image: '/images/machine-gold.webp', poster: '/images/machine-idle.webp', video: '/video/idle.mp4', avgValue: 505, status: 'active', odds: ODDS },
+  { id: 'platinum', name: 'TCG Platinum', description: 'Top-tier TCG slabs only. Restocking with fresh grails.', price: 500, points: 250, image: '/images/machine-platinum.webp', poster: '/images/machine-idle.webp', video: '/video/idle.mp4', avgValue: 540, status: 'restocking', odds: ODDS },
+  { id: 'silver', name: 'Silver Claw', description: 'Graded slabs and sealed product, vaulted and tokenized on Beezie.', price: 100, points: 500, image: '/images/machine-silver.webp', poster: '/images/machine-idle.webp', video: '/video/idle.mp4', avgValue: 120, status: 'active', odds: ODDS },
+  { id: 'wildcard', name: 'Wildcard', description: 'Anything goes: cards, boxes, collectibles.', price: 30, points: 15, image: '/images/machine-wildcard.webp', poster: '/images/machine-idle.webp', video: '/video/idle.mp4', avgValue: 35, status: 'active', odds: ODDS },
 ]
 
 const jitter = (value: number) => Math.max(0, +(value + (Math.random() - 0.5) * 0.1).toFixed(2))
@@ -51,22 +74,18 @@ export function getMachines(): Machine[] {
   return MACHINES.map((machine) => ({ ...machine, odds: machine.odds.map((odd) => ({ ...odd, pct: jitter(odd.pct) })) }))
 }
 
-export function getTopItems(): Item[] {
-  return ITEMS.slice(0, 12)
-}
 
 const PULLERS = ['Lebnani', 'kaito', 'mira.eth', 'slabking', 'noor', 'tj', 'grail.hunter', 'psa10only', 'vaultboy', 'aki']
 const MAX_RECENT = 50
-const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)]
 
 // Route handlers and the RSC page load this module as separate instances, so the feed lives on
 // globalThis to stay one list per process. Newest first; resets with the server, fine for a mock.
 type Feed = { pulls: Pull[]; seq: number; lastSyntheticAt: number }
 const feed: Feed = ((globalThis as { __mockFeed?: Feed }).__mockFeed ??= { pulls: [], seq: 0, lastSyntheticAt: 0 })
 const makePull = (item: Item, user: string, ageMs = 0): Pull => ({
-  id: `pull-${feed.seq++}`, item, user, price: item.swapValue, at: new Date(Date.now() - ageMs).toISOString(),
+  id: `pull-${feed.seq++}`, item, user, at: new Date(Date.now() - ageMs).toISOString(),
 })
-if (!feed.pulls.length) feed.pulls = Array.from({ length: 24 }, (_, i) => makePull(ITEMS[(i * 7 + 8) % ITEMS.length], PULLERS[i % PULLERS.length], (i + 1) * 90_000))
+if (!feed.pulls.length) feed.pulls = Array.from({ length: 24 }, (_, i) => makePull(drawItem(FEED_ODDS), PULLERS[i % PULLERS.length], (i + 1) * 90_000))
 
 function pushPulls(pulls: Pull[]) {
   feed.pulls.unshift(...pulls)
@@ -83,22 +102,53 @@ export const SYNTHETIC_EVERY_MS = 10_000
 export function getRecentPulls(now = Date.now()): Pull[] {
   if (now - feed.lastSyntheticAt >= SYNTHETIC_EVERY_MS) {
     feed.lastSyntheticAt = now
-    pushPulls([makePull(pick(ITEMS), pick(PULLERS))])
+    pushPulls([makePull(drawItem(FEED_ODDS), pick(PULLERS))])
   }
   return [...feed.pulls]
+}
+
+/** Top items = the most valuable distinct items actually pulled (feed), newest first on ties. */
+export function getTopItems(): Item[] {
+  const seen = new Set<string>()
+  return feed.pulls
+    .map((pull) => pull.item)
+    .filter((item) => !seen.has(item.id) && seen.add(item.id))
+    .sort((a, b) => b.fmv - a.fmv)
+    .slice(0, 12)
 }
 
 export function getWallet(): Wallet {
   return { beezie: 2500, external: 50 }
 }
 
-export function createPull(machineId: string, qty: number): PullResult {
+// Keyed by payment signature so a client that reloads mid-fulfilment gets the same items back
+// instead of a second draw for one payment. Real backend: same rule, persisted.
+const pullsBySignature: Map<string, PullResult> = ((globalThis as { __mockPulls?: Map<string, PullResult> }).__mockPulls ??= new Map())
+
+export const hasPull = (signature: string) => pullsBySignature.has(signature)
+
+export function createPull(machineId: string, qty: number, signature: string): PullResult {
+  const existing = pullsBySignature.get(signature)
+  if (existing) return existing
   const pool = [...ITEMS].sort(() => Math.random() - 0.5)
-  return {
+  const result: PullResult = {
     pullId: `${machineId}-${Date.now()}`,
     items: Array.from({ length: qty }, (_, i) => pool[i % pool.length]),
     expiresAt: new Date(Date.now() + 15 * 60_000).toISOString(),
   }
+  pullsBySignature.set(signature, result)
+  return result
+}
+
+// Feed entry happens when the reveal is closed (finish), not at payment, so your items rise into the
+// list while you're looking at it. Once per pullId; a reload-and-finish again is a no-op.
+const finished: Set<string> = ((globalThis as { __mockFinished?: Set<string> }).__mockFinished ??= new Set())
+export function finishPull(pullId: string): boolean {
+  const pull = [...pullsBySignature.values()].find((result) => result.pullId === pullId)
+  if (!pull || finished.has(pullId)) return false
+  finished.add(pullId)
+  recordPulls(pull.items)
+  return true
 }
 
 export function applyPromo(code: string): PromoResult {

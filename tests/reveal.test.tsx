@@ -56,6 +56,8 @@ describe('RevealOverlay', () => {
 
     await waitFor(() => expect(useClawStore.getState().flow).toBe('idle'))
     expect(useClawStore.getState().pull).toBeNull()
-    expect(fetchMock).toHaveBeenCalledTimes(1)
+    // One swap, then one finish (feed entry); a double click must not add a second swap.
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(['/api/swap', '/api/pull/finish'])
   })
 })

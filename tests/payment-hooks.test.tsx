@@ -22,17 +22,19 @@ describe('useOrderSummary', () => {
 })
 
 describe('usePaymentMethod', () => {
-  it('flags insufficient balance only for wallet methods', () => {
+  it('disables wallets that cannot cover the total and falls back to card', () => {
     const queryClient = new QueryClient()
     queryClient.setQueryData(walletOptions.queryKey, { beezie: 250, external: 50 })
     const wrapper = ({ children }: { children: React.ReactNode }) => <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     useClawStore.getState().setQty(3)
     const { result } = renderHook(() => usePaymentMethod(machine), { wrapper })
-    expect(result.current.insufficient).toBe(true)
-    act(() => result.current.setMethod('card'))
+    expect(result.current.wallets.map((w) => w.disabled)).toEqual([true, true])
+    expect(result.current.method).toBe('card')
     expect(result.current.insufficient).toBe(false)
-    expect(result.current.tab).toBe('card')
+    act(() => useClawStore.getState().setQty(2))
+    expect(result.current.wallets.map((w) => w.disabled)).toEqual([false, true])
     act(() => result.current.setTab('wallet'))
     expect(result.current.method).toBe('beezie')
+    expect(result.current.insufficient).toBe(false)
   })
 })

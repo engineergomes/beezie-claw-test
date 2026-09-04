@@ -23,8 +23,8 @@ export const pop: Variants = {
 
 export const stagger = (delay = 0.06): Variants => ({ show: { transition: { staggerChildren: delay } } })
 
-// Cards below the fold cascade only when their list scrolls into view. The bottom margin keeps a
-// list whose top edge merely touches the viewport bottom from firing on page load.
+// Cards below the fold cascade only when their list scrolls into view (useInView options). The
+// bottom margin keeps a list whose top edge merely touches the viewport bottom from firing on load.
 export const inView = { once: true, margin: '0px 0px -120px 0px' } as const
 
 export const press = { whileHover: { scale: 1.02 }, whileTap: { scale: 0.96 }, transition: spring.snappy }

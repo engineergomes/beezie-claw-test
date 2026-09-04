@@ -37,8 +37,13 @@ const Toaster = ({ ...props }: ToasterProps) => {
         } as React.CSSProperties
       }
       toastOptions={{
+        // Dark surface for every type; only the icon carries the semantic color.
         classNames: {
           toast: "cn-toast",
+          success: "[&_[data-icon]]:text-rarity-uncommon",
+          error: "[&_[data-icon]]:text-destructive",
+          warning: "[&_[data-icon]]:text-primary",
+          info: "[&_[data-icon]]:text-muted-foreground",
         },
       }}
       {...props}

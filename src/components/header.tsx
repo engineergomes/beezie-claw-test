@@ -1,13 +1,53 @@
 'use client'
 import Image from 'next/image'
 import Link from 'next/link'
+import { AnimatePresence, motion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
+import { CountUp } from '@/components/ui/count-up'
 import { useWallet } from '@/hooks/queries/use-wallet'
 import { usd } from '@/lib/format'
+import { spring } from '@/lib/motion'
+
+const GAIN_MS = 2200
+const TOAST_MS = 4500 // sonner's default 4s toast plus its exit; the wallet takes the stage after it
 
 const NAV = ['Marketplace', 'Claw', 'Leaderboard', 'Resources', 'More']
 
-export function Header() {
+/**
+ * `shown` is the balance to display: it lags behind a gain until the "Swap success" toast has gone, then
+ * jumps (and counts up) together with the `gain` window. Drops (payments) show immediately.
+ */
+function useWalletGain() {
   const { data: wallet } = useWallet()
+  const balance = wallet?.beezie
+  const prev = useRef(balance)
+  const [shown, setShown] = useState(balance)
+  const [gain, setGain] = useState<{ from: number } | null>(null)
+  useEffect(() => {
+    const before = prev.current
+    prev.current = balance
+    if (balance === undefined || before === undefined || balance <= before) { setShown(balance); return }
+    const show = setTimeout(() => { setGain({ from: before }); setShown(balance) }, TOAST_MS)
+    const hide = setTimeout(() => setGain(null), TOAST_MS + GAIN_MS)
+    return () => { clearTimeout(show); clearTimeout(hide) }
+  }, [balance])
+  return { balance: shown, gain }
+}
+
+/** Wallet pill: primary fill, shaking icon, pulsing glow and a counting number while `gain` is set. */
+function WalletPill({ balance, gain, from }: { balance?: number; gain: boolean; from?: number }) {
+  return (
+    <div className={`relative isolate flex h-10 min-w-[7.5rem] items-center justify-center gap-2.5 rounded-[7px] px-4 text-sm font-medium transition-colors duration-300 ${gain ? 'bg-primary text-black' : 'bg-card'}`}>
+      {/* Breathing glow behind the pill while the balance climbs; same glow-pulse as the reveal, sped up. */}
+      {gain && <span aria-hidden className="glow-pulse absolute -inset-1.5 -z-10 rounded-[10px] bg-primary blur-md" style={{ animationDuration: '0.9s' }} />}
+      <Image src="/images/icons/wallet.svg" alt="" width={15} height={12} className={gain ? 'wallet-shake invert' : ''} />
+      {balance !== undefined ? <CountUp value={balance} from={from} duration={1.2} /> : '—'}
+    </div>
+  )
+}
+
+export function Header() {
+  const { balance, gain } = useWalletGain()
   return (
     <header className="sticky top-0 z-50 flex h-16 bg-background items-center justify-between px-4 md:h-21 md:px-[50px]">
       <Link href="/" aria-label="Beezie home">
@@ -26,12 +66,24 @@ export function Header() {
         ))}
       </nav>
       <div className="hidden items-center gap-6 md:flex">
-        <div className="flex h-10 items-center gap-2.5 rounded-[7px] bg-card px-4 text-sm font-medium">
-          <Image src="/images/icons/wallet.svg" alt="" width={15} height={12} />
-          {wallet ? usd(wallet.beezie) : '—'}
-        </div>
+        <WalletPill balance={balance} gain={!!gain} />
         <Image src="/images/avatar.webp" alt="Your avatar" width={40} height={40} className="size-10 rounded-full" />
       </div>
+      {/* Mobile has no wallet in the header: drop a banner from the top for the gain, then tuck it away. */}
+      <AnimatePresence>
+        {gain && (
+          <motion.div
+            key="gain"
+            initial={{ y: -80, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -80, opacity: 0 }}
+            transition={spring.soft}
+            className="fixed inset-x-0 top-3 z-[60] flex justify-center md:hidden"
+          >
+            <WalletPill balance={balance} gain from={gain.from} />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   )
 }

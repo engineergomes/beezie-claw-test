@@ -2,12 +2,13 @@ import { queryOptions } from '@tanstack/react-query'
 import type { PaymentMethod, Pull, PullResult, SwapResult } from '@/lib/types'
 import { fetchJson, postJson } from './http'
 
-export type PullRequest = { machineId: string; qty: number; paymentMethod: PaymentMethod }
+export type PullRequest = { machineId: string; qty: number; paymentMethod: PaymentMethod; signature: string }
 export type SwapRequest = { pullId: string; itemIds: string[] }
 
 export const fetchRecentPulls = () => fetchJson<Pull[]>('/api/pulls/recent')
 export const postPull = (body: PullRequest) => postJson<PullResult>('/api/pull', body)
 export const postSwap = (body: SwapRequest) => postJson<SwapResult>('/api/swap', body)
+export const postFinish = (pullId: string) => postJson<{ recorded: boolean }>('/api/pull/finish', { pullId })
 
 // Polls every 10s like the reference site.
 // TODO: if the backend can push, one SSE stream (`/api/stream?clawId=`) with typed events and payloads:

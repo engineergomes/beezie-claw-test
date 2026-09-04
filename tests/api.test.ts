@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { POST as pull } from "@/app/api/pull/route";
+import { POST as finish } from "@/app/api/pull/finish/route";
 import { POST as promo } from "@/app/api/promo/route";
 import { GET as machines } from "@/app/api/machines/route";
 import { GET as recent } from "@/app/api/pulls/recent/route";
-import { getRecentPulls, ITEMS, rarityFor, SYNTHETIC_EVERY_MS } from "@/lib/mock-data";
+import { drawItem, getRecentPulls, ITEMS, rarityFor, SYNTHETIC_EVERY_MS } from "@/lib/mock-data";
 
-const post = (body: unknown) =>
-	new Request("http://x", { method: "POST", body: JSON.stringify(body) });
+const post = (body: object) =>
+	new Request("http://x", { method: "POST", body: JSON.stringify({ signature: `sig-${Math.random()}`, ...body }) });
 
 describe("api", () => {
 	it("GET /api/machines returns 4 machines", async () => {
@@ -29,11 +30,15 @@ describe("api", () => {
 		for (let i = 2; i < 40; i++) getRecentPulls(t0 + i * SYNTHETIC_EVERY_MS);
 		expect(getRecentPulls(t0 + 41 * SYNTHETIC_EVERY_MS).length).toBeLessThanOrEqual(50);
 	});
-	it("POST /api/pull records the pull in the recent feed as You", async () => {
-		const { items } = await (
+	it("POST /api/pull/finish records the pull in the recent feed as You, once", async () => {
+		const { pullId, items } = await (
 			await pull(post({ machineId: "gold", qty: 2 }))
 		).json();
+		const before = (await (await recent()).json()).filter((p: { user: string }) => p.user === "You").length;
+		expect((await (await finish(post({ pullId }))).json()).recorded).toBe(true);
+		expect((await (await finish(post({ pullId }))).json()).recorded).toBe(false);
 		const mine = (await (await recent()).json()).filter((p: { user: string }) => p.user === "You");
+		expect(mine.length - before).toBe(2);
 		expect(
 			mine
 				.slice(0, 2)
@@ -76,5 +81,13 @@ describe("api", () => {
 			expect(item.swapValue).toBeLessThanOrEqual(item.fmv);
 			expect(item.rarity).toBe(rarityFor(item.fmv));
 		}
+	});
+
+	it("drawItem rolls rarity by the odds table", () => {
+		expect(drawItem(undefined, 0.1).rarity).toBe("ultra-rare");
+		expect(drawItem(undefined, 1).rarity).toBe("rare");
+		expect(drawItem(undefined, 3).rarity).toBe("uncommon");
+		expect(drawItem(undefined, 10).rarity).toBe("common");
+		expect(drawItem(undefined, 99.9).rarity).toBe("base");
 	});
 });
