@@ -1,8 +1,10 @@
 'use client'
+import { motion } from 'motion/react'
 import { useCurrentMachine } from '@/hooks/claw/use-current-machine'
 import { PaymentModal } from '@/components/payment/payment-modal'
 import { RevealOverlay } from '@/components/reveal/reveal-overlay'
 import { RevealVideo } from '@/components/reveal/reveal-video'
+import { stagger } from '@/lib/motion'
 import { MachineHero } from './machine-hero'
 import { MachinePanel } from './machine-panel'
 import { MobileActionBar } from './mobile-action-bar'
@@ -13,7 +15,7 @@ export function ClawPage() {
   const machine = useCurrentMachine()
   if (!machine) return null
   return (
-    <main className="mx-auto max-w-[1440px] px-4 pb-28 md:px-12 md:pb-12">
+    <motion.main variants={stagger(0.08)} initial="hidden" animate="show" className="mx-auto max-w-[1440px] px-4 pb-28 md:px-12 md:pb-12">
       <section className="grid gap-4 md:grid-cols-2 md:gap-6">
         <MachineHero machine={machine} />
         <MachinePanel machine={machine} />
@@ -26,6 +28,6 @@ export function ClawPage() {
       <PaymentModal machine={machine} />
       <RevealVideo />
       <RevealOverlay />
-    </main>
+    </motion.main>
   )
 }

@@ -1,7 +1,9 @@
 'use client'
 import Image from 'next/image'
+import { motion } from 'motion/react'
 import { useMachineSwitcher } from '@/hooks/claw/use-machine-switcher'
 import { usd } from '@/lib/format'
+import { press } from '@/lib/motion'
 
 export function MachineSwitcher({ currentId }: { currentId: string }) {
   const { others, setMachine } = useMachineSwitcher(currentId)
@@ -10,7 +12,7 @@ export function MachineSwitcher({ currentId }: { currentId: string }) {
       <h3 className="text-sm font-semibold md:text-base">More Claw Machines</h3>
       <ul className="grid grid-cols-3 gap-2">
         {others.map((machine) => (
-          <li key={machine.id}>
+          <motion.li key={machine.id} layout {...press}>
             <button
               type="button"
               onClick={() => setMachine(machine.id)}
@@ -22,7 +24,7 @@ export function MachineSwitcher({ currentId }: { currentId: string }) {
                 <span className="text-[10px] font-medium text-secondary-foreground md:text-xs">{machine.name}</span>
               </span>
             </button>
-          </li>
+          </motion.li>
         ))}
       </ul>
     </section>
