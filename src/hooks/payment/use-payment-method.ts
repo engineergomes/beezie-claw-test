@@ -1,0 +1,28 @@
+'use client'
+import { usd } from '@/lib/format'
+import { useClawStore } from '@/lib/store'
+import type { Machine, PaymentMethod } from '@/lib/types'
+import { useOrderSummary } from '@/hooks/payment/use-order-summary'
+import { useWallet } from '@/hooks/queries/use-wallet'
+
+export type PaymentTab = 'wallet' | 'card'
+
+export function usePaymentMethod(machine: Machine) {
+  const { data: wallet } = useWallet()
+  const { total } = useOrderSummary(machine)
+  const method = useClawStore((state) => state.paymentMethod)
+  const setMethod = useClawStore((state) => state.setPaymentMethod)
+  const balance = method === 'card' ? undefined : wallet?.[method]
+  const wallets: { value: PaymentMethod; label: string; amount: string }[] = [
+    { value: 'beezie', label: 'Beezie wallet', amount: wallet ? usd(wallet.beezie) : '' },
+    { value: 'external', label: 'External wallet', amount: wallet ? usd(wallet.external) : '' },
+  ]
+  return {
+    method,
+    setMethod,
+    tab: (method === 'card' ? 'card' : 'wallet') as PaymentTab,
+    setTab: (tab: PaymentTab) => setMethod(tab === 'card' ? 'card' : 'beezie'),
+    wallets,
+    insufficient: balance !== undefined && balance < total,
+  }
+}

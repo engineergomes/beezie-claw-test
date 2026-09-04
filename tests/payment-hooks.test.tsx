@@ -1,0 +1,38 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { act, renderHook } from '@testing-library/react'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { useOrderSummary } from '@/hooks/payment/use-order-summary'
+import { usePaymentMethod } from '@/hooks/payment/use-payment-method'
+import { walletOptions } from '@/services/wallet'
+import { MACHINES } from '@/lib/mock-data'
+import { useClawStore } from '@/lib/store'
+
+const machine = { ...MACHINES[0], price: 100, points: 5 }
+
+beforeEach(() => { useClawStore.getState().reset(); useClawStore.getState().setPaymentMethod('beezie') })
+
+describe('useOrderSummary', () => {
+  it('derives total and points from store', () => {
+    useClawStore.getState().setQty(3)
+    useClawStore.getState().setPromo({ code: 'X', discount: 0.1 })
+    const { result } = renderHook(() => useOrderSummary(machine))
+    expect(result.current.total).toBe(270)
+    expect(result.current.points).toBe(15)
+  })
+})
+
+describe('usePaymentMethod', () => {
+  it('flags insufficient balance only for wallet methods', () => {
+    const queryClient = new QueryClient()
+    queryClient.setQueryData(walletOptions.queryKey, { beezie: 250, external: 50 })
+    const wrapper = ({ children }: { children: React.ReactNode }) => <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    useClawStore.getState().setQty(3)
+    const { result } = renderHook(() => usePaymentMethod(machine), { wrapper })
+    expect(result.current.insufficient).toBe(true)
+    act(() => result.current.setMethod('card'))
+    expect(result.current.insufficient).toBe(false)
+    expect(result.current.tab).toBe('card')
+    act(() => result.current.setTab('wallet'))
+    expect(result.current.method).toBe('beezie')
+  })
+})
