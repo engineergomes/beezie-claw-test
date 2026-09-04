@@ -9,7 +9,7 @@ const NAV = ['Marketplace', 'Claw', 'Leaderboard', 'Resources', 'More']
 export function Header() {
   const { data: wallet } = useWallet()
   return (
-    <header className="flex h-16 items-center justify-between px-4 md:h-21 md:px-[50px]">
+    <header className="sticky top-0 z-50 flex h-16 bg-background items-center justify-between px-4 md:h-21 md:px-[50px]">
       <Link href="/" aria-label="Beezie home">
         <Image src="/images/icons/logo.svg" alt="" width={94} height={40} className="h-8 w-auto md:h-10" priority />
       </Link>

@@ -3,18 +3,20 @@ import Image from 'next/image'
 import { motion } from 'motion/react'
 import { useRecentPulls } from '@/hooks/queries/use-recent-pulls'
 import { usd } from '@/lib/format'
-import { fadeUp, stagger } from '@/lib/motion'
+import { inView, riseIn, stagger } from '@/lib/motion'
+import { GalleryCard } from './gallery-card'
 
 export function RecentPulls() {
   const { data: pulls = [] } = useRecentPulls()
   return (
-    <motion.section variants={fadeUp} className="flex flex-col gap-4 rounded-[14px] border border-border bg-card p-4 md:gap-6 md:rounded-[20px] md:px-5 md:py-8">
-      <h2 className="text-center text-lg font-semibold md:text-2xl">Recent Pulls</h2>
-      <motion.ul variants={stagger()} className="flex flex-col gap-2.5">
+    <GalleryCard title="Recent Pulls">
+      {/* New pulls mount later and inherit hidden→show from the list, so they spring up into place
+          while `layout` slides the rest down. */}
+      <motion.ul variants={stagger()} initial="hidden" whileInView="show" viewport={inView} className="flex flex-col gap-2.5">
         {pulls.map((pull) => (
-          <motion.li key={pull.id} variants={fadeUp} layout className="flex items-center gap-1 rounded-[10px] border border-border bg-secondary p-2 md:gap-2 md:p-2.5">
-            <div className="relative size-16 shrink-0 overflow-hidden rounded-sm bg-white md:size-21">
-              <Image src={pull.item.image} alt="" fill sizes="84px" className="object-contain p-1" />
+          <motion.li key={pull.id} variants={riseIn} layout className="flex items-center gap-1 rounded-[10px] border border-border bg-secondary p-2 md:gap-2 md:p-2.5">
+            <div className="relative h-16 w-[42px] shrink-0 overflow-hidden rounded-[6px] bg-white md:h-21 md:w-[54px]">
+              <Image src={pull.item.image} alt="" fill sizes="54px" className="object-cover" />
             </div>
             <div className="flex min-w-0 flex-1 items-center justify-between px-1 md:items-start md:px-2">
               <div className="flex min-w-0 flex-col gap-2">
@@ -26,6 +28,6 @@ export function RecentPulls() {
           </motion.li>
         ))}
       </motion.ul>
-    </motion.section>
+    </GalleryCard>
   )
 }

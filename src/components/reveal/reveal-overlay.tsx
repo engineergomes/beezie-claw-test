@@ -22,7 +22,7 @@ export function RevealOverlay() {
           <motion.div
             initial={{ opacity: 0, y: 32, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={spring.soft}
+            transition={spring.bouncy}
             className="fixed inset-x-0 top-20 bottom-0 z-50 flex flex-col overflow-hidden rounded-t-2xl border border-border bg-card outline-none md:inset-4 md:rounded-2xl"
           >
             <Dialog.Title className="sr-only">Your pull</Dialog.Title>

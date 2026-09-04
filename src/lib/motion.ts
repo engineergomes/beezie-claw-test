@@ -11,11 +11,20 @@ export const fadeUp: Variants = {
   show: { opacity: 1, y: 0, transition: spring.soft },
 }
 
+export const riseIn: Variants = {
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: spring.bouncy },
+}
+
 export const pop: Variants = {
   hidden: { opacity: 0, scale: 0.8 },
   show: { opacity: 1, scale: 1, transition: spring.bouncy },
 }
 
 export const stagger = (delay = 0.06): Variants => ({ show: { transition: { staggerChildren: delay } } })
+
+// Cards below the fold cascade only when their list scrolls into view. The bottom margin keeps a
+// list whose top edge merely touches the viewport bottom from firing on page load.
+export const inView = { once: true, margin: '0px 0px -120px 0px' } as const
 
 export const press = { whileHover: { scale: 1.02 }, whileTap: { scale: 0.96 }, transition: spring.snappy }

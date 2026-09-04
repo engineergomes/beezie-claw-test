@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { useClawStore } from '@/lib/store'
-import type { Item, Pull, Wallet } from '@/lib/types'
+import type { Item, Wallet } from '@/lib/types'
 import { postSwap, recentPullsOptions } from '@/services/pulls'
 import { walletOptions } from '@/services/wallet'
 
@@ -27,10 +27,8 @@ export function useFinishReveal() {
         toast.success('Swap success', { description: `Credited ${result.credited.toLocaleString('en-US')} to your wallet.` })
         queryClient.setQueryData<Wallet>(walletOptions.queryKey, (wallet) => wallet && { ...wallet, beezie: wallet.beezie + result.credited })
       }
-      queryClient.setQueryData<Pull[]>(recentPullsOptions.queryKey, (prev = []) => [
-        ...items.map((item, index) => ({ id: `${pull.pullId}-${index}`, item, user: 'You', price: item.swapValue, at: new Date().toISOString() })),
-        ...prev,
-      ])
+      // The server recorded the pull at POST /api/pull; refetch so it drops into the feed.
+      void queryClient.invalidateQueries(recentPullsOptions)
       reset()
     } catch {
       toast.error('Swap failed', { description: 'Please try again.' })

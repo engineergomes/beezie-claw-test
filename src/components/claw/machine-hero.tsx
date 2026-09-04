@@ -6,7 +6,7 @@ import type { Machine } from '@/lib/types'
 
 export function MachineHero({ machine }: { machine: Machine }) {
   return (
-    <motion.div variants={fadeUp} className="relative aspect-square overflow-hidden rounded-[15px] bg-[#d9d4cd] md:rounded-[20px]">
+    <motion.div variants={fadeUp} className="relative aspect-square overflow-hidden rounded-[15px] bg-[#d9d4cd] md:aspect-auto md:h-full md:rounded-[20px]">
       <AnimatePresence initial={false}>
         <motion.div
           key={machine.id}

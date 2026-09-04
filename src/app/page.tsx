@@ -16,7 +16,7 @@ export default async function Page() {
   await Promise.all([
     queryClient.prefetchQuery({ ...machinesOptions, queryFn: getMachines }),
     queryClient.prefetchQuery({ ...topItemsOptions, queryFn: getTopItems }),
-    queryClient.prefetchQuery({ ...recentPullsOptions, queryFn: getRecentPulls }),
+    queryClient.prefetchQuery({ ...recentPullsOptions, queryFn: () => getRecentPulls() }),
     queryClient.prefetchQuery({ ...walletOptions, queryFn: getWallet }),
   ])
   return (

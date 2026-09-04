@@ -6,7 +6,19 @@ import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
-export const metadata: Metadata = { title: 'Claw | Beezie', description: 'Pull graded grails from the Beezie claw.' }
+const title = 'Claw | Beezie'
+const description =
+  'Pull graded grails from the Beezie claw. Every pull is a statement piece, every grail secured with Brink’s and tokenized on Beezie.'
+
+export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000',
+  ),
+  title,
+  description,
+  openGraph: { title, description, siteName: 'Beezie', type: 'website', images: [{ url: '/images/og-claw-platinum.webp', width: 1200, height: 630 }] },
+  twitter: { card: 'summary_large_image', site: '@beezie', creator: '@beezie', title, description, images: ['/images/og-claw-platinum.webp'] },
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

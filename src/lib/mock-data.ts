@@ -40,8 +40,8 @@ const ODDS: Machine['odds'] = [
 
 export const MACHINES: Machine[] = [
   { id: 'gold', name: 'Pokémon Gold Claw', description: "Every pull is a statement piece, every grail secured with Brink's and tokenized on Beezie.", price: 500, points: 250, image: '/images/machine-gold.webp', video: '/video/idle.mp4', avgValue: 505, status: 'active', odds: ODDS },
-  { id: 'silver', name: 'Silver Claw', description: 'Graded slabs and sealed product, vaulted and tokenized on Beezie.', price: 100, points: 500, image: '/images/machine-silver.webp', video: '/video/idle.mp4', avgValue: 120, status: 'active', odds: ODDS },
   { id: 'platinum', name: 'TCG Platinum', description: 'Top-tier TCG slabs only. Restocking with fresh grails.', price: 500, points: 250, image: '/images/machine-platinum.webp', video: '/video/idle.mp4', avgValue: 540, status: 'restocking', odds: ODDS },
+  { id: 'silver', name: 'Silver Claw', description: 'Graded slabs and sealed product, vaulted and tokenized on Beezie.', price: 100, points: 500, image: '/images/machine-silver.webp', video: '/video/idle.mp4', avgValue: 120, status: 'active', odds: ODDS },
   { id: 'wildcard', name: 'Wildcard', description: 'Anything goes: cards, boxes, collectibles.', price: 30, points: 15, image: '/images/machine-wildcard.webp', video: '/video/idle.mp4', avgValue: 35, status: 'active', odds: ODDS },
 ]
 
@@ -52,15 +52,40 @@ export function getMachines(): Machine[] {
 }
 
 export function getTopItems(): Item[] {
-  return ITEMS.slice(0, 9)
+  return ITEMS.slice(0, 12)
 }
 
-export function getRecentPulls(): Pull[] {
-  const users = ['Lebnani', 'kaito', 'mira.eth', 'slabking', 'noor', 'tj']
-  return users.map((user, i) => {
-    const item = ITEMS[(i + 8) % ITEMS.length]
-    return { id: `pull-${i}`, item, user, price: item.swapValue, at: new Date(Date.now() - i * 60_000).toISOString() }
-  })
+const PULLERS = ['Lebnani', 'kaito', 'mira.eth', 'slabking', 'noor', 'tj', 'grail.hunter', 'psa10only', 'vaultboy', 'aki']
+const MAX_RECENT = 50
+const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)]
+
+// Route handlers and the RSC page load this module as separate instances, so the feed lives on
+// globalThis to stay one list per process. Newest first; resets with the server, fine for a mock.
+type Feed = { pulls: Pull[]; seq: number; lastSyntheticAt: number }
+const feed: Feed = ((globalThis as { __mockFeed?: Feed }).__mockFeed ??= { pulls: [], seq: 0, lastSyntheticAt: 0 })
+const makePull = (item: Item, user: string, ageMs = 0): Pull => ({
+  id: `pull-${feed.seq++}`, item, user, price: item.swapValue, at: new Date(Date.now() - ageMs).toISOString(),
+})
+if (!feed.pulls.length) feed.pulls = Array.from({ length: 24 }, (_, i) => makePull(ITEMS[(i * 7 + 8) % ITEMS.length], PULLERS[i % PULLERS.length], (i + 1) * 90_000))
+
+function pushPulls(pulls: Pull[]) {
+  feed.pulls.unshift(...pulls)
+  feed.pulls.length = Math.min(feed.pulls.length, MAX_RECENT)
+}
+
+export function recordPulls(items: Item[], user = 'You') {
+  pushPulls(items.map((item) => makePull(item, user)))
+}
+
+// Surfaces one more pull from another user at most every SYNTHETIC_EVERY_MS, so a 10s poll shows
+// a live feed without every extra client (or SSR render) inflating it.
+export const SYNTHETIC_EVERY_MS = 10_000
+export function getRecentPulls(now = Date.now()): Pull[] {
+  if (now - feed.lastSyntheticAt >= SYNTHETIC_EVERY_MS) {
+    feed.lastSyntheticAt = now
+    pushPulls([makePull(pick(ITEMS), pick(PULLERS))])
+  }
+  return [...feed.pulls]
 }
 
 export function getWallet(): Wallet {

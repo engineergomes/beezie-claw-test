@@ -5,9 +5,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { RevealOverlay } from '@/components/reveal/reveal-overlay'
 import { ITEMS } from '@/lib/mock-data'
 import { useClawStore } from '@/lib/store'
+import { topRarity } from '@/hooks/reveal/use-reveal-video'
 
 const wrap = (ui: React.ReactElement) => render(<QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>)
 const future = new Date(Date.now() + 15 * 60_000).toISOString()
+
+describe('topRarity', () => {
+  it('picks the highest tier in the pull, base when empty', () => {
+    expect(topRarity([ITEMS[3], ITEMS[0], ITEMS[2]])).toBe('ultra-rare')
+    expect(topRarity([ITEMS[3]])).toBe(ITEMS[3].rarity)
+    expect(topRarity()).toBe('base')
+  })
+})
 
 describe('RevealOverlay', () => {
   beforeEach(() => useClawStore.getState().reset())
