@@ -7,6 +7,7 @@ import type { Machine } from '@/types'
 export function ConfirmPull({ machine }: { machine: Machine }) {
   const { isInsufficient } = usePaymentMethod(machine)
   const { isPending, confirm } = useConfirmPull(machine)
+
   return (
     <Button
       className="h-12 w-full rounded-md text-sm font-semibold md:mx-auto md:h-10 md:w-[362px]"

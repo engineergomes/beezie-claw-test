@@ -5,6 +5,7 @@ export function GET() {
     return NextResponse.json(getMachines())
   } catch (error) {
     console.error('Failed to load machines', error)
+
     return NextResponse.json({ error: 'Could not load machines' }, { status: 500 })
   }
 }

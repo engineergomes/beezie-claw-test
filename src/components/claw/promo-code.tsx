@@ -7,6 +7,7 @@ import { usePromoCode } from '@/hooks/claw/use-promo-code'
 export function PromoCode() {
   const { isOpen, toggleOpen, code, setCode, promo, isInvalid, canSubmit, submit, cancel } =
     usePromoCode()
+
   return (
     <section className="flex flex-col gap-2.5">
       <button

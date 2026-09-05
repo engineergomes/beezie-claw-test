@@ -14,6 +14,7 @@ import type { Machine } from '@/types'
 export function useOrderSummary(machine: Machine) {
   const quantity = useClawStore((state) => state.quantity)
   const promo = useClawStore((state) => state.promo)
+
   return {
     quantity,
     promo,

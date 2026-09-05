@@ -29,14 +29,17 @@ export function useFinishReveal() {
 
   const finish = async (swapIds: string[] = []) => {
     if (!pull || isBusyRef.current) return
+
     isBusyRef.current = true
     setIsBusy(true)
+
     try {
       if (swapIds.length) {
         const result = await swap.mutateAsync({
           pullId: pull.pullId,
           itemIds: swapIds,
         })
+
         toast.success('Swap success', {
           description: `Credited ${usd(result.credited)} to your wallet.`,
         })
@@ -49,14 +52,18 @@ export function useFinishReveal() {
             },
         )
       }
+
       const { pullId } = pull
+
       reset()
+
       // Record the pull now that the reveal is closed, then refetch so the items enter the feed and top items.
       try {
         await postFinish(pullId)
       } catch {
         // Feed entry is cosmetic; the pull itself already succeeded.
       }
+
       void queryClient.invalidateQueries(recentPullsOptions)
       void queryClient.invalidateQueries(topItemsOptions)
     } catch {

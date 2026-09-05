@@ -23,6 +23,7 @@ const SLIDE_MS = 3000
 /** The white box, glow and chip stay put; only the slab inside swaps, shrinking out while the next grows in. */
 function Slide({ item }: { item: Item }) {
   const glow = rarityColor(item.rarity)
+
   return (
     <div className="relative w-full">
       <span
@@ -89,7 +90,9 @@ export function PreparingModal() {
 
   useEffect(() => {
     if (!isOpen || items.length < 2) return
+
     const id = setInterval(() => setIndex((i) => (i + 1) % items.length), SLIDE_MS)
+
     return () => clearInterval(id)
   }, [isOpen, items.length])
 

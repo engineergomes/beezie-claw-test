@@ -19,6 +19,7 @@ import { PaymentMethodPicker, PaymentTabs, WalletPicker } from './payment-method
 export function PaymentModal({ machine }: { machine: Machine }) {
   const isOpen = useClawStore((state) => state.flow === 'payment')
   const close = useClawStore((state) => state.closePayment)
+
   return (
     <Dialog open={isOpen} onOpenChange={(next) => !next && close()}>
       <AnimatePresence>

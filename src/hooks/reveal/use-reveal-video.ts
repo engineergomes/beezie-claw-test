@@ -23,6 +23,7 @@ export function useRevealVideo() {
 
   useEffect(() => {
     const video = ref.current
+
     if (!video) return
     // load() re-reads <source> children, which React swaps when the rarity changes.
     // TODO: only load() when the source actually changed; otherwise just rewind.
@@ -36,8 +37,10 @@ export function useRevealVideo() {
   // Fires at the end of both the curtain's fade-in and fade-out.
   const onDimEnd = async () => {
     if (!isActive) return setIsDimmed(false)
+
     setIsDimmed(true)
     ref.current?.focus()
+
     try {
       await ref.current?.play()
     } catch {

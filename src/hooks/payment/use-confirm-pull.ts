@@ -45,7 +45,9 @@ export function useCheckout() {
       // A resumed pull (signature from localStorage) already paid; skip straight to fulfilment.
       const signature =
         req.signature ?? (await payWithWallet(req.paymentMethod, setStage, abort?.signal))
+
       setStage('fulfilling')
+
       if (
         !savePending({
           machineId: req.machineId,
@@ -62,22 +64,27 @@ export function useCheckout() {
       // Payment succeeded even if fulfillment fails; a signature-only retry must not debit again.
       if (!req.signature && req.paymentMethod !== 'card') {
         const walletKey = req.paymentMethod
+
         queryClient.setQueryData<Wallet>(
           walletOptions.queryKey,
           (wallet) => wallet && { ...wallet, [walletKey]: wallet[walletKey] - req.total },
         )
       }
+
       let dwellTimer: ReturnType<typeof setTimeout> | undefined
       let videoTimer: ReturnType<typeof setTimeout> | undefined
       let unsubscribe = () => {}
+
       try {
         const ready = new Promise<void>((resolve) => {
           if (useClawStore.getState().isVideoReady) return resolve()
+
           const done = () => {
             clearTimeout(videoTimer)
             unsubscribe()
             resolve()
           }
+
           unsubscribe = useClawStore.subscribe((state) => {
             if (state.isVideoReady) done()
           })
@@ -95,6 +102,7 @@ export function useCheckout() {
           }),
           ready,
         ])
+
         return result
       } finally {
         clearTimeout(dwellTimer)
@@ -109,7 +117,9 @@ export function useCheckout() {
     },
     onError: (error) => {
       if (error instanceof DOMException && error.name === 'AbortError') return // user closed the popup
+
       const { stage, openPayment } = useClawStore.getState()
+
       // Past signing the payment may have gone through: keep the pending signature so a retry/reload resumes it.
       toast.error(stage === 'fulfilling' ? 'Could not fetch your pull' : 'Payment failed', {
         description: 'Please try again.',
@@ -123,22 +133,28 @@ export function useCheckout() {
               }
             : undefined,
       })
+
       if (stage !== 'fulfilling') clearPending()
+
       openPayment()
     },
   })
 
   function resume() {
     const pending = readPending()
+
     if (!pending) return false
     if (useClawStore.getState().flow === 'preparing') return true
+
     useClawStore.getState().startPreparing('fulfilling')
     checkout.mutate({ ...pending, total: 0 })
+
     return true
   }
 
   function start(req: Checkout) {
     if (useClawStore.getState().flow === 'preparing' || resume()) return
+
     abort = new AbortController()
     useClawStore
       .getState()
@@ -166,5 +182,6 @@ export function useConfirmPull(machine: Machine) {
   const method = useClawStore((state) => state.paymentMethod)
   const { isPending, start } = useCheckout()
   const confirm = () => start({ machineId: machine.id, quantity, paymentMethod: method, total })
+
   return { isPending, confirm }
 }

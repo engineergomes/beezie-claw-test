@@ -22,13 +22,18 @@ export function CountUp({
   const reducedMotion = useReducedMotion()
   const count = useMotionValue(from)
   const text = useTransform(count, (v) => format(Math.round(v)))
+
   useEffect(() => {
     if (reducedMotion) {
       count.set(value)
+
       return
     }
+
     const controls = animate(count, value, { duration, ease: 'easeOut' })
+
     return () => controls.stop()
   }, [count, value, duration, reducedMotion])
+
   return <motion.span className={className}>{text}</motion.span>
 }

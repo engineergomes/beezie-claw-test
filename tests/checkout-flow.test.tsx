@@ -26,6 +26,7 @@ beforeEach(() => {
   useClawStore.getState().setVideoReady()
   vi.mocked(payWithWallet).mockImplementation(async (_method, onStage) => {
     onStage('confirming')
+
     return 'paid-signature'
   })
 })
@@ -40,10 +41,12 @@ it.each(['toast', 'confirm'])(
   'recovers failed fulfillment through %s without a second payment or debit',
   async (retry) => {
     const client = new QueryClient()
+
     client.setQueryData(walletOptions.queryKey, { beezie: 2500, external: 50 })
     const wrapper = ({ children }: { children: React.ReactNode }) => (
       <QueryClientProvider client={client}>{children}</QueryClientProvider>
     )
+
     vi.mocked(postPull).mockRejectedValueOnce(new Error('offline')).mockResolvedValue(pull)
     const first = renderHook(useCheckout, { wrapper })
 
@@ -55,14 +58,17 @@ it.each(['toast', 'confirm'])(
     expect(readPending()?.signature).toBe('paid-signature')
     expect(client.getQueryData(walletOptions.queryKey)).toEqual({ beezie: 2000, external: 50 })
     const action = vi.mocked(toast.error).mock.calls[0][1]?.action
+
     if (!action || typeof action !== 'object' || !('onClick' in action))
       throw new Error('Expected a retry action')
+
     first.unmount() // PaymentModal remounts its confirmation control on return to payment.
     const next = renderHook(useCheckout, { wrapper })
 
     await act(async () => {
       if (retry === 'toast') action.onClick({} as React.MouseEvent<HTMLButtonElement>)
       else next.result.current.start(request)
+
       action.onClick({} as React.MouseEvent<HTMLButtonElement>) // stale/repeated action while resuming
       await vi.advanceTimersByTimeAsync(MIN_DWELL_MS + 10)
     })
@@ -77,12 +83,15 @@ it.each(['toast', 'confirm'])(
 
 it('returns a failed confirmation to payment without debiting or retaining a pending pull', async () => {
   const client = new QueryClient()
+
   client.setQueryData(walletOptions.queryKey, { beezie: 2500, external: 50 })
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={client}>{children}</QueryClientProvider>
   )
+
   vi.mocked(payWithWallet).mockRejectedValueOnce(new Error('payment rejected'))
   const { result } = renderHook(useCheckout, { wrapper })
+
   await act(async () => {
     result.current.start(request)
     await vi.advanceTimersByTimeAsync(10)
@@ -98,11 +107,13 @@ it('warns on unavailable storage and retries the in-memory payment after remount
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={client}>{children}</QueryClientProvider>
   )
+
   vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
     throw new Error('quota exceeded')
   })
   vi.mocked(postPull).mockRejectedValueOnce(new Error('offline')).mockResolvedValue(pull)
   const first = renderHook(useCheckout, { wrapper })
+
   await act(async () => {
     first.result.current.start(request)
     await vi.advanceTimersByTimeAsync(10)
@@ -111,6 +122,7 @@ it('warns on unavailable storage and retries the in-memory payment after remount
   expect(readPending()?.signature).toBe('paid-signature')
   first.unmount()
   const next = renderHook(useCheckout, { wrapper })
+
   await act(async () => {
     next.result.current.start(request)
     await vi.advanceTimersByTimeAsync(MIN_DWELL_MS + 10)
@@ -128,14 +140,19 @@ it.each(['failure', 'ready', 'timeout'])(
     const wrapper = ({ children }: { children: React.ReactNode }) => (
       <QueryClientProvider client={client}>{children}</QueryClientProvider>
     )
+
     useClawStore.setState({ isVideoReady: false })
+
     if (outcome === 'failure') vi.mocked(postPull).mockRejectedValueOnce(new Error('offline'))
     else vi.mocked(postPull).mockResolvedValue(pull)
+
     const { result } = renderHook(useCheckout, { wrapper })
     const subscribe = useClawStore.subscribe
     const dispose = vi.fn()
+
     vi.spyOn(useClawStore, 'subscribe').mockImplementation((listener) => {
       const unsubscribe = subscribe(listener)
+
       return () => {
         dispose()
         unsubscribe()
@@ -143,6 +160,7 @@ it.each(['failure', 'ready', 'timeout'])(
     })
     const schedule = vi.spyOn(globalThis, 'setTimeout')
     const cancel = vi.spyOn(globalThis, 'clearTimeout')
+
     await act(async () => {
       result.current.start(request)
       await vi.advanceTimersByTimeAsync(10)
@@ -154,6 +172,7 @@ it.each(['failure', 'ready', 'timeout'])(
     const dwellTimer =
       schedule.mock.results[schedule.mock.calls.findIndex(([, delay]) => delay === MIN_DWELL_MS)]
         .value
+
     if (outcome === 'ready') {
       act(() => useClawStore.getState().setVideoReady())
       expect(cancel).toHaveBeenCalledWith(videoTimer)
@@ -164,6 +183,7 @@ it.each(['failure', 'ready', 'timeout'])(
         await vi.advanceTimersByTimeAsync(VIDEO_TIMEOUT_MS)
       })
     }
+
     expect(cancel).toHaveBeenCalledWith(videoTimer)
     expect(cancel).toHaveBeenCalledWith(dwellTimer)
     expect(dispose).toHaveBeenCalled()

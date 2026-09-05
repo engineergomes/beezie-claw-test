@@ -6,6 +6,7 @@ import type { Machine } from '@/types'
 
 export function OrderSummary({ machine }: { machine: Machine }) {
   const { quantity, promo, total, points } = useOrderSummary(machine)
+
   return (
     <section className="flex flex-col gap-2.5 md:gap-4">
       <h3 className="text-sm font-semibold">Summary</h3>

@@ -8,7 +8,9 @@ import { topItemsOptions } from '@/services/items'
 
 const wrap = (ui: React.ReactElement) => {
   const client = new QueryClient()
+
   client.setQueryData(topItemsOptions.queryKey, ITEMS.slice(0, 3))
+
   return render(<QueryClientProvider client={client}>{ui}</QueryClientProvider>)
 }
 

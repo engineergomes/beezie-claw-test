@@ -7,6 +7,7 @@ import { press } from '@/lib/motion'
 
 export function MachineSwitcher({ currentId }: { currentId: string }) {
   const { others, setMachine } = useMachineSwitcher(currentId)
+
   return (
     <section className="flex flex-col gap-3 md:gap-2.5">
       <h3 className="text-sm font-semibold md:text-base">More Claw Machines</h3>

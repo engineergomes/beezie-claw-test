@@ -10,5 +10,6 @@ let browserClient: QueryClient | undefined
 
 export function getQueryClient() {
   if (typeof window === 'undefined') return make()
+
   return (browserClient ??= make())
 }

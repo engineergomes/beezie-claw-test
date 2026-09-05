@@ -54,6 +54,7 @@ export function RevealMulti({ items, expiresAt, isBusy, onFinish }: Props) {
           const isChecked = isSelected(item.id)
           const glow = rarityColor(item.rarity)
           const isLit = rarityGlow(item.rarity) !== undefined // base/common stay plain
+
           return (
             <motion.li
               key={`${item.id}-${index}`}

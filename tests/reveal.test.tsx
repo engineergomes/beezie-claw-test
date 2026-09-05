@@ -54,13 +54,17 @@ describe('RevealOverlay', () => {
     const result = createPull('gold', 3, crypto.randomUUID())
     const item = result.items[0]
     const client = new QueryClient()
+
     client.setQueryData(walletOptions.queryKey, { beezie: 100, external: 50 })
     const fetchMock = vi.fn(async (url: string, init: RequestInit) => {
       const request = new Request(`http://localhost${url}`, init)
+
       if (url === '/api/swap') return swap(request)
       if (url === '/api/pull/finish') return finish(request)
+
       throw new Error(`Unexpected request: ${url}`)
     })
+
     vi.stubGlobal('fetch', fetchMock)
     useClawStore.getState().startVideo(result)
     useClawStore.getState().showReveal()
@@ -107,16 +111,19 @@ describe('RevealOverlay', () => {
     })
     const fetchMock = vi.fn(async (url: string) => {
       if (url === '/api/swap') await held
+
       return new Response(JSON.stringify({ ok: true, credited: 100 }), {
         headers: { 'content-type': 'application/json' },
       })
     })
+
     vi.stubGlobal('fetch', fetchMock)
     useClawStore.getState().startVideo({ pullId: 'p', items: [ITEMS[0]], expiresAt: future })
     useClawStore.getState().showReveal()
     wrap(<RevealOverlay />)
 
     const button = screen.getByRole('button', { name: 'Swap Now' })
+
     await userEvent.click(button)
     await userEvent.click(button)
     expect(fetchMock).toHaveBeenCalledTimes(1)

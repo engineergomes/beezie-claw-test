@@ -10,6 +10,7 @@ export function MachineHero({ machine }: { machine: Machine }) {
   // TODO: pause the idle video while a modal covers it or it's off screen.
   const [isPaused, setIsPaused] = useState(false) // isPaused: the still image replaces the idle video
   const showVideo = !!machine.video && !isPaused
+
   return (
     <motion.div
       variants={fadeUp}

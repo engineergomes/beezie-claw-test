@@ -12,6 +12,7 @@ import { useCheckout } from '@/hooks/payment/use-confirm-pull'
  */
 export function useResumePull() {
   const { resume } = useCheckout()
+
   useEffect(() => {
     resume()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps

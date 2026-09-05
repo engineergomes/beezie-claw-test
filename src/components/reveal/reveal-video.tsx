@@ -25,6 +25,7 @@ export function RevealVideo() {
   const { ref, isActive, isDimmed, rarity, showReveal, onCanPlayThrough, onDimEnd, onKeyDown } =
     useRevealVideo()
   const clip = `/video/${CLIP[rarity]}`
+
   return (
     <>
       <motion.div

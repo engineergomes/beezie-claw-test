@@ -9,11 +9,13 @@ describe('payWithWallet', () => {
   it('external wallet goes signing → confirming; custodial skips the popup', async () => {
     const stages: PrepareStage[] = []
     const external = payWithWallet('external', (stage) => stages.push(stage))
+
     await vi.advanceTimersByTimeAsync(3500)
     expect(await external).toMatch(/^sig-/)
     expect(stages).toEqual(['signing', 'confirming'])
     stages.length = 0
     const custodial = payWithWallet('beezie', (stage) => stages.push(stage))
+
     await vi.advanceTimersByTimeAsync(800)
     await custodial
     expect(stages).toEqual(['confirming'])
@@ -21,6 +23,7 @@ describe('payWithWallet', () => {
 
   it('rejects at once when the signal is already aborted', async () => {
     const controller = new AbortController()
+
     controller.abort(new DOMException('Cancelled', 'AbortError'))
     await expect(payWithWallet('external', () => {}, controller.signal)).rejects.toMatchObject({
       name: 'AbortError',
@@ -30,6 +33,7 @@ describe('payWithWallet', () => {
   it('rejects with the abort reason when the popup is cancelled', async () => {
     const controller = new AbortController()
     const promise = payWithWallet('external', () => {}, controller.signal)
+
     controller.abort(new DOMException('Cancelled', 'AbortError'))
     await expect(promise).rejects.toMatchObject({ name: 'AbortError' })
   })
@@ -50,6 +54,7 @@ describe('pending pull storage', () => {
       paymentMethod: 'external' as const,
       signature: 'paid',
     }
+
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('quota exceeded')
     })
@@ -65,6 +70,7 @@ describe('pending pull storage', () => {
       paymentMethod: 'external',
       signature: 'sig-valid',
     }
+
     for (const invalid of [
       null,
       [],
@@ -86,6 +92,7 @@ describe('pending pull storage', () => {
       paymentMethod: 'external' as const,
       signature: 'sig-1',
     }
+
     savePending(pending)
     expect(readPending()).toEqual(pending)
     localStorage.setItem('beezie.pendingPull', '{"nope":1}')

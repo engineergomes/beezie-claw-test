@@ -12,6 +12,7 @@ import { QuantityStepper } from './quantity-stepper'
 
 export function MachinePanel({ machine }: { machine: Machine }) {
   const { isRestocking, label, openPayment } = useStartNow(machine)
+
   return (
     <motion.div
       variants={fadeUp}

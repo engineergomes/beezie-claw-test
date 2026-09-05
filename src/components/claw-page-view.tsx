@@ -15,9 +15,12 @@ import { TopItems } from '@/components/claw/top-items'
 
 export function ClawPageView() {
   const machine = useCurrentMachine()
+
   useResumePull()
+
   // TODO: show an error with a retry instead of a blank page when machines fail to load.
   if (!machine) return null
+
   return (
     <motion.main
       variants={stagger(0.08)}

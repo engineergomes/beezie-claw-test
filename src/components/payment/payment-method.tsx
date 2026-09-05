@@ -12,6 +12,7 @@ const DISABLED = 'border-border-strong opacity-40 cursor-not-allowed'
 export function PaymentTabs({ machine }: { machine: Machine }) {
   const { tab: activeTab, setTab, wallets } = usePaymentMethod(machine)
   const noWallet = wallets.every((wallet) => wallet.disabled) // nothing can cover the total: only card works
+
   return (
     <div
       className="flex h-12 rounded-lg border border-border bg-card p-1 md:hidden"
@@ -38,6 +39,7 @@ export function PaymentTabs({ machine }: { machine: Machine }) {
 /** Desktop only: wallets + card radio list. */
 export function PaymentMethodPicker({ machine }: { machine: Machine }) {
   const { method, setMethod, wallets } = usePaymentMethod(machine)
+
   return (
     <section className="hidden flex-col gap-4 md:flex">
       <h3 className="text-sm font-semibold">Pay with</h3>
@@ -77,7 +79,9 @@ export function PaymentMethodPicker({ machine }: { machine: Machine }) {
 /** Mobile only: wallet radio, shown under the Wallet tab. */
 export function WalletPicker({ machine }: { machine: Machine }) {
   const { tab, method, setMethod, wallets } = usePaymentMethod(machine)
+
   if (tab !== 'wallet') return null
+
   return (
     <section className="flex flex-col gap-2.5 md:hidden">
       <h3 className="text-sm font-medium">Choose Wallet</h3>

@@ -9,10 +9,13 @@ import type { Odds } from '@/types'
 function OddCard({ odd }: { odd: Odds }) {
   const prev = useRef(odd.pct)
   const [isBumping, setIsBumping] = useState(false)
+
   useEffect(() => {
     if (prev.current !== odd.pct) setIsBumping(true)
+
     prev.current = odd.pct
   }, [odd.pct])
+
   return (
     <li
       onAnimationEnd={() => setIsBumping(false)}

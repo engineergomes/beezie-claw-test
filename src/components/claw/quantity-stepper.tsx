@@ -12,6 +12,7 @@ const tap = { whileTap: { scale: 0.8 }, transition: spring.snappy }
 export function QuantityStepper() {
   const { quantity, canDecrease, canIncrease, decrease, increase } = useQuantity()
   const [direction, setDirection] = useState(1)
+
   return (
     <div className="flex h-12 items-center gap-2 rounded-[10px] border border-border bg-secondary px-2 md:gap-3 md:px-3">
       <motion.button

@@ -16,6 +16,7 @@ export function useQuantity() {
   const canIncrease = quantity < MAX_QUANTITY
   const decrease = () => setQuantity(quantity - 1)
   const increase = () => setQuantity(quantity + 1)
+
   return {
     quantity,
     canDecrease,

@@ -13,6 +13,7 @@ export function rarityFor(fmv: number): Rarity {
   if (fmv >= 5001) return Rarity.Rare
   if (fmv >= 1501) return Rarity.Uncommon
   if (fmv >= 501) return Rarity.Common
+
   return Rarity.Base
 }
 
@@ -116,6 +117,7 @@ const FEED_ODDS: Machine['odds'] = ODDS.map((odd) => ({
 export function drawItem(odds: Machine['odds'] = ODDS, roll = Math.random() * 100): Item {
   let acc = 0
   const hit = odds.find((odd) => (acc += odd.pct) > roll) ?? odds[odds.length - 1]
+
   return pick(BY_RARITY[hit.rarity])
 }
 
@@ -212,6 +214,7 @@ const makePull = (item: Item, user: string, ageMs = 0): Pull => ({
   user,
   at: new Date(Date.now() - ageMs).toISOString(),
 })
+
 if (!feed.pulls.length)
   feed.pulls = Array.from({ length: 24 }, (_, i) =>
     makePull(drawItem(FEED_ODDS), PULLERS[i % PULLERS.length], (i + 1) * 90_000),
@@ -234,12 +237,14 @@ export function getRecentPulls(now = Date.now()): Pull[] {
     feed.lastSyntheticAt = now
     pushPulls([makePull(drawItem(FEED_ODDS), pick(PULLERS))])
   }
+
   return [...feed.pulls]
 }
 
 /** Top items = the most valuable distinct items actually pulled (feed), newest first on ties. */
 export function getTopItems(): Item[] {
   const seen = new Set<string>()
+
   return feed.pulls
     .map((pull) => pull.item)
     .filter((item) => !seen.has(item.id) && seen.add(item.id))
@@ -263,12 +268,15 @@ export const hasPull = (signature: string) => pullsBySignature.has(signature)
 // TODO: index by pullId if this ever gets big.
 export function getPull(pullId: string) {
   const pulls = [...pullsBySignature.values()]
+
   return pulls.find((result) => result.pullId === pullId)
 }
 
 export function createPull(machineId: string, quantity: number, signature: string): PullResult {
   const existing = pullsBySignature.get(signature)
+
   if (existing) return existing
+
   // TODO: random sort isn't a fair shuffle; use Fisher-Yates.
   const pool = [...ITEMS].sort(() => Math.random() - 0.5)
   const result: PullResult = {
@@ -276,7 +284,9 @@ export function createPull(machineId: string, quantity: number, signature: strin
     items: Array.from({ length: quantity }, (_, i) => pool[i % pool.length]),
     expiresAt: new Date(Date.now() + 15 * 60_000).toISOString(),
   }
+
   pullsBySignature.set(signature, result)
+
   return result
 }
 
@@ -284,11 +294,15 @@ export function createPull(machineId: string, quantity: number, signature: strin
 // list while you're looking at it. Once per pullId; a reload-and-finish again is a no-op.
 const finished: Set<string> = ((globalThis as { __mockFinished?: Set<string> }).__mockFinished ??=
   new Set())
+
 export function finishPull(pullId: string): boolean {
   const pull = getPull(pullId)
+
   if (!pull || finished.has(pullId)) return false
+
   finished.add(pullId)
   recordPulls(pull.items)
+
   return true
 }
 

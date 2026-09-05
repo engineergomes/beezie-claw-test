@@ -12,5 +12,6 @@ import type { Machine } from '@/types'
 export function useStartNow(machine: Machine) {
   const openPayment = useClawStore((state) => state.openPayment)
   const isRestocking = machine.status === 'restocking'
+
   return { isRestocking, label: isRestocking ? 'Restocking soon' : 'Start Now', openPayment }
 }

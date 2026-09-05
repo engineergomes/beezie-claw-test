@@ -25,6 +25,7 @@ export function usePaymentMethod(machine: Machine) {
   const setMethod = useClawStore((state) => state.setPaymentMethod)
   const balance = method === 'card' ? undefined : wallet?.[method]
   const isInsufficient = balance !== undefined && balance < total
+
   // Wallets that can't cover the total are disabled; if the selected one becomes disabled
   // (quantity/promo changed, or it was the default) fall back to card so Confirm stays reachable.
   useEffect(() => {

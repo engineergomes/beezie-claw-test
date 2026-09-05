@@ -10,6 +10,7 @@ export function TopItems() {
   const { data: items = [] } = useTopItems()
   const ref = useRef<HTMLUListElement>(null)
   const isInView = useInView(ref, inView)
+
   return (
     <GalleryCard title="Top Items">
       <motion.ul

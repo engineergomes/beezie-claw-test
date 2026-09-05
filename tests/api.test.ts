@@ -36,6 +36,7 @@ describe('api', () => {
       'POST /api/swap',
       () => {
         const result = createPull('gold', 1, crypto.randomUUID())
+
         return swap(post({ pullId: result.pullId, itemIds: [result.items[0].id] }))
       },
       'swap items',
@@ -49,8 +50,10 @@ describe('api', () => {
       const json = vi.spyOn(NextResponse, 'json').mockImplementationOnce(() => {
         throw failure
       })
+
       try {
         const response = await handler()
+
         expect(response.status).toBe(500)
         expect(response.headers.get('content-type')).toContain('application/json')
         expect(await response.json()).toEqual({ error: `Could not ${operation}` })
@@ -65,6 +68,7 @@ describe('api', () => {
     for (const handler of [pull, promo, swap, finish]) {
       for (const body of ['null', '[]', '1', 'true', '"text"', '{']) {
         const response = await handler(new Request('http://x', { method: 'POST', body }))
+
         expect(response.status).toBe(400)
       }
     }
@@ -75,6 +79,7 @@ describe('api', () => {
     const response = await swap(
       post({ pullId: result.pullId, itemIds: chosen.map((item) => item.id) }),
     )
+
     expect(response.status).toBe(200)
     expect(await response.json()).toEqual({
       ok: true,
@@ -85,6 +90,7 @@ describe('api', () => {
     const result = createPull('gold', 2, crypto.randomUUID())
     const own = result.items[0].id
     const outside = ITEMS.find((item) => !result.items.some((drawn) => drawn.id === item.id))!.id
+
     for (const body of [
       {},
       { itemIds: [own] },
@@ -107,15 +113,18 @@ describe('api', () => {
       })),
     ]) {
       const response = await swap(post(body))
+
       expect(response.status).toBe(400)
       expect(await response.json()).toEqual({ error: 'invalid request' })
     }
   })
   it('separate payments in the same millisecond get independently finishable pulls', async () => {
     const now = vi.spyOn(Date, 'now').mockReturnValue(1_800_000_000_000)
+
     try {
       const first = await (await pull(post({ machineId: 'gold', quantity: 1 }))).json()
       const second = await (await pull(post({ machineId: 'gold', quantity: 1 }))).json()
+
       expect(first.pullId).not.toBe(second.pullId)
       expect((await (await finish(post({ pullId: first.pullId }))).json()).recorded).toBe(true)
       expect((await (await finish(post({ pullId: second.pullId }))).json()).recorded).toBe(true)
@@ -125,22 +134,28 @@ describe('api', () => {
   })
   it('GET /api/machines returns 4 machines', async () => {
     const data = await (await machines()).json()
+
     expect(data).toHaveLength(4)
   })
   it('POST /api/pull returns quantity items', async () => {
     const res = await pull(post({ machineId: 'gold', quantity: 3 }))
     const data = await res.json()
+
     expect(data.items).toHaveLength(3)
     expect(new Date(data.expiresAt).getTime()).toBeGreaterThan(Date.now())
   })
   it('recent feed adds one synthetic pull per interval, newest first, capped at 50', () => {
     const t0 = Date.now() + SYNTHETIC_EVERY_MS
     const first = getRecentPulls(t0)
+
     expect(getRecentPulls(t0 + 1)).toHaveLength(first.length)
     const later = getRecentPulls(t0 + SYNTHETIC_EVERY_MS)
+
     expect(later).toHaveLength(first.length + 1)
     expect(later[1].id).toBe(first[0].id)
+
     for (let i = 2; i < 40; i++) getRecentPulls(t0 + i * SYNTHETIC_EVERY_MS)
+
     expect(getRecentPulls(t0 + 41 * SYNTHETIC_EVERY_MS).length).toBeLessThanOrEqual(50)
   })
   it('POST /api/pull/finish records the pull in the recent feed as You, once', async () => {
@@ -148,9 +163,11 @@ describe('api', () => {
     const before = (await (await recent()).json()).filter(
       (p: { user: string }) => p.user === 'You',
     ).length
+
     expect((await (await finish(post({ pullId }))).json()).recorded).toBe(true)
     expect((await (await finish(post({ pullId }))).json()).recorded).toBe(false)
     const mine = (await (await recent()).json()).filter((p: { user: string }) => p.user === 'You')
+
     expect(mine.length - before).toBe(2)
     expect(
       mine.slice(0, 2).map((p: { user: string; item: { id: string } }) => [p.user, p.item.id]),
@@ -171,6 +188,7 @@ describe('api', () => {
     expect(await (await promo(post({ code: 'nope' }))).json()).toEqual({
       valid: false,
     })
+
     for (const body of [{}, { code: 123 }, { code: null }])
       expect((await promo(post(body))).status).toBe(400)
   })

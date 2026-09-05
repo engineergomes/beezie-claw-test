@@ -22,23 +22,30 @@ function useWalletGain() {
   const prev = useRef(balance)
   const [shown, setShown] = useState(balance)
   const [gain, setGain] = useState<{ from: number } | null>(null)
+
   useEffect(() => {
     const before = prev.current
+
     prev.current = balance
+
     if (balance === undefined || before === undefined || balance <= before) {
       setShown(balance)
+
       return
     }
+
     const show = setTimeout(() => {
       setGain({ from: before })
       setShown(balance)
     }, TOAST_MS)
     const hide = setTimeout(() => setGain(null), TOAST_MS + GAIN_MS)
+
     return () => {
       clearTimeout(show)
       clearTimeout(hide)
     }
   }, [balance])
+
   return { balance: shown, gain }
 }
 
@@ -80,6 +87,7 @@ function WalletPill({
 
 export function Header() {
   const { balance, gain } = useWalletGain()
+
   return (
     <header className="sticky top-0 z-50 flex h-16 bg-background items-center justify-between px-4 md:h-21 md:px-[50px]">
       <Link href="/" aria-label="Beezie home">

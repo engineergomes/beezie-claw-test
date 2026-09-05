@@ -8,6 +8,7 @@ describe('claw store', () => {
 
   it('clamps quantity to 1..10', () => {
     const store = useClawStore.getState()
+
     store.setQuantity(0)
     expect(useClawStore.getState().quantity).toBe(1)
     store.setQuantity(99)
@@ -18,6 +19,7 @@ describe('claw store', () => {
 
   it('walks flow idle → payment → preparing → video → reveal → idle', () => {
     const store = useClawStore.getState()
+
     expect(store.flow).toBe('idle')
     store.openPayment()
     expect(useClawStore.getState().flow).toBe('payment')
@@ -41,6 +43,7 @@ describe('claw store', () => {
 
   it('toggles and selects all', () => {
     const store = useClawStore.getState()
+
     store.toggleSelect('a')
     store.toggleSelect('b')
     store.toggleSelect('a')
@@ -53,12 +56,14 @@ describe('claw store', () => {
 
   it('reset keeps machine and payment method but clears quantity/promo', () => {
     const store = useClawStore.getState()
+
     store.setMachine('silver')
     store.setPaymentMethod('card')
     store.setQuantity(5)
     store.setPromo({ code: 'RAFA10', discount: 0.1 })
     store.reset()
     const next = useClawStore.getState()
+
     expect(next.machineId).toBe('silver')
     expect(next.paymentMethod).toBe('card')
     expect(next.quantity).toBe(1)

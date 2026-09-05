@@ -11,7 +11,9 @@ import { RevealSingle } from './reveal-single'
 export function RevealOverlay() {
   const pull = useClawStore((state) => (state.flow === 'reveal' ? state.pull : null))
   const { finish, isBusy } = useFinishReveal()
+
   if (!pull) return null
+
   const items = pull.items
 
   return (

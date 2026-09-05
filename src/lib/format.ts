@@ -17,6 +17,7 @@ export const RARITY_ORDER: Rarity[] = [
 /** Highest tier among the items; base when empty. */
 export function topRarity(items: Item[] = []): Rarity {
   const hasRarity = (rarity: Rarity) => items.some((item) => item.rarity === rarity)
+
   return RARITY_ORDER.find(hasRarity) ?? Rarity.Base
 }
 

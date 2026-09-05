@@ -12,11 +12,13 @@ const IDLE_MS = 700
 export function useScrolling() {
   const [isScrolling, setIsScrolling] = useState(false)
   const idle = useRef<ReturnType<typeof setTimeout>>(undefined)
+
   useEffect(() => () => clearTimeout(idle.current), [])
   const onScroll = () => {
     setIsScrolling(true)
     clearTimeout(idle.current)
     idle.current = setTimeout(() => setIsScrolling(false), IDLE_MS)
   }
+
   return { onScroll, 'data-scrolling': isScrolling || undefined }
 }

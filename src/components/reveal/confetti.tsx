@@ -21,6 +21,7 @@ const COUNT: Record<Rarity, number> = {
 export function Confetti({ rarity }: { rarity: Rarity }) {
   const pieces = useMemo(() => {
     const colors = [rarityColor(rarity), '#ffffff', 'var(--primary)']
+
     return Array.from({ length: COUNT[rarity] }, (_, i) => ({
       left: `${(i * 37) % 100}%`,
       delay: `${((i * 13) % 20) / 10}s`,
@@ -30,7 +31,9 @@ export function Confetti({ rarity }: { rarity: Rarity }) {
       round: i % 4 === 0,
     }))
   }, [rarity])
+
   if (!pieces.length) return null
+
   return createPortal(
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[60] overflow-hidden">
       {pieces.map((p, i) => (

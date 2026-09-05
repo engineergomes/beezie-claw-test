@@ -17,6 +17,7 @@ vi.mock('motion/react', async (original) => ({
 
 it('shows final CountUp values without a tween under reduced motion', async () => {
   const { rerender } = render(<CountUp value={100} />)
+
   await waitFor(() => expect(screen.getByText('$100')).toBeInTheDocument())
   rerender(<CountUp value={200} />)
   await waitFor(() => expect(screen.getByText('$200')).toBeInTheDocument())
@@ -28,8 +29,10 @@ it('shows final CountUp values without a tween under reduced motion', async () =
 
 it('clears a pending scroll timeout when the scroll box unmounts', () => {
   vi.useFakeTimers()
+
   try {
     const { result, unmount } = renderHook(useScrolling)
+
     act(() => result.current.onScroll())
     expect(result.current['data-scrolling']).toBe(true)
     expect(vi.getTimerCount()).toBe(1)
@@ -44,6 +47,7 @@ it('renders the initial feed, later arrivals and replacement batches', async () 
   const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } })
   const first = { id: 'first', item: ITEMS[0], user: 'First user', at: '2026-09-04T00:00:00Z' }
   const second = { ...first, id: 'second', user: 'Second user' }
+
   client.setQueryData(recentPullsOptions.queryKey, [])
   render(
     <QueryClientProvider client={client}>

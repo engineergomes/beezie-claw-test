@@ -12,6 +12,7 @@ export const dynamic = 'force-dynamic'
 
 export default async function Page() {
   const queryClient = getQueryClient()
+
   // Server-side: read fixtures directly instead of fetching our own route handlers.
   await Promise.all([
     queryClient.query({ ...machinesOptions, queryFn: getMachines }),
@@ -19,6 +20,7 @@ export default async function Page() {
     queryClient.query({ ...recentPullsOptions, queryFn: () => getRecentPulls() }),
     queryClient.query({ ...walletOptions, queryFn: getWallet }),
   ])
+
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
       <Header />

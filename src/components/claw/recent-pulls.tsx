@@ -20,6 +20,7 @@ const row: Variants = {
 
 // Rows are ~600px wide, so 2% would be 6px a side; 1% keeps the lift subtle and inside the list padding.
 const rowPress = { ...press, whileHover: { scale: 1.01 } }
+
 import { GalleryCard } from './gallery-card'
 
 export function RecentPulls() {
@@ -29,12 +30,15 @@ export function RecentPulls() {
   const isInView = useInView(ref, inView)
   // Keep only the current batch and its newcomer order; the first non-empty batch has no newcomers.
   const [snapshot, setSnapshot] = useState({ data, arrivals: [] as string[] })
+
   if (snapshot.data !== data) {
     const shown = new Set(snapshot.data?.map((pull) => pull.id))
     const newcomers = pulls.filter((pull) => !shown.has(pull.id))
     const arrivals = shown.size ? newcomers.map((pull) => pull.id) : []
+
     setSnapshot({ data, arrivals })
   }
+
   return (
     <GalleryCard title="Recent Pulls">
       {/* `animate` (not whileInView) so pulls that mount after the list has been seen still inherit

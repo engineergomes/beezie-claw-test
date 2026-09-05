@@ -5,6 +5,7 @@ export function GET() {
     return NextResponse.json(getRecentPulls())
   } catch (error) {
     console.error('Failed to load recent pulls', error)
+
     return NextResponse.json({ error: 'Could not load recent pulls' }, { status: 500 })
   }
 }

@@ -7,6 +7,7 @@ import { fadeUp } from '@/lib/motion'
 // itself back, so the scrollbar sits on the card edge instead of eating the content width.
 export function GalleryCard({ title, children }: { title: string; children: React.ReactNode }) {
   const scrollProps = useScrolling()
+
   return (
     <motion.section
       variants={fadeUp}
