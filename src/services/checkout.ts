@@ -1,4 +1,4 @@
-import type { PaymentMethod, PendingPull, PrepareStage } from '@/types'
+import { MAX_QUANTITY, PAYMENT_METHODS, type PaymentMethod, type PendingPull, type PrepareStage } from '@/types'
 
 // Mock of the Solana checkout. Real one, same shape:
 //   external wallet → build tx (recentBlockhash) → wallet.signTransaction → sendRawTransaction
@@ -58,23 +58,25 @@ export function clearPending() {
   } catch {}
 }
 
+const isNonEmptyString = (value: unknown): value is string => typeof value === 'string' && value.trim() !== ''
+
+/** True when a value read from storage is a complete, in-range pending pull. */
+function isPendingPull(value: unknown): value is PendingPull {
+  if (!value || typeof value !== 'object') return false
+  const { signature, machineId, quantity, paymentMethod } = value as Record<string, unknown>
+  const hasIds = isNonEmptyString(signature) && isNonEmptyString(machineId)
+  const hasQuantity =
+    typeof quantity === 'number' && Number.isInteger(quantity) && quantity >= 1 && quantity <= MAX_QUANTITY
+  const hasMethod = PAYMENT_METHODS.includes(paymentMethod as PaymentMethod)
+  return hasIds && hasQuantity && hasMethod
+}
+
 export function readPending(): PendingPull | null {
   if (pendingFallback) return pendingFallback
   try {
     const raw = localStorage.getItem(KEY)
-    const pending = raw ? (JSON.parse(raw) as Partial<PendingPull>) : null
-    return pending &&
-      typeof pending.signature === 'string' &&
-      pending.signature.trim() &&
-      typeof pending.machineId === 'string' &&
-      pending.machineId.trim() &&
-      typeof pending.quantity === 'number' &&
-      Number.isInteger(pending.quantity) &&
-      pending.quantity >= 1 &&
-      pending.quantity <= 10 &&
-      (pending.paymentMethod === 'beezie' || pending.paymentMethod === 'external' || pending.paymentMethod === 'card')
-      ? (pending as PendingPull)
-      : null
+    const parsed: unknown = raw ? JSON.parse(raw) : null
+    return isPendingPull(parsed) ? parsed : null
   } catch {
     return null
   }

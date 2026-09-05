@@ -4,6 +4,9 @@ import type { PaymentMethod } from './payment'
 /** One entry of the recent pulls feed. */
 export type Pull = { id: string; item: Item; user: string; at: string }
 
+/** Most pulls a single checkout can buy. */
+export const MAX_QUANTITY = 10
+
 /** Body of POST /api/pull. */
 export type PullRequest = { machineId: string; quantity: number; paymentMethod: PaymentMethod; signature: string }
 export type PullResult = { pullId: string; items: Item[]; expiresAt: string }

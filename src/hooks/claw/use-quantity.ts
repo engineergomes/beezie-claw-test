@@ -1,5 +1,6 @@
 'use client'
-import { MAX_QUANTITY, useClawStore } from '@/lib/store'
+import { useClawStore } from '@/lib/store'
+import { MAX_QUANTITY } from '@/types'
 
 /**
  * The "how many pulls" stepper.

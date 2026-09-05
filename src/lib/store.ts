@@ -1,7 +1,7 @@
 import { create } from 'zustand'
+import { MAX_QUANTITY } from '@/types'
 import type { PaymentMethod, PrepareStage, PullResult } from '@/types'
 
-export const MAX_QUANTITY = 10
 export type Flow = 'idle' | 'payment' | 'preparing' | 'video' | 'reveal'
 type Promo = { code: string; discount: number }
 
