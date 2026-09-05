@@ -14,10 +14,10 @@ export default async function Page() {
   const queryClient = getQueryClient()
   // Server-side: read fixtures directly instead of fetching our own route handlers.
   await Promise.all([
-    queryClient.prefetchQuery({ ...machinesOptions, queryFn: getMachines }),
-    queryClient.prefetchQuery({ ...topItemsOptions, queryFn: getTopItems }),
-    queryClient.prefetchQuery({ ...recentPullsOptions, queryFn: () => getRecentPulls() }),
-    queryClient.prefetchQuery({ ...walletOptions, queryFn: getWallet }),
+    queryClient.query({ ...machinesOptions, queryFn: getMachines }),
+    queryClient.query({ ...topItemsOptions, queryFn: getTopItems }),
+    queryClient.query({ ...recentPullsOptions, queryFn: () => getRecentPulls() }),
+    queryClient.query({ ...walletOptions, queryFn: getWallet }),
   ])
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
