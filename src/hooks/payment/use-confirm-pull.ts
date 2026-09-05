@@ -122,6 +122,7 @@ export function useCheckout() {
   }
 }
 
+/** Confirm button for the payment modal: starts checkout with the current quantity, promo and payment method. */
 export function useConfirmPull(machine: Machine) {
   const { qty, total } = useOrderSummary(machine)
   const method = useClawStore((state) => state.paymentMethod)

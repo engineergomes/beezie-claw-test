@@ -11,6 +11,7 @@ import { walletOptions } from '@/services/wallet'
 
 export type FinishReveal = (swapIds?: string[]) => Promise<void>
 
+/** Closes the reveal: swaps the given items for wallet credit, then records the pull in the feed. Guards against re-entry. */
 export function useFinishReveal() {
   const queryClient = useQueryClient()
   const pull = useClawStore((state) => state.pull)

@@ -2,6 +2,7 @@
 import { useClawStore } from '@/lib/store'
 import type { Item } from '@/lib/types'
 
+/** Which revealed items are selected for swap, select/clear all, and the credit total. */
 export function useRevealSelection(items: Item[]) {
   const selected = useClawStore((state) => state.selected)
   const toggle = useClawStore((state) => state.toggleSelect)

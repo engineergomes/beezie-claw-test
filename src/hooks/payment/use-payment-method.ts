@@ -8,6 +8,7 @@ import { useWallet } from '@/hooks/queries/use-wallet'
 
 export type PaymentTab = 'wallet' | 'card'
 
+/** Payment method selection: wallet/card tab, wallet balances, and whether the selected one can cover the total. */
 export function usePaymentMethod(machine: Machine) {
   // TODO: call this once in PaymentModal and pass the result down; four children run it today.
   // TODO: while the wallet is still loading, don't let the user confirm with it.

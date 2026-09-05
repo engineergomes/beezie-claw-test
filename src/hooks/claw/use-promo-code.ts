@@ -5,6 +5,7 @@ import { toast } from 'sonner'
 import { useClawStore } from '@/lib/store'
 import { postPromo } from '@/services/promo'
 
+/** Promo code form state: open/close, input value, submit through the API and cancel an applied code. */
 export function usePromoCode() {
   const [open, setOpen] = useState(false)
   const [code, setCode] = useState('')

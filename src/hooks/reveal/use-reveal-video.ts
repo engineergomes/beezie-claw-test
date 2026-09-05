@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useClawStore } from '@/lib/store'
 import { topRarity } from '@/lib/format'
 
+/** Drives the reveal clip: loads it when the video flow starts, plays once the curtain is down, and skips on Enter/Escape. */
 export function useRevealVideo() {
   const ref = useRef<HTMLVideoElement>(null)
   const active = useClawStore((state) => state.flow === 'video')
