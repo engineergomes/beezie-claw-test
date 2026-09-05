@@ -1,4 +1,4 @@
-import { ItemImage } from './image'
+import { ItemImage } from './item-image'
 import { RARITY_TEXT, rarityGlow, usd } from '@/lib/format'
 import type { Item } from '@/types'
 

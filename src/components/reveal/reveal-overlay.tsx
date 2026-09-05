@@ -5,8 +5,8 @@ import { motion } from 'motion/react'
 import { useFinishReveal } from '@/hooks/reveal/use-finish-reveal'
 import { spring } from '@/lib/motion'
 import { useClawStore } from '@/lib/store'
-import { RevealMulti } from './multi'
-import { RevealSingle } from './single'
+import { RevealMulti } from './reveal-multi'
+import { RevealSingle } from './reveal-single'
 
 export function RevealOverlay() {
   const pull = useClawStore((state) => (state.flow === 'reveal' ? state.pull : null))

@@ -2,7 +2,7 @@
 import { CircleHelp } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { usd } from '@/lib/format'
-import { OddCard } from './card'
+import { OddCard } from './odd-card'
 import type { Odds } from '@/types'
 
 export function OddsGrid({ odds, avgValue }: { odds: Odds[]; avgValue: number }) {

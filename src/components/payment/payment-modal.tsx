@@ -14,8 +14,8 @@ import { useClawStore } from '@/lib/store'
 import type { Machine } from '@/types'
 import { ConfirmPull } from './confirm-pull'
 import { OrderSummary } from './order-summary'
-import { PaymentMethodPicker } from './method-picker'
-import { PaymentTabs } from './tabs'
+import { PaymentMethodPicker } from './payment-method-picker'
+import { PaymentTabs } from './payment-tabs'
 import { WalletPicker } from './wallet-picker'
 
 export function PaymentModal({ machine }: { machine: Machine }) {
