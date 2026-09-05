@@ -2,6 +2,8 @@
 
 Technical test for Beezie. Claw pull + reveal experience built from the Figma spec: pick a machine, pay, watch the reveal clip, then keep or swap what you pulled. A frontend demo backed by in-memory Next.js route handlers; payments and wallet balances are simulated.
 
+**Live demo:** https://beezie-claw-test.vercel.app/
+
 ## Stack
 
 Next.js 16 (App Router) · React 19 · Tailwind v4 · Radix (shadcn-style primitives) · Motion · Zustand · TanStack Query · Vitest + Testing Library.
