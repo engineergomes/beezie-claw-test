@@ -13,7 +13,7 @@ import { MobileActionBar } from '@/components/claw/mobile-action-bar'
 import { RecentPulls } from '@/components/claw/recent-pulls'
 import { TopItems } from '@/components/claw/top-items'
 
-export function ClawView() {
+export function ClawPageView() {
   const machine = useCurrentMachine()
   useResumePull()
   // TODO: show an error with a retry instead of a blank page when machines fail to load.
