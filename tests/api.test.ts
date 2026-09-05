@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Rarity } from '@/lib/types'
+import { Rarity } from '@/types'
 import { NextResponse } from 'next/server'
 import { POST as pull } from '@/app/api/pull/route'
 import { POST as finish } from '@/app/api/pull/finish/route'

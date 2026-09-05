@@ -1,6 +1,6 @@
 'use client'
 import { useClawStore } from '@/lib/store'
-import type { Item } from '@/lib/types'
+import type { Item } from '@/types'
 
 /**
  * Selection state for the multi-item reveal.

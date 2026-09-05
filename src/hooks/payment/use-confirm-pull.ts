@@ -2,7 +2,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { useClawStore } from '@/lib/store'
-import type { Machine, PaymentMethod, Wallet } from '@/lib/types'
+import type { Machine, PaymentMethod, Wallet } from '@/types'
 import { clearPending, payWithWallet, readPending, savePending } from '@/services/checkout'
 import { postPull } from '@/services/pulls'
 import { walletOptions } from '@/services/wallet'

@@ -2,7 +2,7 @@
 import { useEffect } from 'react'
 import { usd } from '@/lib/format'
 import { useClawStore } from '@/lib/store'
-import type { Machine, PaymentMethod } from '@/lib/types'
+import type { Machine, PaymentMethod } from '@/types'
 import { useOrderSummary } from '@/hooks/payment/use-order-summary'
 import { useWallet } from '@/hooks/queries/use-wallet'
 

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { clearPending, payWithWallet, readPending, savePending } from '@/services/checkout'
-import type { PrepareStage } from '@/lib/types'
+import type { PrepareStage } from '@/types'
 
 describe('payWithWallet', () => {
   beforeEach(() => vi.useFakeTimers())

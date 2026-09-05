@@ -1,5 +1,5 @@
 import { queryOptions } from '@tanstack/react-query'
-import type { Item } from '@/lib/types'
+import type { Item } from '@/types'
 import { fetchJson } from './http'
 
 export const fetchTopItems = () => fetchJson<Item[]>('/api/items/top')

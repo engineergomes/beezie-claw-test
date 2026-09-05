@@ -1,4 +1,4 @@
-import { Rarity, type Item, type Machine, type Pull, type PullResult, type PromoResult, type Wallet } from './types'
+import { Rarity, type Item, type Machine, type Pull, type PullResult, type PromoResult, type Wallet } from '@/types'
 
 export function rarityFor(fmv: number): Rarity {
   if (fmv >= 8001) return Rarity.UltraRare

@@ -2,7 +2,7 @@
 import { useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { rarityColor } from '@/lib/format'
-import { Rarity } from '@/lib/types'
+import { Rarity } from '@/types'
 
 // More pieces the rarer the pull; none for base so the screen stays honest about a $30 hit.
 const COUNT: Record<Rarity, number> = {

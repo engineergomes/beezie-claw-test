@@ -1,5 +1,5 @@
 import { queryOptions } from '@tanstack/react-query'
-import type { Wallet } from '@/lib/types'
+import type { Wallet } from '@/types'
 import { fetchJson } from './http'
 
 export const fetchWallet = () => fetchJson<Wallet>('/api/wallet')

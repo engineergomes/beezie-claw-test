@@ -1,7 +1,7 @@
 'use client'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { usePaymentMethod } from '@/hooks/payment/use-payment-method'
-import type { Machine, PaymentMethod } from '@/lib/types'
+import type { Machine, PaymentMethod } from '@/types'
 
 const OPTION = 'flex min-h-16 cursor-pointer items-center gap-2.5 rounded-[10px] border px-3 py-4'
 const ON = 'border-2 border-primary bg-secondary/25'

@@ -1,7 +1,7 @@
 'use client'
 import { motion } from 'motion/react'
 import { useRevealVideo } from '@/hooks/reveal/use-reveal-video'
-import { Rarity } from '@/lib/types'
+import { Rarity } from '@/types'
 
 // One clip per tier, like the reference (white/blue/green/purple/gold).
 // TODO: once there is one clip per tier, decide what to preload; don't download all five on page load.

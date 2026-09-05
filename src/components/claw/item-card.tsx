@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { RARITY_TEXT, rarityGlow, usd } from '@/lib/format'
-import type { Item } from '@/lib/types'
+import type { Item } from '@/types'
 
 export function ItemImage({ item, sizes, priority }: { item: Item; sizes: string; priority?: boolean }) {
   return (

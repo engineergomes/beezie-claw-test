@@ -2,7 +2,7 @@
 import Image from 'next/image'
 import { useOrderSummary } from '@/hooks/payment/use-order-summary'
 import { usd } from '@/lib/format'
-import type { Machine } from '@/lib/types'
+import type { Machine } from '@/types'
 
 export function OrderSummary({ machine }: { machine: Machine }) {
   const { quantity, promo, total, points } = useOrderSummary(machine)

@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { Button } from '@/components/ui/button'
 import { useStartNow } from '@/hooks/claw/use-start-now'
 import { press } from '@/lib/motion'
-import type { Machine } from '@/lib/types'
+import type { Machine } from '@/types'
 import { QuantityStepper } from './quantity-stepper'
 
 export function MobileActionBar({ machine }: { machine: Machine }) {

@@ -3,7 +3,7 @@ import { CircleHelp } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { pct, RARITY_LABEL, RARITY_TEXT, usd } from '@/lib/format'
-import type { Odds } from '@/lib/types'
+import type { Odds } from '@/types'
 
 /** Shake + soft glow whenever this card's percentage changes (not on first render). */
 function OddCard({ odd }: { odd: Odds }) {

@@ -11,7 +11,7 @@ import { useTopItems } from '@/hooks/queries/use-top-items'
 import { RARITY_LABEL, rarityColor } from '@/lib/format'
 import { spring } from '@/lib/motion'
 import { useClawStore } from '@/lib/store'
-import type { Item, PrepareStage } from '@/lib/types'
+import type { Item, PrepareStage } from '@/types'
 
 const CAPTION: Record<PrepareStage, string> = {
   signing: 'Confirm the transaction in your wallet.',

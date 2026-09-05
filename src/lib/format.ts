@@ -1,4 +1,4 @@
-import { Rarity, type Item } from './types'
+import { Rarity, type Item } from '@/types'
 
 export const usd = (value: number) => `$${value.toLocaleString('en-US')}`
 export const pct = (value: number) => `${value.toFixed(2)}%`

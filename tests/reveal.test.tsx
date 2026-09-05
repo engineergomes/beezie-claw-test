@@ -8,7 +8,7 @@ import { POST as swap } from '@/app/api/swap/route'
 import { POST as finish } from '@/app/api/pull/finish/route'
 import { walletOptions } from '@/services/wallet'
 import { useClawStore } from '@/lib/store'
-import { Rarity } from '@/lib/types'
+import { Rarity } from '@/types'
 import { topRarity } from '@/lib/format'
 
 const wrap = (ui: React.ReactElement) =>

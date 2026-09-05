@@ -2,7 +2,7 @@
 import { Button } from '@/components/ui/button'
 import { useConfirmPull } from '@/hooks/payment/use-confirm-pull'
 import { usePaymentMethod } from '@/hooks/payment/use-payment-method'
-import type { Machine } from '@/lib/types'
+import type { Machine } from '@/types'
 
 export function ConfirmPull({ machine }: { machine: Machine }) {
   const { isInsufficient } = usePaymentMethod(machine)

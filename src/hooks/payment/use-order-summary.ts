@@ -1,7 +1,7 @@
 'use client'
 import { computeTotal } from '@/lib/format'
 import { useClawStore } from '@/lib/store'
-import type { Machine } from '@/lib/types'
+import type { Machine } from '@/types'
 
 /**
  * The numbers shown in the order summary of the payment modal.

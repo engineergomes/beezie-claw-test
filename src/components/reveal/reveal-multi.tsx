@@ -12,7 +12,7 @@ import { useRevealSelection } from '@/hooks/reveal/use-reveal-selection'
 import { useScrolling } from '@/hooks/use-scrolling'
 import { RARITY_LABEL, rarityColor, rarityGlow, topRarity, usd } from '@/lib/format'
 import { spring, stagger } from '@/lib/motion'
-import type { Item } from '@/lib/types'
+import type { Item } from '@/types'
 import { Confetti } from './confetti'
 
 type Props = { items: Item[]; expiresAt: string; isBusy: boolean; onFinish: FinishReveal }

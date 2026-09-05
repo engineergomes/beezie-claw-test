@@ -1,6 +1,6 @@
 'use client'
 import { useClawStore } from '@/lib/store'
-import type { Machine } from '@/lib/types'
+import type { Machine } from '@/types'
 
 /**
  * State for the "Start Now" button (desktop panel and mobile action bar).

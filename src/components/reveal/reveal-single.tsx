@@ -7,7 +7,7 @@ import { CountUp } from '@/components/ui/count-up'
 import type { FinishReveal } from '@/hooks/reveal/use-finish-reveal'
 import { RARITY_LABEL, rarityColor, usd } from '@/lib/format'
 import { spring } from '@/lib/motion'
-import type { Item } from '@/lib/types'
+import type { Item } from '@/types'
 import { Confetti } from './confetti'
 
 type Props = { item: Item; isBusy: boolean; onFinish: FinishReveal }

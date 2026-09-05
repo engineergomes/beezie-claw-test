@@ -1,5 +1,4 @@
-import type { PaymentMethod, PrepareStage } from '@/lib/types'
-import type { PullRequest } from '@/services/pulls'
+import type { PaymentMethod, PendingPull, PrepareStage } from '@/types'
 
 // Mock of the Solana checkout. Real one, same shape:
 //   external wallet → build tx (recentBlockhash) → wallet.signTransaction → sendRawTransaction
@@ -37,7 +36,6 @@ export async function payWithWallet(
 // The signature is the only link between the payment and the pull. Once it exists, keep it until
 // the pull result is back, so a reload can resume instead of orphaning the payment.
 const KEY = 'beezie.pendingPull'
-export type PendingPull = PullRequest
 
 // When storage is blocked the paid request lives here so Retry still works until reload; durable recovery needs the backend.
 let pendingFallback: PendingPull | null = null

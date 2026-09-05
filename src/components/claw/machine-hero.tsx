@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { fadeUp, spring } from '@/lib/motion'
-import type { Machine } from '@/lib/types'
+import type { Machine } from '@/types'
 
 export function MachineHero({ machine }: { machine: Machine }) {
   // TODO: pause the idle video while a modal covers it or it's off screen.

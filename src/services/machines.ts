@@ -1,5 +1,5 @@
 import { queryOptions } from '@tanstack/react-query'
-import type { Machine } from '@/lib/types'
+import type { Machine } from '@/types'
 import { fetchJson } from './http'
 
 export const fetchMachines = () => fetchJson<Machine[]>('/api/machines')
