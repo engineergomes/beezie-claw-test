@@ -8,8 +8,8 @@ import type { Machine } from '@/lib/types'
 
 export function MachineHero({ machine }: { machine: Machine }) {
   // TODO: pause the idle video while a modal covers it or it's off screen.
-  const [paused, setPaused] = useState(false) // paused: the still image replaces the idle video
-  const showVideo = !!machine.video && !paused
+  const [isPaused, setIsPaused] = useState(false) // isPaused: the still image replaces the idle video
+  const showVideo = !!machine.video && !isPaused
   return (
     <motion.div
       variants={fadeUp}
@@ -50,12 +50,12 @@ export function MachineHero({ machine }: { machine: Machine }) {
       {machine.video && (
         <button
           type="button"
-          onClick={() => setPaused((prev) => !prev)}
-          aria-label={paused ? 'Play animation' : 'Pause animation'}
-          aria-pressed={paused}
+          onClick={() => setIsPaused((prev) => !prev)}
+          aria-label={isPaused ? 'Play animation' : 'Pause animation'}
+          aria-pressed={isPaused}
           className="absolute right-3 bottom-3 z-10 flex size-9 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/80 md:right-4 md:bottom-4"
         >
-          {paused ? <Play className="size-4 fill-current" /> : <Pause className="size-4 fill-current" />}
+          {isPaused ? <Play className="size-4 fill-current" /> : <Pause className="size-4 fill-current" />}
         </button>
       )}
       {machine.status === 'restocking' && (

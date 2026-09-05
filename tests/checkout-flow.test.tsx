@@ -127,7 +127,7 @@ it.each(['failure', 'ready', 'timeout'])(
     const wrapper = ({ children }: { children: React.ReactNode }) => (
       <QueryClientProvider client={client}>{children}</QueryClientProvider>
     )
-    useClawStore.setState({ videoReady: false })
+    useClawStore.setState({ isVideoReady: false })
     if (outcome === 'failure') vi.mocked(postPull).mockRejectedValueOnce(new Error('offline'))
     else vi.mocked(postPull).mockResolvedValue(pull)
     const { result } = renderHook(useCheckout, { wrapper })

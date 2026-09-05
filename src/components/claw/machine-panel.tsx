@@ -11,7 +11,7 @@ import { PromoCode } from './promo-code'
 import { QuantityStepper } from './quantity-stepper'
 
 export function MachinePanel({ machine }: { machine: Machine }) {
-  const { restocking, label, openPayment } = useStartNow(machine)
+  const { isRestocking, label, openPayment } = useStartNow(machine)
   return (
     <motion.div
       variants={fadeUp}
@@ -42,7 +42,7 @@ export function MachinePanel({ machine }: { machine: Machine }) {
           <Button
             asChild
             className="h-12 flex-1 rounded-md text-sm font-semibold"
-            disabled={restocking}
+            disabled={isRestocking}
             onClick={openPayment}
           >
             <motion.button {...press}>{label}</motion.button>

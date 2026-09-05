@@ -24,12 +24,12 @@ export function usePaymentMethod(machine: Machine) {
   const method = useClawStore((state) => state.paymentMethod)
   const setMethod = useClawStore((state) => state.setPaymentMethod)
   const balance = method === 'card' ? undefined : wallet?.[method]
-  const insufficient = balance !== undefined && balance < total
+  const isInsufficient = balance !== undefined && balance < total
   // Wallets that can't cover the total are disabled; if the selected one becomes disabled
   // (quantity/promo changed, or it was the default) fall back to card so Confirm stays reachable.
   useEffect(() => {
-    if (insufficient) setMethod('card')
-  }, [insufficient, setMethod])
+    if (isInsufficient) setMethod('card')
+  }, [isInsufficient, setMethod])
   const wallets: { value: PaymentMethod; label: string; amount: string; disabled: boolean }[] = [
     {
       value: 'beezie',
@@ -49,5 +49,5 @@ export function usePaymentMethod(machine: Machine) {
   const setTab = (next: PaymentTab) =>
     setMethod(next === 'card' ? 'card' : (wallets.find((wallet) => !wallet.disabled)?.value ?? 'card'))
 
-  return { method, setMethod, tab, setTab, wallets, insufficient }
+  return { method, setMethod, tab, setTab, wallets, isInsufficient }
 }

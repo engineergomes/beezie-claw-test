@@ -22,7 +22,7 @@ const SHOWN = { opacity: 1, visibility: 'visible' } as const
 
 // Mounted once on page load so the file is fetched before the user ever pulls.
 export function RevealVideo() {
-  const { ref, active, dimmed, rarity, showReveal, onCanPlayThrough, onDimEnd, onKeyDown } = useRevealVideo()
+  const { ref, isActive, isDimmed, rarity, showReveal, onCanPlayThrough, onDimEnd, onKeyDown } = useRevealVideo()
   const clip = `/video/${CLIP[rarity]}`
   return (
     <>
@@ -30,7 +30,7 @@ export function RevealVideo() {
         aria-hidden
         initial={false}
         style={{ opacity: 0, visibility: 'hidden' }}
-        animate={active ? SHOWN : HIDDEN}
+        animate={isActive ? SHOWN : HIDDEN}
         transition={FADE}
         onAnimationComplete={onDimEnd}
         className="fixed inset-0 z-50 bg-black"
@@ -39,17 +39,17 @@ export function RevealVideo() {
         ref={ref}
         initial={false}
         style={{ opacity: 0, visibility: 'hidden' }} // first paint before hydration
-        animate={active && dimmed ? SHOWN : HIDDEN}
-        transition={active ? { duration: 0 } : FADE}
+        animate={isActive && isDimmed ? SHOWN : HIDDEN}
+        transition={isActive ? { duration: 0 } : FADE}
         preload="auto"
         muted
         playsInline
         onEnded={showReveal}
         onCanPlayThrough={onCanPlayThrough}
         onClick={showReveal}
-        tabIndex={active ? 0 : -1}
+        tabIndex={isActive ? 0 : -1}
         onKeyDown={onKeyDown}
-        aria-hidden={!active}
+        aria-hidden={!isActive}
         className="fixed inset-0 z-50 size-full cursor-pointer bg-black object-cover"
       >
         <source src={`${clip}-web.mp4`} media="(min-width: 768px)" type="video/mp4" />

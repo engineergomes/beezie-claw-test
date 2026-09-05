@@ -74,7 +74,7 @@ function Slide({ item }: { item: Item }) {
 }
 
 export function PreparingModal() {
-  const open = useClawStore((state) => state.flow === 'preparing')
+  const isOpen = useClawStore((state) => state.flow === 'preparing')
   const stage = useClawStore((state) => state.stage)
   const { cancel } = useCheckout()
   const { data: items = [] } = useTopItems()
@@ -82,17 +82,17 @@ export function PreparingModal() {
   const canClose = stage === 'signing'
 
   useEffect(() => {
-    if (!open || items.length < 2) return
+    if (!isOpen || items.length < 2) return
     const id = setInterval(() => setIndex((i) => (i + 1) % items.length), SLIDE_MS)
     return () => clearInterval(id)
-  }, [open, items.length])
+  }, [isOpen, items.length])
 
   const item = items[index % Math.max(items.length, 1)]
 
   return (
-    <DialogPrimitive.Root open={open} onOpenChange={(isOpen) => !isOpen && canClose && cancel()}>
+    <DialogPrimitive.Root open={isOpen} onOpenChange={(next) => !next && canClose && cancel()}>
       <AnimatePresence>
-        {open && (
+        {isOpen && (
           <DialogPrimitive.Portal forceMount>
             <DialogPrimitive.Overlay asChild forceMount>
               <motion.div

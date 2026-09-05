@@ -13,30 +13,30 @@ import { topRarity } from '@/lib/format'
  */
 export function useRevealVideo() {
   const ref = useRef<HTMLVideoElement>(null)
-  const active = useClawStore((state) => state.flow === 'video')
+  const isActive = useClawStore((state) => state.flow === 'video')
   const rarity = useClawStore((state) => topRarity(state.pull?.items))
   const showReveal = useClawStore((state) => state.showReveal)
   const setVideoReady = useClawStore((state) => state.setVideoReady)
   // True once the black curtain has fully covered the page; only then is the clip shown and played,
   // so no poster/paused frame is ever visible mid-fade.
-  const [dimmed, setDimmed] = useState(false)
+  const [isDimmed, setIsDimmed] = useState(false)
 
   useEffect(() => {
     const video = ref.current
     if (!video) return
     // load() re-reads <source> children, which React swaps when the rarity changes.
     // TODO: only load() when the source actually changed; otherwise just rewind.
-    if (active) {
+    if (isActive) {
       video.load()
     } else {
       video.pause()
     }
-  }, [active])
+  }, [isActive])
 
   // Fires at the end of both the curtain's fade-in and fade-out.
   const onDimEnd = async () => {
-    if (!active) return setDimmed(false)
-    setDimmed(true)
+    if (!isActive) return setIsDimmed(false)
+    setIsDimmed(true)
     ref.current?.focus()
     try {
       await ref.current?.play()
@@ -49,5 +49,5 @@ export function useRevealVideo() {
   }
 
   // onCanPlayThrough gates the "What you can pull" modal: the clip is buffered, safe to play without stalling.
-  return { ref, active, dimmed, rarity, showReveal, onCanPlayThrough: setVideoReady, onDimEnd, onKeyDown }
+  return { ref, isActive, isDimmed, rarity, showReveal, onCanPlayThrough: setVideoReady, onDimEnd, onKeyDown }
 }

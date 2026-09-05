@@ -10,7 +10,7 @@ import { spring } from '@/lib/motion'
 import type { Item } from '@/lib/types'
 import { Confetti } from './confetti'
 
-type Props = { item: Item; busy: boolean; onFinish: FinishReveal }
+type Props = { item: Item; isBusy: boolean; onFinish: FinishReveal }
 
 // Choreography: the sheet arrives empty → the white box grows in with a loose, wobbly spring →
 // the moment it first hits full size the title rises word by word → the rest fades in top-down.
@@ -32,7 +32,7 @@ const fade: Variants = {
 // Badge (above the title in the DOM) fades first at 0; the list below it starts one step later.
 const fadeList: Variants = { show: { transition: { delayChildren: 0.15, staggerChildren: 0.15 } } }
 
-export function RevealSingle({ item, busy, onFinish }: Props) {
+export function RevealSingle({ item, isBusy, onFinish }: Props) {
   const glow = rarityColor(item.rarity)
   const [phase, setPhase] = useState<Phase>('box')
   const titleOn = phase !== 'box'
@@ -114,7 +114,7 @@ export function RevealSingle({ item, busy, onFinish }: Props) {
           <motion.div variants={fade} className="flex flex-col gap-3">
             <Button
               className="h-12 rounded-md text-sm font-semibold"
-              disabled={busy}
+              disabled={isBusy}
               onClick={() => onFinish([item.id])}
             >
               Swap Now
@@ -122,7 +122,7 @@ export function RevealSingle({ item, busy, onFinish }: Props) {
             <Button
               variant="secondary"
               className="h-12 rounded-md border border-border text-sm font-medium"
-              disabled={busy}
+              disabled={isBusy}
               onClick={() => onFinish()}
             >
               Keep Item

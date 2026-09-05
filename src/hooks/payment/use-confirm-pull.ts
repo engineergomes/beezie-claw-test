@@ -59,14 +59,14 @@ export function useCheckout() {
       let unsubscribe = () => {}
       try {
         const ready = new Promise<void>((resolve) => {
-          if (useClawStore.getState().videoReady) return resolve()
+          if (useClawStore.getState().isVideoReady) return resolve()
           const done = () => {
             clearTimeout(videoTimer)
             unsubscribe()
             resolve()
           }
           unsubscribe = useClawStore.subscribe((state) => {
-            if (state.videoReady) done()
+            if (state.isVideoReady) done()
           })
           videoTimer = setTimeout(done, VIDEO_TIMEOUT_MS)
         })
@@ -131,20 +131,20 @@ export function useCheckout() {
     useClawStore.getState().cancelPreparing()
   }
 
-  return { pending: checkout.isPending, start, cancel, resume }
+  return { isPending: checkout.isPending, start, cancel, resume }
 }
 
 /**
  * The "Confirm" button of the payment modal.
  *
  * Gathers the current order (machine, quantity, promo-applied total, payment
- * method) and starts checkout with it. `pending` is true while the checkout
+ * method) and starts checkout with it. `isPending` is true while the checkout
  * runs so the button can disable itself.
  */
 export function useConfirmPull(machine: Machine) {
   const { quantity, total } = useOrderSummary(machine)
   const method = useClawStore((state) => state.paymentMethod)
-  const { pending, start } = useCheckout()
+  const { isPending, start } = useCheckout()
   const confirm = () => start({ machineId: machine.id, quantity, paymentMethod: method, total })
-  return { pending, confirm }
+  return { isPending, confirm }
 }

@@ -16,7 +16,7 @@ export type FinishReveal = (swapIds?: string[]) => Promise<void>
  *
  * `finish(swapIds)` swaps the given items for wallet credit (skipped when the
  * list is empty, i.e. "Keep"), closes the reveal, then records the pull so it
- * shows up in the recent pulls feed. `busy` is true while that runs; a second
+ * shows up in the recent pulls feed. `isBusy` is true while that runs; a second
  * call during that time is ignored so a double click can't swap twice.
  */
 export function useFinishReveal() {
@@ -24,13 +24,13 @@ export function useFinishReveal() {
   const pull = useClawStore((state) => state.pull)
   const reset = useClawStore((state) => state.reset)
   const swap = useMutation({ mutationFn: postSwap })
-  const [busy, setBusy] = useState(false)
-  const busyRef = useRef(false)
+  const [isBusy, setIsBusy] = useState(false)
+  const isBusyRef = useRef(false)
 
   const finish = async (swapIds: string[] = []) => {
-    if (!pull || busyRef.current) return
-    busyRef.current = true
-    setBusy(true)
+    if (!pull || isBusyRef.current) return
+    isBusyRef.current = true
+    setIsBusy(true)
     try {
       if (swapIds.length) {
         const result = await swap.mutateAsync({
@@ -62,10 +62,10 @@ export function useFinishReveal() {
     } catch {
       toast.error('Swap failed', { description: 'Please try again.' })
     } finally {
-      busyRef.current = false
-      setBusy(false)
+      isBusyRef.current = false
+      setIsBusy(false)
     }
   }
 
-  return { finish, busy }
+  return { finish, isBusy }
 }

@@ -9,14 +9,14 @@ import { ItemCard } from './item-card'
 export function TopItems() {
   const { data: items = [] } = useTopItems()
   const ref = useRef<HTMLUListElement>(null)
-  const seen = useInView(ref, inView)
+  const isInView = useInView(ref, inView)
   return (
     <GalleryCard title="Top Items">
       <motion.ul
         ref={ref}
         variants={stagger()}
         initial="hidden"
-        animate={seen ? 'show' : 'hidden'}
+        animate={isInView ? 'show' : 'hidden'}
         className="grid grid-cols-2 gap-3.5 p-3 md:grid-cols-3"
       >
         {items.map((it) => (

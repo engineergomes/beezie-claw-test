@@ -10,7 +10,7 @@ import { RevealSingle } from './reveal-single'
 
 export function RevealOverlay() {
   const pull = useClawStore((state) => (state.flow === 'reveal' ? state.pull : null))
-  const { finish, busy } = useFinishReveal()
+  const { finish, isBusy } = useFinishReveal()
   if (!pull) return null
   const items = pull.items
 
@@ -43,9 +43,9 @@ export function RevealOverlay() {
               <X className="size-6" />
             </Dialog.Close>
             {items.length === 1 ? (
-              <RevealSingle item={items[0]} busy={busy} onFinish={finish} />
+              <RevealSingle item={items[0]} isBusy={isBusy} onFinish={finish} />
             ) : (
-              <RevealMulti items={items} expiresAt={pull.expiresAt} busy={busy} onFinish={finish} />
+              <RevealMulti items={items} expiresAt={pull.expiresAt} isBusy={isBusy} onFinish={finish} />
             )}
           </motion.div>
         </Dialog.Content>

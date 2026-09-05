@@ -8,14 +8,14 @@ import { postPromo } from '@/services/promo'
 /**
  * Everything the promo code form needs.
  *
- * Owns the collapsed/expanded state (`open`, `toggleOpen`) and the text being
+ * Owns the collapsed/expanded state (`isOpen`, `toggleOpen`) and the text being
  * typed (`code`, `setCode`). `submit` sends the code to `/api/promo`; a valid
  * code is stored in the claw store as `promo` and applied to the order total,
- * an invalid one sets `invalid` so the input can show an error. `cancel`
+ * an invalid one sets `isInvalid` so the input can show an error. `cancel`
  * removes an applied promo.
  */
 export function usePromoCode() {
-  const [open, setOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
   const [code, setCode] = useState('')
   const promo = useClawStore((state) => state.promo)
   const setPromo = useClawStore((state) => state.setPromo)
@@ -32,10 +32,10 @@ export function usePromoCode() {
     },
     onError: () => toast.error('Could not apply code', { description: 'Please try again.' }),
   })
-  const invalid = !!apply.data && !apply.data.valid
+  const isInvalid = !!apply.data && !apply.data.valid
   const canSubmit = !!code && !apply.isPending
 
-  const toggleOpen = () => setOpen((prev) => !prev)
+  const toggleOpen = () => setIsOpen((prev) => !prev)
   const submit = (event: React.FormEvent) => {
     event.preventDefault()
     apply.mutate(code)
@@ -45,5 +45,5 @@ export function usePromoCode() {
     apply.reset()
   }
 
-  return { open, toggleOpen, code, setCode, promo, invalid, canSubmit, submit, cancel }
+  return { isOpen, toggleOpen, code, setCode, promo, isInvalid, canSubmit, submit, cancel }
 }

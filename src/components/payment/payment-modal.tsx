@@ -11,12 +11,12 @@ import { OrderSummary } from './order-summary'
 import { PaymentMethodPicker, PaymentTabs, WalletPicker } from './payment-method'
 
 export function PaymentModal({ machine }: { machine: Machine }) {
-  const open = useClawStore((state) => state.flow === 'payment')
+  const isOpen = useClawStore((state) => state.flow === 'payment')
   const close = useClawStore((state) => state.closePayment)
   return (
-    <Dialog open={open} onOpenChange={(isOpen) => !isOpen && close()}>
+    <Dialog open={isOpen} onOpenChange={(next) => !next && close()}>
       <AnimatePresence>
-        {open && (
+        {isOpen && (
           <DialogPortal forceMount>
             <DialogPrimitive.Overlay asChild forceMount>
               <motion.div

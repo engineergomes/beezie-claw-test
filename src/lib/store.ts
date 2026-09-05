@@ -12,7 +12,7 @@ type State = {
   promo: Promo | null
   flow: Flow
   stage: PrepareStage
-  videoReady: boolean
+  isVideoReady: boolean
   pull: PullResult | null
   selected: string[]
 }
@@ -44,7 +44,7 @@ export const useClawStore = create<State & Actions>()((set) => ({
   promo: null,
   flow: 'idle',
   stage: 'confirming',
-  videoReady: false,
+  isVideoReady: false,
   pull: null,
   selected: [],
   setMachine: (machineId) => set({ machineId, quantity: 1, promo: null }),
@@ -57,7 +57,7 @@ export const useClawStore = create<State & Actions>()((set) => ({
   setStage: (stage) => set({ stage }),
   // Only the signing step is cancellable; once the tx is sent there is no going back to payment.
   cancelPreparing: () => set((state) => (state.stage === 'signing' ? { flow: 'payment' } : {})),
-  setVideoReady: () => set({ videoReady: true }),
+  setVideoReady: () => set({ isVideoReady: true }),
   startVideo: (pull) => set({ flow: 'video', pull, selected: [] }),
   showReveal: () => set({ flow: 'reveal' }),
   toggleSelect: (id) =>

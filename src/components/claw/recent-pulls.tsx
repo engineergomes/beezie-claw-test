@@ -22,7 +22,7 @@ export function RecentPulls() {
   const { data } = useRecentPulls()
   const pulls = data ?? []
   const ref = useRef<HTMLUListElement>(null)
-  const seen = useInView(ref, inView)
+  const isInView = useInView(ref, inView)
   // Keep only the current batch and its newcomer order; the first non-empty batch has no newcomers.
   const [snapshot, setSnapshot] = useState({ data, arrivals: [] as string[] })
   if (snapshot.data !== data) {
@@ -41,7 +41,7 @@ export function RecentPulls() {
         ref={ref}
         variants={stagger()}
         initial="hidden"
-        animate={seen ? 'show' : 'hidden'}
+        animate={isInView ? 'show' : 'hidden'}
         className="flex flex-col gap-3 p-3"
       >
         {pulls.map((pull) => (
