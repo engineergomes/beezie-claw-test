@@ -18,7 +18,8 @@ export async function POST(req: Request) {
       !ids.every((id) => typeof id === 'string' && pull.items.some((item) => item.id === id))
     )
       return NextResponse.json({ error: 'invalid request' }, { status: 400 })
-    const credited = pull.items.filter((item) => ids.includes(item.id)).reduce((sum, item) => sum + item.swapValue, 0)
+    const swapped = pull.items.filter((item) => ids.includes(item.id))
+    const credited = swapped.reduce((sum, item) => sum + item.swapValue, 0)
     return NextResponse.json({ ok: true, credited })
   } catch (error) {
     console.error('Failed to swap items', error)

@@ -27,10 +27,9 @@ export function RecentPulls() {
   const [snapshot, setSnapshot] = useState({ data, arrivals: [] as string[] })
   if (snapshot.data !== data) {
     const shown = new Set(snapshot.data?.map((pull) => pull.id))
-    setSnapshot({
-      data,
-      arrivals: shown.size ? pulls.filter((pull) => !shown.has(pull.id)).map((pull) => pull.id) : [],
-    })
+    const newcomers = pulls.filter((pull) => !shown.has(pull.id))
+    const arrivals = shown.size ? newcomers.map((pull) => pull.id) : []
+    setSnapshot({ data, arrivals })
   }
   return (
     <GalleryCard title="Recent Pulls">

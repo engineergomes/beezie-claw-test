@@ -8,8 +8,10 @@ export const computeTotal = (price: number, quantity: number, discount = 0) =>
 
 export const RARITY_ORDER: Rarity[] = ['ultra-rare', 'rare', 'uncommon', 'common', 'base']
 /** Highest tier among the items; base when empty. */
-export const topRarity = (items: Item[] = []): Rarity =>
-  RARITY_ORDER.find((rarity) => items.some((item) => item.rarity === rarity)) ?? 'base'
+export function topRarity(items: Item[] = []): Rarity {
+  const hasRarity = (rarity: Rarity) => items.some((item) => item.rarity === rarity)
+  return RARITY_ORDER.find(hasRarity) ?? 'base'
+}
 
 export const RARITY_LABEL = {
   'ultra-rare': 'Ultra-Rare',

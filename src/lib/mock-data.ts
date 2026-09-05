@@ -210,7 +210,10 @@ const pullsBySignature: Map<string, PullResult> = ((
 export const hasPull = (signature: string) => pullsBySignature.has(signature)
 
 // TODO: index by pullId if this ever gets big.
-export const getPull = (pullId: string) => [...pullsBySignature.values()].find((result) => result.pullId === pullId)
+export function getPull(pullId: string) {
+  const pulls = [...pullsBySignature.values()]
+  return pulls.find((result) => result.pullId === pullId)
+}
 
 export function createPull(machineId: string, quantity: number, signature: string): PullResult {
   const existing = pullsBySignature.get(signature)
