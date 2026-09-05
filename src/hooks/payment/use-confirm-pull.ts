@@ -19,7 +19,19 @@ type Checkout = { machineId: string; qty: number; paymentMethod: PaymentMethod; 
 // TODO: move this into a single checkout owner at page level; every useCheckout() call shares it today.
 let abort: AbortController | null = null
 
-/** The checkout mutation itself; machine-agnostic so the resume-on-reload path and the modal can share it. */
+/**
+ * The whole checkout flow, from "Confirm" to the reveal video.
+ *
+ * `start(req)` pays with the chosen method, saves the payment signature to
+ * localStorage, asks `/api/pull` for the items, waits for the reveal clip to
+ * buffer, then starts the video. If fetching the items fails after payment, the
+ * signature is kept and `resume()` retries without paying again; `resume()` is
+ * also what the page calls on mount to recover from a reload. `cancel()` aborts
+ * while the wallet popup is open. Only one checkout can run at a time.
+ *
+ * Used directly by the preparing modal (cancel) and through `useConfirmPull`
+ * and `useResumePull`.
+ */
 export function useCheckout() {
   const queryClient = useQueryClient()
   const checkout = useMutation({
@@ -122,7 +134,13 @@ export function useCheckout() {
   }
 }
 
-/** Confirm button for the payment modal: starts checkout with the current quantity, promo and payment method. */
+/**
+ * The "Confirm" button of the payment modal.
+ *
+ * Gathers the current order (machine, quantity, promo-applied total, payment
+ * method) and starts checkout with it. `pending` is true while the checkout
+ * runs so the button can disable itself.
+ */
 export function useConfirmPull(machine: Machine) {
   const { qty, total } = useOrderSummary(machine)
   const method = useClawStore((state) => state.paymentMethod)

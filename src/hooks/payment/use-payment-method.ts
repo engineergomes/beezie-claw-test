@@ -8,7 +8,14 @@ import { useWallet } from '@/hooks/queries/use-wallet'
 
 export type PaymentTab = 'wallet' | 'card'
 
-/** Payment method selection: wallet/card tab, wallet balances, and whether the selected one can cover the total. */
+/**
+ * Picking how to pay: Beezie wallet, external wallet or card.
+ *
+ * Returns the selected `method`, which `tab` (wallet/card) is active, and the
+ * list of `wallets` with their balance and whether they can cover the order
+ * total. If the selected wallet can no longer pay (quantity went up, promo was
+ * removed) it automatically falls back to card so Confirm stays reachable.
+ */
 export function usePaymentMethod(machine: Machine) {
   // TODO: call this once in PaymentModal and pass the result down; four children run it today.
   // TODO: while the wallet is still loading, don't let the user confirm with it.

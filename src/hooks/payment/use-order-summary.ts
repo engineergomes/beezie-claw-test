@@ -3,7 +3,14 @@ import { computeTotal } from '@/lib/format'
 import { useClawStore } from '@/lib/store'
 import type { Machine } from '@/lib/types'
 
-/** Quantity, promo, total (promo applied, whole dollars) and points earned for a machine. */
+/**
+ * The numbers shown in the order summary of the payment modal.
+ *
+ * Combines the machine price with the quantity and promo from the store and
+ * returns `qty`, `promo`, the discounted `total` and the `points` the user
+ * earns. Also used by checkout and by the payment-method hook so every
+ * screen agrees on the same total.
+ */
 export function useOrderSummary(machine: Machine) {
   const qty = useClawStore((state) => state.qty)
   const promo = useClawStore((state) => state.promo)

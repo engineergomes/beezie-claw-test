@@ -6,7 +6,12 @@ const formatRemaining = (ms: number) => {
   return `${Math.floor(totalSeconds / 60)} min ${String(totalSeconds % 60).padStart(2, '0')} sec`
 }
 
-/** Time left until `expiresAt` as "M min SS sec", updated every second. */
+/**
+ * A ticking "time left" string for the reveal footer.
+ *
+ * Counts down to `expiresAt` once per second and returns it formatted as
+ * "M min SS sec". Stops at "0 min 00 sec".
+ */
 export function useCountdown(expiresAt: string) {
   const end = new Date(expiresAt).getTime()
   const [left, setLeft] = useState(() => formatRemaining(end - Date.now()))

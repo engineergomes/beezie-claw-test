@@ -2,7 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 
 const IDLE_MS = 700
 
-/** Props for a scroll box: `data-scrolling` is set while it scrolls and dropped after a short idle. */
+/**
+ * Marks a scroll box while it is scrolling.
+ *
+ * Spread the result onto the scrolling element: it sets `data-scrolling` on
+ * scroll and removes it after 700ms of inactivity, so CSS can show the
+ * scrollbar only while the user is actually scrolling.
+ */
 export function useScrolling() {
   const [scrolling, setScrolling] = useState(false)
   const idle = useRef<ReturnType<typeof setTimeout>>(undefined)

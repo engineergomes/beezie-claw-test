@@ -2,7 +2,13 @@
 import { useClawStore } from '@/lib/store'
 import type { Machine } from '@/lib/types'
 
-/** Start Now button state for a machine: label, whether it is restocking, and the action that opens payment. */
+/**
+ * State for the "Start Now" button (desktop panel and mobile action bar).
+ *
+ * If the machine is restocking, the button is disabled and reads
+ * "Restocking soon"; otherwise it reads "Start Now" and `openPayment`
+ * opens the payment modal.
+ */
 export function useStartNow(machine: Machine) {
   const openPayment = useClawStore((state) => state.openPayment)
   const restocking = machine.status === 'restocking'

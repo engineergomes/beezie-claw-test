@@ -3,7 +3,14 @@ import { useEffect, useRef, useState } from 'react'
 import { useClawStore } from '@/lib/store'
 import { topRarity } from '@/lib/format'
 
-/** Drives the reveal clip: loads it when the video flow starts, plays once the curtain is down, and skips on Enter/Escape. */
+/**
+ * Controls the reveal clip that plays between payment and the reveal screen.
+ *
+ * Provides the `ref` and event handlers for the `<video>`: loads the clip when
+ * the flow enters `video`, starts playing only after the black curtain has fully
+ * covered the page (`onDimEnd`), and reports `onCanPlayThrough` so checkout
+ * knows the clip is buffered. Enter or Escape skips to the reveal.
+ */
 export function useRevealVideo() {
   const ref = useRef<HTMLVideoElement>(null)
   const active = useClawStore((state) => state.flow === 'video')

@@ -2,7 +2,13 @@
 import { useClawStore } from '@/lib/store'
 import type { Item } from '@/lib/types'
 
-/** Which revealed items are selected for swap, select/clear all, and the credit total. */
+/**
+ * Selection state for the multi-item reveal.
+ *
+ * Tracks which of the revealed `items` are checked for swapping, exposes
+ * `toggle`, `toggleAll` and `isSelected`, and computes `total`, the credit
+ * the user would get for the current selection.
+ */
 export function useRevealSelection(items: Item[]) {
   const selected = useClawStore((state) => state.selected)
   const toggle = useClawStore((state) => state.toggleSelect)

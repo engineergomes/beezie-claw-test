@@ -1,5 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { topItemsOptions } from '@/services/items'
 
-/** Top items shown in the gallery and the preparing modal. */
+/**
+ * The highest-value items in the machine, for the "Top Items" gallery and the
+ * slideshow in the "What you can pull" modal while payment is processing.
+ */
 export const useTopItems = () => useQuery(topItemsOptions)

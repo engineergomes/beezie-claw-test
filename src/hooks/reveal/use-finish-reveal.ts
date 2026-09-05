@@ -11,7 +11,14 @@ import { walletOptions } from '@/services/wallet'
 
 export type FinishReveal = (swapIds?: string[]) => Promise<void>
 
-/** Closes the reveal: swaps the given items for wallet credit, then records the pull in the feed. Guards against re-entry. */
+/**
+ * What happens when the user leaves the reveal screen.
+ *
+ * `finish(swapIds)` swaps the given items for wallet credit (skipped when the
+ * list is empty, i.e. "Keep"), closes the reveal, then records the pull so it
+ * shows up in the recent pulls feed. `busy` is true while that runs; a second
+ * call during that time is ignored so a double click can't swap twice.
+ */
 export function useFinishReveal() {
   const queryClient = useQueryClient()
   const pull = useClawStore((state) => state.pull)

@@ -5,7 +5,15 @@ import { toast } from 'sonner'
 import { useClawStore } from '@/lib/store'
 import { postPromo } from '@/services/promo'
 
-/** Promo code form state: open/close, input value, submit through the API and cancel an applied code. */
+/**
+ * Everything the promo code form needs.
+ *
+ * Owns the collapsed/expanded state (`open`, `toggleOpen`) and the text being
+ * typed (`code`, `setCode`). `submit` sends the code to `/api/promo`; a valid
+ * code is stored in the claw store as `promo` and applied to the order total,
+ * an invalid one sets `invalid` so the input can show an error. `cancel`
+ * removes an applied promo.
+ */
 export function usePromoCode() {
   const [open, setOpen] = useState(false)
   const [code, setCode] = useState('')
