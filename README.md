@@ -1,6 +1,6 @@
 # Beezie Claw
 
-Claw pull + reveal experience built from the Figma spec: pick a machine, pay, watch the reveal clip, then keep or swap what you pulled. A frontend demo backed by in-memory Next.js route handlers; payments and wallet balances are simulated.
+Technical test for Beezie. Claw pull + reveal experience built from the Figma spec: pick a machine, pay, watch the reveal clip, then keep or swap what you pulled. A frontend demo backed by in-memory Next.js route handlers; payments and wallet balances are simulated.
 
 ## Stack
 
