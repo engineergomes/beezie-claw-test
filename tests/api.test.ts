@@ -19,7 +19,7 @@ describe('api', () => {
     ['GET /api/wallet', () => wallet(), 'load wallet'],
     ['GET /api/items/top', () => topItems(), 'load top items'],
     ['GET /api/pulls/recent', () => recent(), 'load recent pulls'],
-    ['POST /api/promo', () => promo(post({ code: 'BEEZIE10' })), 'apply promo'],
+    ['POST /api/promo', () => promo(post({ code: 'RAFA10' })), 'apply promo'],
     ['POST /api/pull', () => pull(post({ machineId: 'gold', qty: 1 })), 'create pull'],
     [
       'POST /api/swap',
@@ -132,10 +132,11 @@ describe('api', () => {
     expect((await pull(post({ machineId: 'nope', qty: 3 }))).status).toBe(400)
   })
   it('POST /api/promo validates code', async () => {
-    expect(await (await promo(post({ code: 'beezie10' }))).json()).toMatchObject({ valid: true, discount: 0.1 })
+    expect(await (await promo(post({ code: 'rafa10' }))).json()).toMatchObject({ valid: true, discount: 0.1 })
     expect(await (await promo(post({ code: 'nope' }))).json()).toEqual({
       valid: false,
     })
+    for (const body of [{}, { code: 123 }, { code: null }]) expect((await promo(post(body))).status).toBe(400)
   })
   it('rarityFor derives rarity from odds bands', () => {
     expect(rarityFor(8001)).toBe('ultra-rare')

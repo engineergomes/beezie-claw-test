@@ -4,14 +4,12 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { usd } from '@/lib/format'
 import { useClawStore } from '@/lib/store'
-import type { Item, Wallet } from '@/lib/types'
+import type { Wallet } from '@/lib/types'
 import { topItemsOptions } from '@/services/items'
 import { postFinish, postSwap, recentPullsOptions } from '@/services/pulls'
 import { walletOptions } from '@/services/wallet'
 
-// TODO(quality): Remove the unused items argument from this type and all reveal callers;
-// the hook already owns the pull. Express the async result as Promise<void>.
-export type FinishReveal = (items: Item[], swapIds?: string[]) => void
+export type FinishReveal = (swapIds?: string[]) => Promise<void>
 
 export function useFinishReveal() {
   const queryClient = useQueryClient()
@@ -21,7 +19,7 @@ export function useFinishReveal() {
   const [busy, setBusy] = useState(false)
   const busyRef = useRef(false)
 
-  const finish = async (items: Item[], swapIds: string[] = []) => {
+  const finish = async (swapIds: string[] = []) => {
     if (!pull || busyRef.current) return
     busyRef.current = true
     setBusy(true)

@@ -115,7 +115,7 @@ export function RevealSingle({ item, busy, onFinish }: Props) {
             <Button
               className="h-12 rounded-md text-sm font-semibold"
               disabled={busy}
-              onClick={() => onFinish([item], [item.id])}
+              onClick={() => onFinish([item.id])}
             >
               Swap Now
             </Button>
@@ -123,7 +123,7 @@ export function RevealSingle({ item, busy, onFinish }: Props) {
               variant="secondary"
               className="h-12 rounded-md border border-border text-sm font-medium"
               disabled={busy}
-              onClick={() => onFinish([item])}
+              onClick={() => onFinish()}
             >
               Keep Item
             </Button>

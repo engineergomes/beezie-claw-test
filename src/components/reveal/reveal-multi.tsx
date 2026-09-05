@@ -10,9 +10,9 @@ import { useCountdown } from '@/hooks/reveal/use-countdown'
 import type { FinishReveal } from '@/hooks/reveal/use-finish-reveal'
 import { useRevealSelection } from '@/hooks/reveal/use-reveal-selection'
 import { useScrolling } from '@/hooks/use-scrolling'
-import { RARITY_LABEL, rarityColor, usd } from '@/lib/format'
+import { RARITY_LABEL, rarityColor, rarityGlow, topRarity, usd } from '@/lib/format'
 import { spring, stagger } from '@/lib/motion'
-import type { Item, Rarity } from '@/lib/types'
+import type { Item } from '@/lib/types'
 import { Confetti } from './confetti'
 
 type Props = { items: Item[]; expiresAt: string; busy: boolean; onFinish: FinishReveal }
@@ -23,9 +23,6 @@ const deal: Variants = {
   hidden: { opacity: 0, y: 40, rotate: -3, scale: 0.9 },
   show: { opacity: 1, y: 0, rotate: 0, scale: 1, transition: { type: 'spring', stiffness: 220, damping: 18 } },
 }
-const RANK: Rarity[] = ['base', 'common', 'uncommon', 'rare', 'ultra-rare']
-const bestRarity = (items: Item[]) =>
-  items.reduce<Rarity>((best, item) => (RANK.indexOf(item.rarity) > RANK.indexOf(best) ? item.rarity : best), 'base')
 
 export function RevealMulti({ items, expiresAt, busy, onFinish }: Props) {
   const { selected, isSelected, toggle, allSelected, toggleAll, total } = useRevealSelection(items)
@@ -35,7 +32,7 @@ export function RevealMulti({ items, expiresAt, busy, onFinish }: Props) {
 
   return (
     <>
-      {dealt && <Confetti rarity={bestRarity(items)} />}
+      {dealt && <Confetti rarity={topRarity(items)} />}
       {/* Figma 1:4074: four cards per row filling the width, square image, rows scroll when they don't fit. */}
       <motion.ul
         variants={stagger(DEAL_STAGGER)}
@@ -49,7 +46,7 @@ export function RevealMulti({ items, expiresAt, busy, onFinish }: Props) {
         {items.map((item, index) => {
           const on = isSelected(item.id)
           const glow = rarityColor(item.rarity)
-          const lit = RANK.indexOf(item.rarity) >= RANK.indexOf('uncommon') // base/common stay plain
+          const lit = rarityGlow(item.rarity) !== undefined // base/common stay plain
           return (
             <motion.li
               key={`${item.id}-${index}`}
@@ -130,7 +127,7 @@ export function RevealMulti({ items, expiresAt, busy, onFinish }: Props) {
           <Button
             className="h-11 flex-1 rounded-[10px] text-base font-semibold md:w-72 md:flex-none"
             disabled={!selected.length || busy}
-            onClick={() => onFinish(items, selected)}
+            onClick={() => onFinish(selected)}
           >
             Swap
             {selected.length ? (

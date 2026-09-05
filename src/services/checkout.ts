@@ -1,6 +1,6 @@
 import type { PaymentMethod, PrepareStage } from '@/lib/types'
 
-// ponytail: mock of the Solana checkout. Real one, same shape:
+// Mock of the Solana checkout. Real one, same shape:
 //   external wallet → build tx (recentBlockhash) → wallet.signTransaction → sendRawTransaction
 //                   → confirmTransaction({ signature, blockhash, lastValidBlockHeight }, 'confirmed')
 //   beezie/card     → server-side charge, no popup.

@@ -56,7 +56,7 @@ const ODDS: Machine['odds'] = [
 const BY_RARITY = Object.groupBy(ITEMS, (item) => item.rarity) as Record<Rarity, Item[]>
 
 // The feed rolls against a warmer table than the machine advertises, so common/uncommon show up often enough
-// to keep the list lively. ponytail: demo-only; the real feed is whatever the backend streams.
+// to keep the list lively. Demo-only; the real feed is whatever the backend streams.
 const FEED_ODDS: Machine['odds'] = ODDS.map((odd) => ({
   ...odd,
   pct: { 'ultra-rare': 1, rare: 2, uncommon: 12, common: 35, base: 50 }[odd.rarity],
@@ -240,5 +240,5 @@ export function finishPull(pullId: string): boolean {
 }
 
 export function applyPromo(code: string): PromoResult {
-  return code.trim().toUpperCase() === 'BEEZIE10' ? { valid: true, code: 'BEEZIE10', discount: 0.1 } : { valid: false }
+  return code.trim().toUpperCase() === 'RAFA10' ? { valid: true, code: 'RAFA10', discount: 0.1 } : { valid: false }
 }

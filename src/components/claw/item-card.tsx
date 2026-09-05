@@ -1,14 +1,6 @@
 import Image from 'next/image'
-import { rarityGlow, usd } from '@/lib/format'
-import type { Item, Rarity } from '@/lib/types'
-
-const FMV_COLOR: Record<Rarity, string> = {
-  'ultra-rare': 'text-rarity-ultra-rare',
-  rare: 'text-rarity-rare',
-  uncommon: 'text-rarity-uncommon',
-  common: 'text-rarity-common',
-  base: 'text-foreground',
-}
+import { RARITY_TEXT, rarityGlow, usd } from '@/lib/format'
+import type { Item } from '@/lib/types'
 
 export function ItemImage({ item, sizes, priority }: { item: Item; sizes: string; priority?: boolean }) {
   return (
@@ -30,7 +22,7 @@ export function ItemCard({ item, children }: { item: Item; children?: React.Reac
         {children ?? (
           <p className="mt-auto flex items-center gap-1.5 border-t border-border pt-2 leading-none">
             <span className="text-[10px] font-medium text-secondary-foreground">FMV</span>
-            <span className={`text-xs font-semibold ${FMV_COLOR[item.rarity]}`}>{usd(item.fmv)}</span>
+            <span className={`text-xs font-semibold ${RARITY_TEXT[item.rarity]}`}>{usd(item.fmv)}</span>
           </p>
         )}
       </div>

@@ -8,7 +8,7 @@ import { POST as swap } from '@/app/api/swap/route'
 import { POST as finish } from '@/app/api/pull/finish/route'
 import { walletOptions } from '@/services/wallet'
 import { useClawStore } from '@/lib/store'
-import { topRarity } from '@/hooks/reveal/use-reveal-video'
+import { topRarity } from '@/lib/format'
 
 const wrap = (ui: React.ReactElement) =>
   render(<QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>)

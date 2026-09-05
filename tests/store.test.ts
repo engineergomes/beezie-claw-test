@@ -56,7 +56,7 @@ describe('claw store', () => {
     store.setMachine('silver')
     store.setPaymentMethod('card')
     store.setQty(5)
-    store.setPromo({ code: 'BEEZIE10', discount: 0.1 })
+    store.setPromo({ code: 'RAFA10', discount: 0.1 })
     store.reset()
     const next = useClawStore.getState()
     expect(next.machineId).toBe('silver')

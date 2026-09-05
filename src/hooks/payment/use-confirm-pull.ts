@@ -15,7 +15,7 @@ export const VIDEO_TIMEOUT_MS = 8000
 
 type Checkout = { machineId: string; qty: number; paymentMethod: PaymentMethod; total: number; signature?: string }
 
-// ponytail: one checkout at a time, so one module-level controller shared by every caller (confirm button, modal close).
+// One checkout at a time, so one module-level controller shared by every caller (confirm button, modal close).
 // TODO(quality): Own checkout once in the persistent page shell and guard start/resume there.
 // Multiple useCheckout instances have separate mutation state but overwrite this shared controller.
 let abort: AbortController | null = null

@@ -18,7 +18,7 @@ export function RevealOverlay() {
     <Dialog.Root
       open
       onOpenChange={(isOpen) => {
-        if (!isOpen) void finish(items)
+        if (!isOpen) void finish()
       }}
     >
       <Dialog.Portal>

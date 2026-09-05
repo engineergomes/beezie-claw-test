@@ -1,12 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { useClawStore } from '@/lib/store'
-import type { Item, Rarity } from '@/lib/types'
-
-// TODO(quality): Share this pure rarity ranking with RevealMulti.bestRarity outside the React hook module.
-const RARITY_ORDER: Rarity[] = ['ultra-rare', 'rare', 'uncommon', 'common', 'base']
-export const topRarity = (items: Item[] = []): Rarity =>
-  RARITY_ORDER.find((rarity) => items.some((item) => item.rarity === rarity)) ?? 'base'
+import { topRarity } from '@/lib/format'
 
 export function useRevealVideo() {
   const ref = useRef<HTMLVideoElement>(null)
