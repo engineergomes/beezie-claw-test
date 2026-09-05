@@ -1,22 +1,23 @@
 import type { PaymentMethod, PrepareStage } from '@/lib/types'
+import type { PullRequest } from '@/services/pulls'
 
 // Mock of the Solana checkout. Real one, same shape:
 //   external wallet → build tx (recentBlockhash) → wallet.signTransaction → sendRawTransaction
 //                   → confirmTransaction({ signature, blockhash, lastValidBlockHeight }, 'confirmed')
 //   beezie/card     → server-side charge, no popup.
 // Resolves with the payment signature the backend needs to fulfil the pull.
-// TODO: handle a signal that is already aborted, and drop the listener once the wait resolves.
 const wait = (ms: number, signal?: AbortSignal) =>
   new Promise<void>((resolve, reject) => {
-    const id = setTimeout(resolve, ms)
-    signal?.addEventListener(
-      'abort',
-      () => {
-        clearTimeout(id)
-        reject(signal.reason)
-      },
-      { once: true },
-    )
+    if (signal?.aborted) return reject(signal.reason)
+    const onAbort = () => {
+      clearTimeout(id)
+      reject(signal?.reason)
+    }
+    const id = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort)
+      resolve()
+    }, ms)
+    signal?.addEventListener('abort', onAbort, { once: true })
   })
 
 export async function payWithWallet(
@@ -36,13 +37,7 @@ export async function payWithWallet(
 // The signature is the only link between the payment and the pull. Once it exists, keep it until
 // the pull result is back, so a reload can resume instead of orphaning the payment.
 const KEY = 'beezie.pendingPull'
-// TODO: this is the same shape as PullRequest; reuse it.
-export type PendingPull = {
-  machineId: string
-  quantity: number
-  paymentMethod: PaymentMethod
-  signature: string
-}
+export type PendingPull = PullRequest
 
 // When storage is blocked the paid request lives here so Retry still works until reload; durable recovery needs the backend.
 let pendingFallback: PendingPull | null = null

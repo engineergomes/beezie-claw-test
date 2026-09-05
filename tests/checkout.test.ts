@@ -19,6 +19,12 @@ describe('payWithWallet', () => {
     expect(stages).toEqual(['confirming'])
   })
 
+  it('rejects at once when the signal is already aborted', async () => {
+    const controller = new AbortController()
+    controller.abort(new DOMException('Cancelled', 'AbortError'))
+    await expect(payWithWallet('external', () => {}, controller.signal)).rejects.toMatchObject({ name: 'AbortError' })
+  })
+
   it('rejects with the abort reason when the popup is cancelled', async () => {
     const controller = new AbortController()
     const promise = payWithWallet('external', () => {}, controller.signal)
