@@ -23,7 +23,7 @@ export function OddCard({ odd }: { odd: Odds }) {
         backgroundImage: `linear-gradient(90deg, color-mix(in srgb, var(--rarity-${odd.rarity}) 7%, transparent), transparent), linear-gradient(#2a2a2a, #2a2a2a)`,
       }}
     >
-      <div className="flex justify-between text-[10px] font-medium leading-none md:font-semibold">
+      <div className="flex flex-wrap justify-between gap-x-1 gap-y-1 text-[10px] font-medium leading-none md:font-semibold">
         <span>{RARITY_LABEL[odd.rarity]}</span>
         <span>{pct(odd.pct)}</span>
       </div>

@@ -32,7 +32,7 @@ export function RevealOverlay() {
             transition={{ ...spring.bouncy, damping: 18 }}
             // Mobile: a bottom sheet. Single sizes to its content (buttons end up at the bottom); multi keeps
             // the full height because its grid divides a definite height between rows instead of scrolling.
-            className={`fixed inset-x-0 bottom-0 z-50 flex flex-col overflow-hidden rounded-t-2xl border border-border bg-card outline-none md:inset-4 md:rounded-2xl ${items.length === 1 ? 'max-h-[calc(100dvh-5rem)]' : 'top-20'}`}
+            className={`fixed inset-x-0 bottom-0 z-50 flex flex-col rounded-t-2xl border border-border bg-card outline-none md:inset-4 md:rounded-2xl ${items.length === 1 ? 'max-h-[calc(100dvh-5rem)] overflow-y-auto' : 'top-20 overflow-hidden'}`}
           >
             <Dialog.Title className="sr-only">Your pull</Dialog.Title>
             <Dialog.Description className="sr-only">

@@ -34,7 +34,7 @@ export function PaymentModal({ machine }: { machine: Machine }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 24, scale: 0.98, transition: { duration: 0.15 } }}
                 transition={spring.bouncy}
-                className="fixed z-50 flex w-full flex-col gap-6 rounded-[14px] border border-border-strong bg-card p-6 text-sm outline-none max-md:inset-x-0 max-md:bottom-0 max-md:rounded-b-none md:top-1/2 md:left-1/2 md:max-w-[800px] md:-translate-x-1/2 md:-translate-y-1/2 md:gap-8"
+                className="fixed z-50 flex max-h-dvh w-full flex-col gap-6 overflow-y-auto rounded-[14px] border border-border-strong bg-card p-6 text-sm outline-none max-md:inset-x-0 max-md:bottom-0 max-md:rounded-b-none md:top-1/2 md:left-1/2 md:max-w-[800px] md:-translate-x-1/2 md:-translate-y-1/2 md:gap-8 md:max-h-[calc(100dvh-2rem)]"
               >
                 <div className="flex items-center justify-between">
                   <DialogPrimitive.Title className="text-lg font-semibold leading-none">

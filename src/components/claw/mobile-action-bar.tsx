@@ -10,7 +10,7 @@ export function MobileActionBar({ machine }: { machine: Machine }) {
   const { isRestocking, label, openPayment } = useStartNow(machine)
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 flex gap-3 rounded-t-[10px] bg-card/80 px-4 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] backdrop-blur-[4px] md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 flex gap-3 bg-card/95 px-4 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] backdrop-blur-[4px] md:hidden">
       <QuantityStepper />
       <Button
         asChild

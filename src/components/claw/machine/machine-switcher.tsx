@@ -17,7 +17,7 @@ export function MachineSwitcher({ currentId }: { currentId: string }) {
             <button
               type="button"
               onClick={() => setMachine(machine.id)}
-              className="flex w-full flex-col items-center gap-1.5 rounded-[10px] border border-border-strong bg-secondary px-2 py-2.5 hover:border-primary md:gap-2 md:px-4 md:py-1.5"
+              className="flex h-full w-full flex-col items-center gap-1.5 rounded-[10px] border border-border-strong bg-secondary px-2 py-2.5 hover:border-primary md:gap-2 md:px-4 md:py-1.5"
             >
               <Image
                 src={machine.image}

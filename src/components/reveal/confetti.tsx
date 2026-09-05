@@ -21,8 +21,10 @@ const COUNT: Record<Rarity, number> = {
 export function Confetti({ rarity }: { rarity: Rarity }) {
   const pieces = useMemo(() => {
     const colors = [rarityColor(rarity), '#ffffff', 'var(--primary)']
+    // Narrow screens get half the pieces: less of a curtain, and fewer layers for a phone GPU.
+    const count = window.matchMedia('(max-width: 767px)').matches ? COUNT[rarity] / 2 : COUNT[rarity]
 
-    return Array.from({ length: COUNT[rarity] }, (_, i) => ({
+    return Array.from({ length: count }, (_, i) => ({
       left: `${(i * 37) % 100}%`,
       delay: `${((i * 13) % 20) / 10}s`,
       duration: `${2.6 + ((i * 7) % 10) / 6}s`,
