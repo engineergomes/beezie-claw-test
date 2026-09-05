@@ -20,5 +20,12 @@ export function useRevealSelection(items: Item[]) {
   const isSelected = (id: string) => selected.includes(id)
   const toggleAll = () => (isAllSelected ? clear() : selectAll(items.map((item) => item.id)))
 
-  return { selected, isSelected, toggle, isAllSelected, toggleAll, total }
+  return {
+    selected,
+    isSelected,
+    toggle,
+    isAllSelected,
+    toggleAll,
+    total,
+  }
 }

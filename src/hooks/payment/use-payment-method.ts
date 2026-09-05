@@ -49,5 +49,12 @@ export function usePaymentMethod(machine: Machine) {
   const setTab = (next: PaymentTab) =>
     setMethod(next === 'card' ? 'card' : (wallets.find((wallet) => !wallet.disabled)?.value ?? 'card'))
 
-  return { method, setMethod, tab, setTab, wallets, isInsufficient }
+  return {
+    method,
+    setMethod,
+    tab,
+    setTab,
+    wallets,
+    isInsufficient,
+  }
 }

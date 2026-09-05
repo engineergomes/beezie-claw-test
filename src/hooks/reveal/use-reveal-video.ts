@@ -49,5 +49,14 @@ export function useRevealVideo() {
   }
 
   // onCanPlayThrough gates the "What you can pull" modal: the clip is buffered, safe to play without stalling.
-  return { ref, isActive, isDimmed, rarity, showReveal, onCanPlayThrough: setVideoReady, onDimEnd, onKeyDown }
+  return {
+    ref,
+    isActive,
+    isDimmed,
+    rarity,
+    showReveal,
+    onCanPlayThrough: setVideoReady,
+    onDimEnd,
+    onKeyDown,
+  }
 }

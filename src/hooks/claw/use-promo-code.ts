@@ -45,5 +45,15 @@ export function usePromoCode() {
     apply.reset()
   }
 
-  return { isOpen, toggleOpen, code, setCode, promo, isInvalid, canSubmit, submit, cancel }
+  return {
+    isOpen,
+    toggleOpen,
+    code,
+    setCode,
+    promo,
+    isInvalid,
+    canSubmit,
+    submit,
+    cancel,
+  }
 }
