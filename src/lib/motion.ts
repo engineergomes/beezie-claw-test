@@ -6,6 +6,14 @@ export const spring = {
   bouncy: { type: 'spring', stiffness: 400, damping: 20 },
 } satisfies Record<string, Transition>
 
+// Phone bottom sheets slide in from the bottom edge; no bounce, or the page would peek out underneath.
+export const slideUp = {
+  initial: { y: '100%' },
+  animate: { y: 0 },
+  exit: { y: '100%', transition: { duration: 0.2, ease: 'easeIn' } },
+  transition: { type: 'spring', duration: 0.4, bounce: 0 },
+} as const
+
 export const fadeUp: Variants = {
   hidden: { opacity: 0, y: 16 },
   show: { opacity: 1, y: 0, transition: spring.soft },

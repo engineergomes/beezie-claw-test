@@ -38,7 +38,7 @@ export function RevealSingle({ item, isBusy, onFinish }: Props) {
   const restOn = phase === 'rest'
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col gap-4 px-4 pt-12 pb-[calc(1rem+env(safe-area-inset-bottom))] md:flex-row md:items-center md:gap-8 md:px-12 md:py-8">
+    <div className="relative flex min-h-0 flex-1 flex-col gap-4 px-4 pt-2 pb-[calc(1rem+env(safe-area-inset-bottom))] md:flex-row md:items-center md:gap-8 md:px-12 md:py-8">
       {titleOn && <Confetti rarity={item.rarity} />}
       {/* No inner scroll: the slab is capped by viewport height (square, so width follows). */}
       <div className="relative mx-auto w-[min(100%,38dvh)] shrink-0 md:mx-0 md:w-[min(650px,calc(100dvh-8rem),45vw)]">
