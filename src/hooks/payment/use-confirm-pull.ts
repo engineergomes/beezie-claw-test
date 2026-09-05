@@ -16,7 +16,6 @@ export const VIDEO_TIMEOUT_MS = 8000
 type Checkout = { machineId: string; quantity: number; paymentMethod: PaymentMethod; total: number; signature?: string }
 
 // One checkout at a time, so one module-level controller shared by every caller (confirm button, modal close).
-// TODO: move this into a single checkout owner at page level; every useCheckout() call shares it today.
 let abort: AbortController | null = null
 
 /**
