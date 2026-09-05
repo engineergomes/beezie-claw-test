@@ -7,13 +7,13 @@ import { useResumePull } from '@/hooks/payment/use-resume-pull'
 import { RevealOverlay } from '@/components/reveal/reveal-overlay'
 import { RevealVideo } from '@/components/reveal/reveal-video'
 import { stagger } from '@/lib/motion'
-import { MachineHero } from './machine-hero'
-import { MachinePanel } from './machine-panel'
-import { MobileActionBar } from './mobile-action-bar'
-import { RecentPulls } from './recent-pulls'
-import { TopItems } from './top-items'
+import { MachineHero } from '@/components/claw/machine-hero'
+import { MachinePanel } from '@/components/claw/machine-panel'
+import { MobileActionBar } from '@/components/claw/mobile-action-bar'
+import { RecentPulls } from '@/components/claw/recent-pulls'
+import { TopItems } from '@/components/claw/top-items'
 
-export function ClawPage() {
+export function ClawView() {
   const machine = useCurrentMachine()
   useResumePull()
   // TODO: show an error with a retry instead of a blank page when machines fail to load.
