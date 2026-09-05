@@ -118,20 +118,19 @@ export function useCheckout() {
     return true
   }
 
-  return {
-    pending: checkout.isPending,
-    start: (req: Checkout) => {
-      if (useClawStore.getState().flow === 'preparing' || resume()) return
-      abort = new AbortController()
-      useClawStore.getState().startPreparing(req.paymentMethod === 'external' ? 'signing' : 'confirming')
-      checkout.mutate(req)
-    },
-    cancel: () => {
-      abort?.abort(new DOMException('Cancelled', 'AbortError'))
-      useClawStore.getState().cancelPreparing()
-    },
-    resume,
+  function start(req: Checkout) {
+    if (useClawStore.getState().flow === 'preparing' || resume()) return
+    abort = new AbortController()
+    useClawStore.getState().startPreparing(req.paymentMethod === 'external' ? 'signing' : 'confirming')
+    checkout.mutate(req)
   }
+
+  function cancel() {
+    abort?.abort(new DOMException('Cancelled', 'AbortError'))
+    useClawStore.getState().cancelPreparing()
+  }
+
+  return { pending: checkout.isPending, start, cancel, resume }
 }
 
 /**
@@ -145,5 +144,6 @@ export function useConfirmPull(machine: Machine) {
   const { qty, total } = useOrderSummary(machine)
   const method = useClawStore((state) => state.paymentMethod)
   const { pending, start } = useCheckout()
-  return { pending, confirm: () => start({ machineId: machine.id, qty, paymentMethod: method, total }) }
+  const confirm = () => start({ machineId: machine.id, qty, paymentMethod: method, total })
+  return { pending, confirm }
 }

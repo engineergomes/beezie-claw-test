@@ -32,21 +32,18 @@ export function usePromoCode() {
     },
     onError: () => toast.error('Could not apply code', { description: 'Please try again.' }),
   })
-  return {
-    open,
-    toggleOpen: () => setOpen((prev) => !prev),
-    code,
-    setCode,
-    promo,
-    invalid: !!apply.data && !apply.data.valid,
-    canSubmit: !!code && !apply.isPending,
-    submit: (event: React.FormEvent) => {
-      event.preventDefault()
-      apply.mutate(code)
-    },
-    cancel: () => {
-      setPromo(null)
-      apply.reset()
-    },
+  const invalid = !!apply.data && !apply.data.valid
+  const canSubmit = !!code && !apply.isPending
+
+  const toggleOpen = () => setOpen((prev) => !prev)
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault()
+    apply.mutate(code)
   }
+  const cancel = () => {
+    setPromo(null)
+    apply.reset()
+  }
+
+  return { open, toggleOpen, code, setCode, promo, invalid, canSubmit, submit, cancel }
 }

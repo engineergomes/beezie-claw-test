@@ -15,12 +15,10 @@ export function useRevealSelection(items: Item[]) {
   const selectAll = useClawStore((state) => state.selectAll)
   const clear = useClawStore((state) => state.clearSelection)
   const allSelected = selected.length === items.length
-  return {
-    selected,
-    isSelected: (id: string) => selected.includes(id),
-    toggle,
-    allSelected,
-    toggleAll: () => (allSelected ? clear() : selectAll(items.map((item) => item.id))),
-    total: items.filter((item) => selected.includes(item.id)).reduce((sum, item) => sum + item.swapValue, 0),
-  }
+  const total = items.filter((item) => selected.includes(item.id)).reduce((sum, item) => sum + item.swapValue, 0)
+
+  const isSelected = (id: string) => selected.includes(id)
+  const toggleAll = () => (allSelected ? clear() : selectAll(items.map((item) => item.id)))
+
+  return { selected, isSelected, toggle, allSelected, toggleAll, total }
 }

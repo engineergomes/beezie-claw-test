@@ -33,27 +33,21 @@ export function useRevealVideo() {
     }
   }, [active])
 
-  return {
-    ref,
-    active,
-    dimmed,
-    rarity,
-    showReveal,
-    // Gate for the "What you can pull" modal: the clip is buffered, safe to play without stalling.
-    onCanPlayThrough: setVideoReady,
-    // Fires at the end of both the curtain's fade-in and fade-out.
-    onDimEnd: async () => {
-      if (!active) return setDimmed(false)
-      setDimmed(true)
-      ref.current?.focus()
-      try {
-        await ref.current?.play()
-      } catch {
-        showReveal()
-      }
-    },
-    onKeyDown: (event: React.KeyboardEvent) => {
-      if (event.key === 'Escape' || event.key === 'Enter') showReveal()
-    },
+  // Fires at the end of both the curtain's fade-in and fade-out.
+  const onDimEnd = async () => {
+    if (!active) return setDimmed(false)
+    setDimmed(true)
+    ref.current?.focus()
+    try {
+      await ref.current?.play()
+    } catch {
+      showReveal()
+    }
   }
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'Escape' || event.key === 'Enter') showReveal()
+  }
+
+  // onCanPlayThrough gates the "What you can pull" modal: the clip is buffered, safe to play without stalling.
+  return { ref, active, dimmed, rarity, showReveal, onCanPlayThrough: setVideoReady, onDimEnd, onKeyDown }
 }
