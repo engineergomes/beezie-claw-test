@@ -2,7 +2,7 @@ import { queryOptions } from '@tanstack/react-query'
 import type { PaymentMethod, Pull, PullResult, SwapResult } from '@/lib/types'
 import { fetchJson, postJson } from './http'
 
-export type PullRequest = { machineId: string; qty: number; paymentMethod: PaymentMethod; signature: string }
+export type PullRequest = { machineId: string; quantity: number; paymentMethod: PaymentMethod; signature: string }
 export type SwapRequest = { pullId: string; itemIds: string[] }
 
 export const fetchRecentPulls = () => fetchJson<Pull[]>('/api/pulls/recent')

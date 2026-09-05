@@ -7,13 +7,13 @@ export async function POST(req: Request) {
     // TODO: also check paymentMethod and that the machine is active.
     const body = await readJsonObject(req)
     if (!body) return NextResponse.json({ error: 'invalid request' }, { status: 400 })
-    const qty = Number(body.qty)
+    const quantity = Number(body.quantity)
     const machine = MACHINES.find((machine) => machine.id === body.machineId)
     const signature = typeof body.signature === 'string' ? body.signature : ''
-    if (!machine || !signature || !Number.isInteger(qty) || qty < 1 || qty > 10) {
+    if (!machine || !signature || !Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
       return NextResponse.json({ error: 'invalid request' }, { status: 400 })
     }
-    return NextResponse.json(createPull(machine.id, qty, signature))
+    return NextResponse.json(createPull(machine.id, quantity, signature))
   } catch (error) {
     console.error('Failed to create pull', error)
     return NextResponse.json({ error: 'Could not create pull' }, { status: 500 })

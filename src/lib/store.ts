@@ -1,13 +1,13 @@
 import { create } from 'zustand'
 import type { PaymentMethod, PrepareStage, PullResult } from './types'
 
-export const MAX_QTY = 10
+export const MAX_QUANTITY = 10
 export type Flow = 'idle' | 'payment' | 'preparing' | 'video' | 'reveal'
 type Promo = { code: string; discount: number }
 
 type State = {
   machineId: string
-  qty: number
+  quantity: number
   paymentMethod: PaymentMethod
   promo: Promo | null
   flow: Flow
@@ -18,7 +18,7 @@ type State = {
 }
 type Actions = {
   setMachine: (id: string) => void
-  setQty: (qty: number) => void
+  setQuantity: (quantity: number) => void
   setPaymentMethod: (method: PaymentMethod) => void
   setPromo: (promo: Promo | null) => void
   openPayment: () => void
@@ -35,11 +35,11 @@ type Actions = {
   reset: () => void
 }
 
-const clamp = (value: number) => Math.min(MAX_QTY, Math.max(1, Math.round(value) || 1))
+const clamp = (value: number) => Math.min(MAX_QUANTITY, Math.max(1, Math.round(value) || 1))
 
 export const useClawStore = create<State & Actions>()((set) => ({
   machineId: 'gold',
-  qty: 1,
+  quantity: 1,
   paymentMethod: 'beezie',
   promo: null,
   flow: 'idle',
@@ -47,8 +47,8 @@ export const useClawStore = create<State & Actions>()((set) => ({
   videoReady: false,
   pull: null,
   selected: [],
-  setMachine: (machineId) => set({ machineId, qty: 1, promo: null }),
-  setQty: (qty) => set({ qty: clamp(qty) }),
+  setMachine: (machineId) => set({ machineId, quantity: 1, promo: null }),
+  setQuantity: (quantity) => set({ quantity: clamp(quantity) }),
   setPaymentMethod: (paymentMethod) => set({ paymentMethod }),
   setPromo: (promo) => set({ promo }),
   openPayment: () => set({ flow: 'payment' }),
@@ -68,5 +68,5 @@ export const useClawStore = create<State & Actions>()((set) => ({
     })),
   selectAll: (ids) => set({ selected: ids }),
   clearSelection: () => set({ selected: [] }),
-  reset: () => set({ flow: 'idle', pull: null, selected: [], qty: 1, promo: null }),
+  reset: () => set({ flow: 'idle', pull: null, selected: [], quantity: 1, promo: null }),
 }))

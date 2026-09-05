@@ -6,14 +6,14 @@ const pull = { pullId: 'p1', items: [], expiresAt: new Date().toISOString() }
 describe('claw store', () => {
   beforeEach(() => useClawStore.getState().reset())
 
-  it('clamps qty to 1..10', () => {
+  it('clamps quantity to 1..10', () => {
     const store = useClawStore.getState()
-    store.setQty(0)
-    expect(useClawStore.getState().qty).toBe(1)
-    store.setQty(99)
-    expect(useClawStore.getState().qty).toBe(10)
-    store.setQty(4)
-    expect(useClawStore.getState().qty).toBe(4)
+    store.setQuantity(0)
+    expect(useClawStore.getState().quantity).toBe(1)
+    store.setQuantity(99)
+    expect(useClawStore.getState().quantity).toBe(10)
+    store.setQuantity(4)
+    expect(useClawStore.getState().quantity).toBe(4)
   })
 
   it('walks flow idle → payment → preparing → video → reveal → idle', () => {
@@ -51,17 +51,17 @@ describe('claw store', () => {
     expect(useClawStore.getState().selected).toEqual([])
   })
 
-  it('reset keeps machine and payment method but clears qty/promo', () => {
+  it('reset keeps machine and payment method but clears quantity/promo', () => {
     const store = useClawStore.getState()
     store.setMachine('silver')
     store.setPaymentMethod('card')
-    store.setQty(5)
+    store.setQuantity(5)
     store.setPromo({ code: 'RAFA10', discount: 0.1 })
     store.reset()
     const next = useClawStore.getState()
     expect(next.machineId).toBe('silver')
     expect(next.paymentMethod).toBe('card')
-    expect(next.qty).toBe(1)
+    expect(next.quantity).toBe(1)
     expect(next.promo).toBeNull()
   })
 })

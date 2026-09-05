@@ -39,7 +39,7 @@ const KEY = 'beezie.pendingPull'
 // TODO: this is the same shape as PullRequest; reuse it.
 export type PendingPull = {
   machineId: string
-  qty: number
+  quantity: number
   paymentMethod: PaymentMethod
   signature: string
 }
@@ -75,10 +75,10 @@ export function readPending(): PendingPull | null {
       pending.signature.trim() &&
       typeof pending.machineId === 'string' &&
       pending.machineId.trim() &&
-      typeof pending.qty === 'number' &&
-      Number.isInteger(pending.qty) &&
-      pending.qty >= 1 &&
-      pending.qty <= 10 &&
+      typeof pending.quantity === 'number' &&
+      Number.isInteger(pending.quantity) &&
+      pending.quantity >= 1 &&
+      pending.quantity <= 10 &&
       (pending.paymentMethod === 'beezie' || pending.paymentMethod === 'external' || pending.paymentMethod === 'card')
       ? (pending as PendingPull)
       : null

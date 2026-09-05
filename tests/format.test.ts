@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { computeTotal, usd } from '@/lib/format'
 
 describe('computeTotal', () => {
-  it('multiplies price by qty with no discount', () => {
+  it('multiplies price by quantity with no discount', () => {
     expect(computeTotal(500, 1)).toBe(500)
   })
   it('applies a discount', () => {

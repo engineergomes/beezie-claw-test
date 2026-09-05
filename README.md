@@ -17,6 +17,6 @@ pnpm start      # after build
 ## Notes
 
 - Page is server-rendered: `src/app/page.tsx` prefetches machines, top items, recent pulls and wallet, and hydrates TanStack Query.
-- `/api/*` route handlers return fixtures. `POST /api/pull` returns `qty` random items; promo code `RAFA10` gives 10% off.
+- `/api/*` route handlers return fixtures. `POST /api/pull` returns `quantity` random items; promo code `RAFA10` gives 10% off.
 - The reveal video is mounted on page load with `preload="auto"` so it is cached before the first pull.
 - Wallet deduction and recent-pull updates are client-side only (reset on reload).

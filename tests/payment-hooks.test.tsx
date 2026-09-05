@@ -16,7 +16,7 @@ beforeEach(() => {
 
 describe('useOrderSummary', () => {
   it('derives total and points from store', () => {
-    useClawStore.getState().setQty(3)
+    useClawStore.getState().setQuantity(3)
     useClawStore.getState().setPromo({ code: 'X', discount: 0.1 })
     const { result } = renderHook(() => useOrderSummary(machine))
     expect(result.current.total).toBe(270)
@@ -43,12 +43,12 @@ describe('usePaymentMethod', () => {
     const wrapper = ({ children }: { children: React.ReactNode }) => (
       <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     )
-    useClawStore.getState().setQty(3)
+    useClawStore.getState().setQuantity(3)
     const { result } = renderHook(() => usePaymentMethod(machine), { wrapper })
     expect(result.current.wallets.map((w) => w.disabled)).toEqual([true, true])
     expect(result.current.method).toBe('card')
     expect(result.current.insufficient).toBe(false)
-    act(() => useClawStore.getState().setQty(2))
+    act(() => useClawStore.getState().setQuantity(2))
     expect(result.current.wallets.map((w) => w.disabled)).toEqual([false, true])
     act(() => result.current.setTab('wallet'))
     expect(result.current.method).toBe('beezie')

@@ -15,7 +15,7 @@ vi.mock('@/services/checkout', async (original) => ({
 vi.mock('@/services/pulls', () => ({ postPull: vi.fn() }))
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), warning: vi.fn() } }))
 
-const request = { machineId: 'gold', qty: 1, paymentMethod: 'beezie' as const, total: 500 }
+const request = { machineId: 'gold', quantity: 1, paymentMethod: 'beezie' as const, total: 500 }
 const pull = { pullId: 'result', items: [], expiresAt: '2026-09-05T00:00:00Z' }
 
 beforeEach(() => {

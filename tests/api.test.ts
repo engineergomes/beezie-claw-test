@@ -20,7 +20,7 @@ describe('api', () => {
     ['GET /api/items/top', () => topItems(), 'load top items'],
     ['GET /api/pulls/recent', () => recent(), 'load recent pulls'],
     ['POST /api/promo', () => promo(post({ code: 'RAFA10' })), 'apply promo'],
-    ['POST /api/pull', () => pull(post({ machineId: 'gold', qty: 1 })), 'create pull'],
+    ['POST /api/pull', () => pull(post({ machineId: 'gold', quantity: 1 })), 'create pull'],
     [
       'POST /api/swap',
       () => {
@@ -84,8 +84,8 @@ describe('api', () => {
   it('separate payments in the same millisecond get independently finishable pulls', async () => {
     const now = vi.spyOn(Date, 'now').mockReturnValue(1_800_000_000_000)
     try {
-      const first = await (await pull(post({ machineId: 'gold', qty: 1 }))).json()
-      const second = await (await pull(post({ machineId: 'gold', qty: 1 }))).json()
+      const first = await (await pull(post({ machineId: 'gold', quantity: 1 }))).json()
+      const second = await (await pull(post({ machineId: 'gold', quantity: 1 }))).json()
       expect(first.pullId).not.toBe(second.pullId)
       expect((await (await finish(post({ pullId: first.pullId }))).json()).recorded).toBe(true)
       expect((await (await finish(post({ pullId: second.pullId }))).json()).recorded).toBe(true)
@@ -97,8 +97,8 @@ describe('api', () => {
     const data = await (await machines()).json()
     expect(data).toHaveLength(4)
   })
-  it('POST /api/pull returns qty items', async () => {
-    const res = await pull(post({ machineId: 'gold', qty: 3 }))
+  it('POST /api/pull returns quantity items', async () => {
+    const res = await pull(post({ machineId: 'gold', quantity: 3 }))
     const data = await res.json()
     expect(data.items).toHaveLength(3)
     expect(new Date(data.expiresAt).getTime()).toBeGreaterThan(Date.now())
@@ -114,7 +114,7 @@ describe('api', () => {
     expect(getRecentPulls(t0 + 41 * SYNTHETIC_EVERY_MS).length).toBeLessThanOrEqual(50)
   })
   it('POST /api/pull/finish records the pull in the recent feed as You, once', async () => {
-    const { pullId, items } = await (await pull(post({ machineId: 'gold', qty: 2 }))).json()
+    const { pullId, items } = await (await pull(post({ machineId: 'gold', quantity: 2 }))).json()
     const before = (await (await recent()).json()).filter((p: { user: string }) => p.user === 'You').length
     expect((await (await finish(post({ pullId }))).json()).recorded).toBe(true)
     expect((await (await finish(post({ pullId }))).json()).recorded).toBe(false)
@@ -124,12 +124,12 @@ describe('api', () => {
       items.map((item: { id: string }) => ['You', item.id]),
     )
   })
-  it('POST /api/pull rejects qty outside 1..10', async () => {
-    expect((await pull(post({ machineId: 'gold', qty: 0 }))).status).toBe(400)
-    expect((await pull(post({ machineId: 'gold', qty: 11 }))).status).toBe(400)
+  it('POST /api/pull rejects quantity outside 1..10', async () => {
+    expect((await pull(post({ machineId: 'gold', quantity: 0 }))).status).toBe(400)
+    expect((await pull(post({ machineId: 'gold', quantity: 11 }))).status).toBe(400)
   })
   it('POST /api/pull rejects unknown machineId', async () => {
-    expect((await pull(post({ machineId: 'nope', qty: 3 }))).status).toBe(400)
+    expect((await pull(post({ machineId: 'nope', quantity: 3 }))).status).toBe(400)
   })
   it('POST /api/promo validates code', async () => {
     expect(await (await promo(post({ code: 'rafa10' }))).json()).toMatchObject({ valid: true, discount: 0.1 })

@@ -212,14 +212,14 @@ export const hasPull = (signature: string) => pullsBySignature.has(signature)
 // TODO: index by pullId if this ever gets big.
 export const getPull = (pullId: string) => [...pullsBySignature.values()].find((result) => result.pullId === pullId)
 
-export function createPull(machineId: string, qty: number, signature: string): PullResult {
+export function createPull(machineId: string, quantity: number, signature: string): PullResult {
   const existing = pullsBySignature.get(signature)
   if (existing) return existing
   // TODO: random sort isn't a fair shuffle; use Fisher-Yates.
   const pool = [...ITEMS].sort(() => Math.random() - 0.5)
   const result: PullResult = {
     pullId: crypto.randomUUID(),
-    items: Array.from({ length: qty }, (_, i) => pool[i % pool.length]),
+    items: Array.from({ length: quantity }, (_, i) => pool[i % pool.length]),
     expiresAt: new Date(Date.now() + 15 * 60_000).toISOString(),
   }
   pullsBySignature.set(signature, result)

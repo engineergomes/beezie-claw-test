@@ -5,7 +5,7 @@ import { usd } from '@/lib/format'
 import type { Machine } from '@/lib/types'
 
 export function OrderSummary({ machine }: { machine: Machine }) {
-  const { qty, promo, total, points } = useOrderSummary(machine)
+  const { quantity, promo, total, points } = useOrderSummary(machine)
   return (
     <section className="flex flex-col gap-2.5 md:gap-4">
       <h3 className="text-sm font-semibold">Summary</h3>
@@ -22,7 +22,7 @@ export function OrderSummary({ machine }: { machine: Machine }) {
             <div className="flex flex-col gap-1.5">
               <p className="text-sm font-semibold leading-none md:text-base md:leading-6">{machine.name}</p>
               <p className="text-xs font-medium leading-none text-secondary-foreground">
-                <span className="md:hidden">Quantity: {qty}</span>
+                <span className="md:hidden">Quantity: {quantity}</span>
                 <span className="hidden md:inline">{usd(machine.price)}</span>
               </p>
             </div>
@@ -38,7 +38,7 @@ export function OrderSummary({ machine }: { machine: Machine }) {
         <dl className="hidden flex-col gap-3 text-xs md:flex">
           <div className="flex justify-between text-secondary-foreground">
             <dt>Quantity</dt>
-            <dd>{qty}</dd>
+            <dd>{quantity}</dd>
           </div>
           {promo && (
             <div className="flex justify-between text-rarity-uncommon">

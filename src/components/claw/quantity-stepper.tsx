@@ -9,7 +9,7 @@ const stepButton = 'flex size-8 items-center justify-center rounded-md text-fore
 const tap = { whileTap: { scale: 0.8 }, transition: spring.snappy }
 
 export function QuantityStepper() {
-  const { qty, canDecrease, canIncrease, decrease, increase } = useQuantity()
+  const { quantity, canDecrease, canIncrease, decrease, increase } = useQuantity()
   const [direction, setDirection] = useState(1)
   return (
     <div className="flex h-12 items-center gap-2 rounded-[10px] border border-border bg-secondary px-2 md:gap-3 md:px-3">
@@ -29,7 +29,7 @@ export function QuantityStepper() {
       <output aria-live="polite" className="relative h-6 w-6 overflow-hidden text-center text-base font-semibold">
         <AnimatePresence initial={false} custom={direction}>
           <motion.span
-            key={qty}
+            key={quantity}
             custom={direction}
             variants={{
               enter: (dir: number) => ({ y: dir * 16, opacity: 0 }),
@@ -42,7 +42,7 @@ export function QuantityStepper() {
             transition={spring.snappy}
             className="absolute inset-0"
           >
-            {qty}
+            {quantity}
           </motion.span>
         </AnimatePresence>
       </output>

@@ -1,19 +1,19 @@
 'use client'
-import { MAX_QTY, useClawStore } from '@/lib/store'
+import { MAX_QUANTITY, useClawStore } from '@/lib/store'
 
 /**
  * The "how many pulls" stepper.
  *
- * Reads `qty` from the store and returns `increase`/`decrease` actions plus
+ * Reads `quantity` from the store and returns `increase`/`decrease` actions plus
  * `canIncrease`/`canDecrease` flags so the buttons can disable at the limits
- * (1 to `MAX_QTY`).
+ * (1 to `MAX_QUANTITY`).
  */
 export function useQuantity() {
-  const qty = useClawStore((state) => state.qty)
-  const setQty = useClawStore((state) => state.setQty)
-  const canDecrease = qty > 1
-  const canIncrease = qty < MAX_QTY
-  const decrease = () => setQty(qty - 1)
-  const increase = () => setQty(qty + 1)
-  return { qty, canDecrease, canIncrease, decrease, increase }
+  const quantity = useClawStore((state) => state.quantity)
+  const setQuantity = useClawStore((state) => state.setQuantity)
+  const canDecrease = quantity > 1
+  const canIncrease = quantity < MAX_QUANTITY
+  const decrease = () => setQuantity(quantity - 1)
+  const increase = () => setQuantity(quantity + 1)
+  return { quantity, canDecrease, canIncrease, decrease, increase }
 }

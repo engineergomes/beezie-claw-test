@@ -26,7 +26,7 @@ export function usePaymentMethod(machine: Machine) {
   const balance = method === 'card' ? undefined : wallet?.[method]
   const insufficient = balance !== undefined && balance < total
   // Wallets that can't cover the total are disabled; if the selected one becomes disabled
-  // (qty/promo changed, or it was the default) fall back to card so Confirm stays reachable.
+  // (quantity/promo changed, or it was the default) fall back to card so Confirm stays reachable.
   useEffect(() => {
     if (insufficient) setMethod('card')
   }, [insufficient, setMethod])
