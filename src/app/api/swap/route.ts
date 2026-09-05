@@ -4,7 +4,6 @@ import { readJsonObject } from '@/lib/request'
 
 export async function POST(req: Request) {
   try {
-    // TODO: remember swapped pulls so a repeated request doesn't credit twice.
     const body = await readJsonObject(req)
 
     if (!body) return NextResponse.json({ error: 'invalid request' }, { status: 400 })

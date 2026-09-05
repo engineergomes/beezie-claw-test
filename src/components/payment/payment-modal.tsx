@@ -14,7 +14,9 @@ import { useClawStore } from '@/lib/store'
 import type { Machine } from '@/types'
 import { ConfirmPull } from './confirm-pull'
 import { OrderSummary } from './order-summary'
-import { PaymentMethodPicker, PaymentTabs, WalletPicker } from './payment-method'
+import { PaymentMethodPicker } from './payment-method-picker'
+import { PaymentTabs } from './payment-tabs'
+import { WalletPicker } from './wallet-picker'
 
 export function PaymentModal({ machine }: { machine: Machine }) {
   const isOpen = useClawStore((state) => state.flow === 'payment')

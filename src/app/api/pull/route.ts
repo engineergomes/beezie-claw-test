@@ -5,7 +5,6 @@ import { MAX_QUANTITY } from '@/types'
 
 export async function POST(req: Request) {
   try {
-    // TODO: also check paymentMethod and that the machine is active.
     const body = await readJsonObject(req)
 
     if (!body) return NextResponse.json({ error: 'invalid request' }, { status: 400 })

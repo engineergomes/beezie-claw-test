@@ -1,29 +1,6 @@
-import Image from 'next/image'
+import { ItemImage } from './item-image'
 import { RARITY_TEXT, rarityGlow, usd } from '@/lib/format'
 import type { Item } from '@/types'
-
-export function ItemImage({
-  item,
-  sizes,
-  priority,
-}: {
-  item: Item
-  sizes: string
-  priority?: boolean
-}) {
-  return (
-    <div className="relative aspect-square overflow-hidden rounded-md bg-white">
-      <Image
-        src={item.image}
-        alt=""
-        fill
-        sizes={sizes}
-        priority={priority}
-        className="object-contain p-4"
-      />
-    </div>
-  )
-}
 
 export function ItemCard({ item, children }: { item: Item; children?: React.ReactNode }) {
   return (

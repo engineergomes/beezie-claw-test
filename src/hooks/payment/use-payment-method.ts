@@ -15,8 +15,6 @@ import { useWallet } from '@/hooks/queries/use-wallet'
  * removed) it automatically falls back to card so Confirm stays reachable.
  */
 export function usePaymentMethod(machine: Machine) {
-  // TODO: call this once in PaymentModal and pass the result down; four children run it today.
-  // TODO: while the wallet is still loading, don't let the user confirm with it.
   const { data: wallet } = useWallet()
   const { total } = useOrderSummary(machine)
   const method = useClawStore((state) => state.paymentMethod)

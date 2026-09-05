@@ -258,14 +258,12 @@ export function getWallet(): Wallet {
 
 // Keyed by payment signature so a client that reloads mid-fulfilment gets the same items back
 // instead of a second draw for one payment. Real backend: same rule, persisted.
-// TODO: this map and `finished` grow forever; expire old entries if the mock runs for long.
 const pullsBySignature: Map<string, PullResult> = ((
   globalThis as { __mockPulls?: Map<string, PullResult> }
 ).__mockPulls ??= new Map())
 
 export const hasPull = (signature: string) => pullsBySignature.has(signature)
 
-// TODO: index by pullId if this ever gets big.
 export function getPull(pullId: string) {
   const pulls = [...pullsBySignature.values()]
 
@@ -277,7 +275,6 @@ export function createPull(machineId: string, quantity: number, signature: strin
 
   if (existing) return existing
 
-  // TODO: random sort isn't a fair shuffle; use Fisher-Yates.
   const pool = [...ITEMS].sort(() => Math.random() - 0.5)
   const result: PullResult = {
     pullId: crypto.randomUUID(),

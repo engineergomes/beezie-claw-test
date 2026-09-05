@@ -1,0 +1,49 @@
+'use client'
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+import { usePaymentMethod } from '@/hooks/payment/use-payment-method'
+import type { Machine, PaymentMethod } from '@/types'
+
+const OPTION = 'flex min-h-16 cursor-pointer items-center gap-2.5 rounded-[10px] border px-3 py-4'
+const ON = 'border-2 border-primary bg-secondary/25'
+const OFF = 'border-border-strong opacity-75'
+const DISABLED = 'border-border-strong opacity-40 cursor-not-allowed'
+
+/** Desktop only: wallets + card radio list. */
+export function PaymentMethodPicker({ machine }: { machine: Machine }) {
+  const { method, setMethod, wallets } = usePaymentMethod(machine)
+
+  return (
+    <section className="hidden flex-col gap-4 md:flex">
+      <h3 className="text-sm font-semibold">Pay with</h3>
+      <RadioGroup
+        value={method}
+        onValueChange={(value) => setMethod(value as PaymentMethod)}
+        className="gap-2.5"
+      >
+        {wallets.map((option) => (
+          <label
+            key={option.value}
+            className={`${OPTION} ${option.disabled ? DISABLED : method === option.value ? ON : OFF}`}
+          >
+            <RadioGroupItem
+              value={option.value}
+              aria-label={option.label}
+              disabled={option.disabled}
+            />
+            <span className="flex-1 text-sm font-medium">{option.label}</span>
+            <span className="text-sm font-semibold">{option.amount}</span>
+          </label>
+        ))}
+        <label className={`${OPTION} ${method === 'card' ? ON : OFF}`}>
+          <RadioGroupItem value="card" aria-label="Credit / Debit" />
+          <span className="flex flex-col gap-1">
+            <span className="text-sm font-medium">Credit / Debit</span>
+            <span className="text-xs font-medium italic text-secondary-foreground">
+              Processing fees may apply
+            </span>
+          </span>
+        </label>
+      </RadioGroup>
+    </section>
+  )
+}
