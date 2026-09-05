@@ -1,9 +1,27 @@
 import { NextResponse } from 'next/server'
-import { ITEMS } from '@/lib/mock-data'
+import { getPull } from '@/lib/mock-data'
+import { readJsonObject } from '@/lib/request'
 
 export async function POST(req: Request) {
-  const body = await req.json().catch(() => ({}))
-  const ids: string[] = Array.isArray(body.itemIds) ? body.itemIds : []
-  const credited = ids.reduce((sum, id) => sum + (ITEMS.find((item) => item.id === id)?.swapValue ?? 0), 0)
-  return NextResponse.json({ ok: true, credited })
+  try {
+    // TODO(quality): Persist swap completion idempotently when the mock gains server-side wallet credits.
+    const body = await readJsonObject(req)
+    if (!body) return NextResponse.json({ error: 'invalid request' }, { status: 400 })
+    const pull = typeof body.pullId === 'string' ? getPull(body.pullId) : undefined
+    const ids = body.itemIds
+    if (
+      !pull ||
+      !Array.isArray(ids) ||
+      !ids.length ||
+      ids.length > pull.items.length ||
+      new Set(ids).size !== ids.length ||
+      !ids.every((id) => typeof id === 'string' && pull.items.some((item) => item.id === id))
+    )
+      return NextResponse.json({ error: 'invalid request' }, { status: 400 })
+    const credited = pull.items.filter((item) => ids.includes(item.id)).reduce((sum, item) => sum + item.swapValue, 0)
+    return NextResponse.json({ ok: true, credited })
+  } catch (error) {
+    console.error('Failed to swap items', error)
+    return NextResponse.json({ error: 'Could not swap items' }, { status: 500 })
+  }
 }

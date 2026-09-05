@@ -7,10 +7,15 @@ import { fadeUp, spring } from '@/lib/motion'
 import type { Machine } from '@/lib/types'
 
 export function MachineHero({ machine }: { machine: Machine }) {
+  // TODO(perf): Pause idle playback while covered by checkout/reveal or outside the viewport;
+  // preserve the user's pause choice and honor reduced motion to avoid unnecessary video decoding.
   const [paused, setPaused] = useState(false) // paused: the still image replaces the idle video
   const showVideo = !!machine.video && !paused
   return (
-    <motion.div variants={fadeUp} className="relative aspect-square overflow-hidden rounded-[15px] bg-[#d9d4cd] md:aspect-auto md:h-full md:rounded-[20px]">
+    <motion.div
+      variants={fadeUp}
+      className="relative aspect-square overflow-hidden rounded-[15px] bg-[#d9d4cd] md:aspect-auto md:h-full md:rounded-[20px]"
+    >
       <AnimatePresence initial={false}>
         <motion.div
           key={`${machine.id}-${showVideo}`}
@@ -21,9 +26,25 @@ export function MachineHero({ machine }: { machine: Machine }) {
           className="absolute inset-0"
         >
           {showVideo ? (
-            <video src={machine.video} poster={machine.poster} autoPlay muted loop playsInline aria-label={machine.name} className="size-full object-cover" />
+            <video
+              src={machine.video}
+              poster={machine.poster}
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-label={machine.name}
+              className="size-full object-cover"
+            />
           ) : (
-            <Image src={machine.poster} alt={machine.name} fill sizes="(min-width: 768px) 658px, 100vw" className="object-cover" priority />
+            <Image
+              src={machine.poster}
+              alt={machine.name}
+              fill
+              sizes="(min-width: 768px) 658px, 100vw"
+              className="object-cover"
+              priority
+            />
           )}
         </motion.div>
       </AnimatePresence>
@@ -40,7 +61,9 @@ export function MachineHero({ machine }: { machine: Machine }) {
       )}
       {machine.status === 'restocking' && (
         <div className="absolute inset-0 flex items-center justify-center bg-background/70 backdrop-blur-sm">
-          <span className="rounded-full border border-border-strong bg-card px-4 py-2 text-sm font-semibold">Restocking soon</span>
+          <span className="rounded-full border border-border-strong bg-card px-4 py-2 text-sm font-semibold">
+            Restocking soon
+          </span>
         </div>
       )}
     </motion.div>

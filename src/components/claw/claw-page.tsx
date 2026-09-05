@@ -16,9 +16,16 @@ import { TopItems } from './top-items'
 export function ClawPage() {
   const machine = useCurrentMachine()
   useResumePull()
+  // TODO(quality): Expose loading/error from useCurrentMachine and render a retry state instead of
+  // a blank page on query failure; keep operation recovery available while machine data is unavailable.
   if (!machine) return null
   return (
-    <motion.main variants={stagger(0.08)} initial="hidden" animate="show" className="mx-auto max-w-[1440px] px-4 pb-28 md:px-12 md:pb-12">
+    <motion.main
+      variants={stagger(0.08)}
+      initial="hidden"
+      animate="show"
+      className="mx-auto max-w-[1440px] px-4 pb-28 md:px-12 md:pb-12"
+    >
       <section className="grid gap-4 md:grid-cols-2 md:gap-6">
         <MachineHero machine={machine} />
         <MachinePanel machine={machine} />

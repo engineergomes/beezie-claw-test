@@ -13,17 +13,11 @@ import { useOrderSummary } from '@/hooks/payment/use-order-summary'
 export const MIN_DWELL_MS = 5000
 export const VIDEO_TIMEOUT_MS = 8000
 
-const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
-const videoReady = () =>
-  new Promise<void>((resolve) => {
-    if (useClawStore.getState().videoReady) return resolve()
-    const unsub = useClawStore.subscribe((state) => { if (state.videoReady) { unsub(); resolve() } })
-    void wait(VIDEO_TIMEOUT_MS).then(() => { unsub(); resolve() })
-  })
-
 type Checkout = { machineId: string; qty: number; paymentMethod: PaymentMethod; total: number; signature?: string }
 
 // ponytail: one checkout at a time, so one module-level controller shared by every caller (confirm button, modal close).
+// TODO(quality): Own checkout once in the persistent page shell and guard start/resume there.
+// Multiple useCheckout instances have separate mutation state but overwrite this shared controller.
 let abort: AbortController | null = null
 
 /** The checkout mutation itself; machine-agnostic so the resume-on-reload path and the modal can share it. */
@@ -35,35 +29,89 @@ export function useCheckout() {
       // A resumed pull (signature from localStorage) already paid; skip straight to fulfilment.
       const signature = req.signature ?? (await payWithWallet(req.paymentMethod, setStage, abort?.signal))
       setStage('fulfilling')
-      savePending({ machineId: req.machineId, qty: req.qty, paymentMethod: req.paymentMethod, signature })
-      const [result] = await Promise.all([
-        postPull({ machineId: req.machineId, qty: req.qty, paymentMethod: req.paymentMethod, signature }),
-        wait(MIN_DWELL_MS),
-        videoReady(),
-      ])
-      return { result, paid: !req.signature }
-    },
-    onSuccess: ({ result, paid }, req) => {
-      clearPending()
-      if (paid && req.paymentMethod !== 'card') {
-        const walletKey = req.paymentMethod
-        queryClient.setQueryData<Wallet>(walletOptions.queryKey, (wallet) => wallet && { ...wallet, [walletKey]: wallet[walletKey] - req.total })
+      if (!savePending({ machineId: req.machineId, qty: req.qty, paymentMethod: req.paymentMethod, signature })) {
+        toast.warning('Recovery could not be saved', {
+          description: 'Keep this page open. Your payment can still be retried here without paying again.',
+        })
       }
+      // Payment succeeded even if fulfillment fails; a signature-only retry must not debit again.
+      if (!req.signature && req.paymentMethod !== 'card') {
+        const walletKey = req.paymentMethod
+        queryClient.setQueryData<Wallet>(
+          walletOptions.queryKey,
+          (wallet) => wallet && { ...wallet, [walletKey]: wallet[walletKey] - req.total },
+        )
+      }
+      let dwellTimer: ReturnType<typeof setTimeout> | undefined
+      let videoTimer: ReturnType<typeof setTimeout> | undefined
+      let unsubscribe = () => {}
+      try {
+        const ready = new Promise<void>((resolve) => {
+          if (useClawStore.getState().videoReady) return resolve()
+          const done = () => {
+            clearTimeout(videoTimer)
+            unsubscribe()
+            resolve()
+          }
+          unsubscribe = useClawStore.subscribe((state) => {
+            if (state.videoReady) done()
+          })
+          videoTimer = setTimeout(done, VIDEO_TIMEOUT_MS)
+        })
+        const [result] = await Promise.all([
+          postPull({ machineId: req.machineId, qty: req.qty, paymentMethod: req.paymentMethod, signature }),
+          new Promise<void>((resolve) => {
+            dwellTimer = setTimeout(resolve, MIN_DWELL_MS)
+          }),
+          ready,
+        ])
+        return result
+      } finally {
+        clearTimeout(dwellTimer)
+        clearTimeout(videoTimer)
+        unsubscribe()
+      }
+    },
+    onSuccess: (result) => {
+      // TODO(quality): Define recovery through Keep/Swap and retain the result/operation until then;
+      // clearing now makes a reload during video/reveal lose the unfinished experience.
+      clearPending()
       useClawStore.getState().startVideo(result)
     },
     onError: (error) => {
       if (error instanceof DOMException && error.name === 'AbortError') return // user closed the popup
-      const { stage, cancelPreparing } = useClawStore.getState()
+      const { stage, openPayment } = useClawStore.getState()
       // Past signing the payment may have gone through: keep the pending signature so a retry/reload resumes it.
-      toast.error(stage === 'fulfilling' ? 'Could not fetch your pull' : 'Payment failed', { description: 'Please try again.' })
+      toast.error(stage === 'fulfilling' ? 'Could not fetch your pull' : 'Payment failed', {
+        description: 'Please try again.',
+        action:
+          stage === 'fulfilling'
+            ? {
+                label: 'Retry',
+                onClick: () => {
+                  resume()
+                },
+              }
+            : undefined,
+      })
       if (stage !== 'fulfilling') clearPending()
-      cancelPreparing()
+      openPayment()
     },
   })
+
+  function resume() {
+    const pending = readPending()
+    if (!pending) return false
+    if (useClawStore.getState().flow === 'preparing') return true
+    useClawStore.getState().startPreparing('fulfilling')
+    checkout.mutate({ ...pending, total: 0 })
+    return true
+  }
 
   return {
     pending: checkout.isPending,
     start: (req: Checkout) => {
+      if (useClawStore.getState().flow === 'preparing' || resume()) return
       abort = new AbortController()
       useClawStore.getState().startPreparing(req.paymentMethod === 'external' ? 'signing' : 'confirming')
       checkout.mutate(req)
@@ -72,13 +120,7 @@ export function useCheckout() {
       abort?.abort(new DOMException('Cancelled', 'AbortError'))
       useClawStore.getState().cancelPreparing()
     },
-    resume: () => {
-      const pending = readPending()
-      if (!pending) return false
-      useClawStore.getState().startPreparing('fulfilling')
-      checkout.mutate({ ...pending, total: 0 })
-      return true
-    },
+    resume,
   }
 }
 

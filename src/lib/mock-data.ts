@@ -8,10 +8,15 @@ export function rarityFor(fmv: number): Rarity {
   return 'base'
 }
 
-const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)]
+const pick = <T>(list: T[]) => list[Math.floor(Math.random() * list.length)]
 
 const card = (id: string, name: string, file: string, fmv: number, swapValue: number): Item => ({
-  id, name, image: `/images/cards/${file}.webp`, fmv, rarity: rarityFor(fmv), swapValue,
+  id,
+  name,
+  image: `/images/cards/${file}.webp`,
+  fmv,
+  rarity: rarityFor(fmv),
+  swapValue,
 })
 
 export const ITEMS: Item[] = [
@@ -52,7 +57,10 @@ const BY_RARITY = Object.groupBy(ITEMS, (item) => item.rarity) as Record<Rarity,
 
 // The feed rolls against a warmer table than the machine advertises, so common/uncommon show up often enough
 // to keep the list lively. ponytail: demo-only; the real feed is whatever the backend streams.
-const FEED_ODDS: Machine['odds'] = ODDS.map((odd) => ({ ...odd, pct: { 'ultra-rare': 1, rare: 2, uncommon: 12, common: 35, base: 50 }[odd.rarity] }))
+const FEED_ODDS: Machine['odds'] = ODDS.map((odd) => ({
+  ...odd,
+  pct: { 'ultra-rare': 1, rare: 2, uncommon: 12, common: 35, base: 50 }[odd.rarity],
+}))
 
 /** Rolls a rarity by the odds table, then a random item of that rarity. `roll` is 0-100 (injectable for tests). */
 export function drawItem(odds: Machine['odds'] = ODDS, roll = Math.random() * 100): Item {
@@ -62,30 +70,101 @@ export function drawItem(odds: Machine['odds'] = ODDS, roll = Math.random() * 10
 }
 
 export const MACHINES: Machine[] = [
-  { id: 'gold', name: 'Pokémon Gold Claw', description: "Every pull is a statement piece, every grail secured with Brink's and tokenized on Beezie.", price: 500, points: 250, image: '/images/machine-gold.webp', poster: '/images/machine-idle.webp', video: '/video/idle.mp4', avgValue: 505, status: 'active', odds: ODDS },
-  { id: 'platinum', name: 'TCG Platinum', description: 'Top-tier TCG slabs only. Restocking with fresh grails.', price: 500, points: 250, image: '/images/machine-platinum.webp', poster: '/images/machine-idle.webp', video: '/video/idle.mp4', avgValue: 540, status: 'restocking', odds: ODDS },
-  { id: 'silver', name: 'Silver Claw', description: 'Graded slabs and sealed product, vaulted and tokenized on Beezie.', price: 100, points: 500, image: '/images/machine-silver.webp', poster: '/images/machine-idle.webp', video: '/video/idle.mp4', avgValue: 120, status: 'active', odds: ODDS },
-  { id: 'wildcard', name: 'Wildcard', description: 'Anything goes: cards, boxes, collectibles.', price: 30, points: 15, image: '/images/machine-wildcard.webp', poster: '/images/machine-idle.webp', video: '/video/idle.mp4', avgValue: 35, status: 'active', odds: ODDS },
+  {
+    id: 'gold',
+    name: 'Pokémon Gold Claw',
+    description: "Every pull is a statement piece, every grail secured with Brink's and tokenized on Beezie.",
+    price: 500,
+    points: 250,
+    image: '/images/machine-gold.webp',
+    poster: '/images/machine-idle.webp',
+    video: '/video/idle.mp4',
+    avgValue: 505,
+    status: 'active',
+    odds: ODDS,
+  },
+  {
+    id: 'platinum',
+    name: 'TCG Platinum',
+    description: 'Top-tier TCG slabs only. Restocking with fresh grails.',
+    price: 500,
+    points: 250,
+    image: '/images/machine-platinum.webp',
+    poster: '/images/machine-idle.webp',
+    video: '/video/idle.mp4',
+    avgValue: 540,
+    status: 'restocking',
+    odds: ODDS,
+  },
+  {
+    id: 'silver',
+    name: 'Silver Claw',
+    description: 'Graded slabs and sealed product, vaulted and tokenized on Beezie.',
+    price: 100,
+    points: 500,
+    image: '/images/machine-silver.webp',
+    poster: '/images/machine-idle.webp',
+    video: '/video/idle.mp4',
+    avgValue: 120,
+    status: 'active',
+    odds: ODDS,
+  },
+  {
+    id: 'wildcard',
+    name: 'Wildcard',
+    description: 'Anything goes: cards, boxes, collectibles.',
+    price: 30,
+    points: 15,
+    image: '/images/machine-wildcard.webp',
+    poster: '/images/machine-idle.webp',
+    video: '/video/idle.mp4',
+    avgValue: 35,
+    status: 'active',
+    odds: ODDS,
+  },
 ]
 
 const jitter = (value: number) => Math.max(0, +(value + (Math.random() - 0.5) * 0.1).toFixed(2))
 
 export function getMachines(): Machine[] {
-  return MACHINES.map((machine) => ({ ...machine, odds: machine.odds.map((odd) => ({ ...odd, pct: jitter(odd.pct) })) }))
+  return MACHINES.map((machine) => ({
+    ...machine,
+    odds: machine.odds.map((odd) => ({ ...odd, pct: jitter(odd.pct) })),
+  }))
 }
 
-
-const PULLERS = ['Lebnani', 'kaito', 'mira.eth', 'slabking', 'noor', 'tj', 'grail.hunter', 'psa10only', 'vaultboy', 'aki']
+const PULLERS = [
+  'Lebnani',
+  'kaito',
+  'mira.eth',
+  'slabking',
+  'noor',
+  'tj',
+  'grail.hunter',
+  'psa10only',
+  'vaultboy',
+  'aki',
+]
 const MAX_RECENT = 50
 
 // Route handlers and the RSC page load this module as separate instances, so the feed lives on
 // globalThis to stay one list per process. Newest first; resets with the server, fine for a mock.
 type Feed = { pulls: Pull[]; seq: number; lastSyntheticAt: number }
-const feed: Feed = ((globalThis as { __mockFeed?: Feed }).__mockFeed ??= { pulls: [], seq: 0, lastSyntheticAt: 0 })
-const makePull = (item: Item, user: string, ageMs = 0): Pull => ({
-  id: `pull-${feed.seq++}`, item, user, at: new Date(Date.now() - ageMs).toISOString(),
+const feed: Feed = ((globalThis as { __mockFeed?: Feed }).__mockFeed ??= {
+  pulls: [],
+  seq: 0,
+  lastSyntheticAt: 0,
 })
-if (!feed.pulls.length) feed.pulls = Array.from({ length: 24 }, (_, i) => makePull(drawItem(FEED_ODDS), PULLERS[i % PULLERS.length], (i + 1) * 90_000))
+const makePull = (item: Item, user: string, ageMs = 0): Pull => ({
+  id: `pull-${feed.seq++}`,
+  item,
+  user,
+  at: new Date(Date.now() - ageMs).toISOString(),
+})
+if (!feed.pulls.length)
+  feed.pulls = Array.from({ length: 24 }, (_, i) =>
+    makePull(drawItem(FEED_ODDS), PULLERS[i % PULLERS.length], (i + 1) * 90_000),
+  )
 
 function pushPulls(pulls: Pull[]) {
   feed.pulls.unshift(...pulls)
@@ -123,16 +202,25 @@ export function getWallet(): Wallet {
 
 // Keyed by payment signature so a client that reloads mid-fulfilment gets the same items back
 // instead of a second draw for one payment. Real backend: same rule, persisted.
-const pullsBySignature: Map<string, PullResult> = ((globalThis as { __mockPulls?: Map<string, PullResult> }).__mockPulls ??= new Map())
+// TODO(perf): Bound completed-operation retention together with finished; both registries grow for
+// the process lifetime. Preserve pending/recoverable pulls when applying expiration or a size limit.
+const pullsBySignature: Map<string, PullResult> = ((
+  globalThis as { __mockPulls?: Map<string, PullResult> }
+).__mockPulls ??= new Map())
 
 export const hasPull = (signature: string) => pullsBySignature.has(signature)
+
+// TODO(perf): Index by pullId if this registry grows; share retention with the signature lookup.
+export const getPull = (pullId: string) => [...pullsBySignature.values()].find((result) => result.pullId === pullId)
 
 export function createPull(machineId: string, qty: number, signature: string): PullResult {
   const existing = pullsBySignature.get(signature)
   if (existing) return existing
+  // TODO(quality): Use Fisher-Yates with injectable randomness; a random sort comparator is biased
+  // and does not provide the uniform demo draw described above. Cover uniqueness and seeded results.
   const pool = [...ITEMS].sort(() => Math.random() - 0.5)
   const result: PullResult = {
-    pullId: `${machineId}-${Date.now()}`,
+    pullId: crypto.randomUUID(),
     items: Array.from({ length: qty }, (_, i) => pool[i % pool.length]),
     expiresAt: new Date(Date.now() + 15 * 60_000).toISOString(),
   }
@@ -144,7 +232,7 @@ export function createPull(machineId: string, qty: number, signature: string): P
 // list while you're looking at it. Once per pullId; a reload-and-finish again is a no-op.
 const finished: Set<string> = ((globalThis as { __mockFinished?: Set<string> }).__mockFinished ??= new Set())
 export function finishPull(pullId: string): boolean {
-  const pull = [...pullsBySignature.values()].find((result) => result.pullId === pullId)
+  const pull = getPull(pullId)
   if (!pull || finished.has(pullId)) return false
   finished.add(pullId)
   recordPulls(pull.items)

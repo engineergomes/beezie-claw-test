@@ -4,9 +4,15 @@ import { useRevealVideo } from '@/hooks/reveal/use-reveal-video'
 import type { Rarity } from '@/lib/types'
 
 // One clip per tier, like the reference (white/blue/green/purple/gold).
-// TODO: every tier points at the same clip until the per-tier assets exist. When they do, also
-// preload the other four (ReactDOM.preload(href, { as: 'video' })) so the first pull never buffers.
-const CLIP: Record<Rarity, string> = { 'ultra-rare': 'reveal', rare: 'reveal', uncommon: 'reveal', common: 'reveal', base: 'reveal' }
+// TODO(perf): When tier-specific assets exist, measure initial network cost versus reveal startup
+// before choosing a preload policy; do not automatically download every tier on page load.
+const CLIP: Record<Rarity, string> = {
+  'ultra-rare': 'reveal',
+  rare: 'reveal',
+  uncommon: 'reveal',
+  common: 'reveal',
+  base: 'reveal',
+}
 
 // Like the reference: a black curtain dims the page over ~1s, then the clip cuts in and plays from
 // frame 0; on the way out both fade under the reveal overlay. The <video> stays mounted

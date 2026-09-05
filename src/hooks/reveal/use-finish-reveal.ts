@@ -9,6 +9,8 @@ import { topItemsOptions } from '@/services/items'
 import { postFinish, postSwap, recentPullsOptions } from '@/services/pulls'
 import { walletOptions } from '@/services/wallet'
 
+// TODO(quality): Remove the unused items argument from this type and all reveal callers;
+// the hook already owns the pull. Express the async result as Promise<void>.
 export type FinishReveal = (items: Item[], swapIds?: string[]) => void
 
 export function useFinishReveal() {
@@ -25,14 +27,30 @@ export function useFinishReveal() {
     setBusy(true)
     try {
       if (swapIds.length) {
-        const result = await swap.mutateAsync({ pullId: pull.pullId, itemIds: swapIds })
-        toast.success('Swap success', { description: `Credited ${usd(result.credited)} to your wallet.` })
-        queryClient.setQueryData<Wallet>(walletOptions.queryKey, (wallet) => wallet && { ...wallet, beezie: wallet.beezie + result.credited })
+        const result = await swap.mutateAsync({
+          pullId: pull.pullId,
+          itemIds: swapIds,
+        })
+        toast.success('Swap success', {
+          description: `Credited ${usd(result.credited)} to your wallet.`,
+        })
+        queryClient.setQueryData<Wallet>(
+          walletOptions.queryKey,
+          (wallet) =>
+            wallet && {
+              ...wallet,
+              beezie: wallet.beezie + result.credited,
+            },
+        )
       }
       const { pullId } = pull
       reset()
       // Record the pull now that the reveal is closed, then refetch so the items enter the feed and top items.
-      await postFinish(pullId).catch(() => {}) // feed entry is cosmetic; the pull itself already succeeded
+      try {
+        await postFinish(pullId)
+      } catch {
+        // Feed entry is cosmetic; the pull itself already succeeded.
+      }
       void queryClient.invalidateQueries(recentPullsOptions)
       void queryClient.invalidateQueries(topItemsOptions)
     } catch {

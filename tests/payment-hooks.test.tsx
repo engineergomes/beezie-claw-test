@@ -9,7 +9,10 @@ import { useClawStore } from '@/lib/store'
 
 const machine = { ...MACHINES[0], price: 100, points: 5 }
 
-beforeEach(() => { useClawStore.getState().reset(); useClawStore.getState().setPaymentMethod('beezie') })
+beforeEach(() => {
+  useClawStore.getState().reset()
+  useClawStore.getState().setPaymentMethod('beezie')
+})
 
 describe('useOrderSummary', () => {
   it('derives total and points from store', () => {
@@ -22,10 +25,24 @@ describe('useOrderSummary', () => {
 })
 
 describe('usePaymentMethod', () => {
+  it('chooses external when it is the only eligible wallet', () => {
+    const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } })
+    queryClient.setQueryData(walletOptions.queryKey, { beezie: 50, external: 250 })
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    )
+    useClawStore.getState().setPaymentMethod('card')
+    const { result } = renderHook(() => usePaymentMethod(machine), { wrapper })
+    act(() => result.current.setTab('wallet'))
+    expect(result.current.method).toBe('external')
+    expect(result.current.insufficient).toBe(false)
+  })
   it('disables wallets that cannot cover the total and falls back to card', () => {
     const queryClient = new QueryClient()
     queryClient.setQueryData(walletOptions.queryKey, { beezie: 250, external: 50 })
-    const wrapper = ({ children }: { children: React.ReactNode }) => <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    )
     useClawStore.getState().setQty(3)
     const { result } = renderHook(() => usePaymentMethod(machine), { wrapper })
     expect(result.current.wallets.map((w) => w.disabled)).toEqual([true, true])
