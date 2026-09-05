@@ -1,4 +1,4 @@
-import { QueryClient, isServer } from '@tanstack/react-query'
+import { QueryClient } from '@tanstack/react-query'
 
 function make() {
   return new QueryClient({ defaultOptions: { queries: { staleTime: 60_000, refetchOnWindowFocus: false } } })
@@ -7,6 +7,6 @@ function make() {
 let browserClient: QueryClient | undefined
 
 export function getQueryClient() {
-  if (isServer) return make()
+  if (typeof window === 'undefined') return make()
   return (browserClient ??= make())
 }
