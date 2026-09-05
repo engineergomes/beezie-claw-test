@@ -7,12 +7,11 @@ import { Button } from '@/components/ui/button'
 import { CountUp } from '@/components/ui/count-up'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { useCountdown } from '@/hooks/reveal/use-countdown'
-import type { FinishReveal } from '@/hooks/reveal/use-finish-reveal'
 import { useRevealSelection } from '@/hooks/reveal/use-reveal-selection'
 import { useScrolling } from '@/hooks/use-scrolling'
 import { RARITY_LABEL, rarityColor, rarityGlow, topRarity, usd } from '@/lib/format'
 import { spring, stagger } from '@/lib/motion'
-import type { Item } from '@/types'
+import type { FinishReveal, Item } from '@/types'
 import { Confetti } from './confetti'
 
 type Props = { items: Item[]; expiresAt: string; isBusy: boolean; onFinish: FinishReveal }

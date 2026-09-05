@@ -4,12 +4,10 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { usd } from '@/lib/format'
 import { useClawStore } from '@/lib/store'
-import type { Wallet } from '@/types'
+import type { FinishReveal, Wallet } from '@/types'
 import { topItemsOptions } from '@/services/items'
 import { postFinish, postSwap, recentPullsOptions } from '@/services/pulls'
 import { walletOptions } from '@/services/wallet'
-
-export type FinishReveal = (swapIds?: string[]) => Promise<void>
 
 /**
  * What happens when the user leaves the reveal screen.

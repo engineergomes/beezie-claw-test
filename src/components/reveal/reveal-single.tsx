@@ -4,10 +4,9 @@ import { motion, type Variants } from 'motion/react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { CountUp } from '@/components/ui/count-up'
-import type { FinishReveal } from '@/hooks/reveal/use-finish-reveal'
 import { RARITY_LABEL, rarityColor, usd } from '@/lib/format'
 import { spring } from '@/lib/motion'
-import type { Item } from '@/types'
+import type { FinishReveal, Item } from '@/types'
 import { Confetti } from './confetti'
 
 type Props = { item: Item; isBusy: boolean; onFinish: FinishReveal }

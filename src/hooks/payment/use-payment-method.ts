@@ -2,11 +2,9 @@
 import { useEffect } from 'react'
 import { usd } from '@/lib/format'
 import { useClawStore } from '@/lib/store'
-import type { Machine, PaymentMethod } from '@/types'
+import type { Machine, PaymentMethod, PaymentTab } from '@/types'
 import { useOrderSummary } from '@/hooks/payment/use-order-summary'
 import { useWallet } from '@/hooks/queries/use-wallet'
-
-export type PaymentTab = 'wallet' | 'card'
 
 /**
  * Picking how to pay: Beezie wallet, external wallet or card.

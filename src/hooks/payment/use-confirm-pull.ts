@@ -2,7 +2,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { useClawStore } from '@/lib/store'
-import type { Machine, PaymentMethod, Wallet } from '@/types'
+import type { CheckoutRequest, Machine, Wallet } from '@/types'
 import { clearPending, payWithWallet, readPending, savePending } from '@/services/checkout'
 import { postPull } from '@/services/pulls'
 import { walletOptions } from '@/services/wallet'
@@ -12,14 +12,6 @@ import { useOrderSummary } from '@/hooks/payment/use-order-summary'
 // VIDEO_TIMEOUT_MS waiting for the reveal clip to buffer before playing it anyway.
 export const MIN_DWELL_MS = 5000
 export const VIDEO_TIMEOUT_MS = 8000
-
-type Checkout = {
-  machineId: string
-  quantity: number
-  paymentMethod: PaymentMethod
-  total: number
-  signature?: string
-}
 
 // One checkout at a time, so one module-level controller shared by every caller (confirm button, modal close).
 let abort: AbortController | null = null
@@ -40,7 +32,7 @@ let abort: AbortController | null = null
 export function useCheckout() {
   const queryClient = useQueryClient()
   const checkout = useMutation({
-    mutationFn: async (req: Checkout) => {
+    mutationFn: async (req: CheckoutRequest) => {
       const { setStage } = useClawStore.getState()
       // A resumed pull (signature from localStorage) already paid; skip straight to fulfilment.
       const signature =
@@ -152,7 +144,7 @@ export function useCheckout() {
     return true
   }
 
-  function start(req: Checkout) {
+  function start(req: CheckoutRequest) {
     if (useClawStore.getState().flow === 'preparing' || resume()) return
 
     abort = new AbortController()

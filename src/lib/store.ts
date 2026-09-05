@@ -1,9 +1,6 @@
 import { create } from 'zustand'
 import { MAX_QUANTITY } from '@/types'
-import type { PaymentMethod, PrepareStage, PullResult } from '@/types'
-
-export type Flow = 'idle' | 'payment' | 'preparing' | 'video' | 'reveal'
-type Promo = { code: string; discount: number }
+import type { Flow, PaymentMethod, PrepareStage, Promo, PullResult } from '@/types'
 
 type State = {
   machineId: string
