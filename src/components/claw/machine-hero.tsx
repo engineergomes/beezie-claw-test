@@ -7,8 +7,7 @@ import { fadeUp, spring } from '@/lib/motion'
 import type { Machine } from '@/lib/types'
 
 export function MachineHero({ machine }: { machine: Machine }) {
-  // TODO(perf): Pause idle playback while covered by checkout/reveal or outside the viewport;
-  // preserve the user's pause choice and honor reduced motion to avoid unnecessary video decoding.
+  // TODO: pause the idle video while a modal covers it or it's off screen.
   const [paused, setPaused] = useState(false) // paused: the still image replaces the idle video
   const showVideo = !!machine.video && !paused
   return (

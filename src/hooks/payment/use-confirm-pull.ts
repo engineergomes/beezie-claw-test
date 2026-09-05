@@ -16,8 +16,7 @@ export const VIDEO_TIMEOUT_MS = 8000
 type Checkout = { machineId: string; qty: number; paymentMethod: PaymentMethod; total: number; signature?: string }
 
 // One checkout at a time, so one module-level controller shared by every caller (confirm button, modal close).
-// TODO(quality): Own checkout once in the persistent page shell and guard start/resume there.
-// Multiple useCheckout instances have separate mutation state but overwrite this shared controller.
+// TODO: move this into a single checkout owner at page level; every useCheckout() call shares it today.
 let abort: AbortController | null = null
 
 /** The checkout mutation itself; machine-agnostic so the resume-on-reload path and the modal can share it. */
@@ -73,8 +72,7 @@ export function useCheckout() {
       }
     },
     onSuccess: (result) => {
-      // TODO(quality): Define recovery through Keep/Swap and retain the result/operation until then;
-      // clearing now makes a reload during video/reveal lose the unfinished experience.
+      // TODO: clear only after Keep/Swap so a reload during the video or reveal can bring the pull back.
       clearPending()
       useClawStore.getState().startVideo(result)
     },

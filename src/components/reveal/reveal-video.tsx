@@ -4,8 +4,7 @@ import { useRevealVideo } from '@/hooks/reveal/use-reveal-video'
 import type { Rarity } from '@/lib/types'
 
 // One clip per tier, like the reference (white/blue/green/purple/gold).
-// TODO(perf): When tier-specific assets exist, measure initial network cost versus reveal startup
-// before choosing a preload policy; do not automatically download every tier on page load.
+// TODO: once there is one clip per tier, decide what to preload; don't download all five on page load.
 const CLIP: Record<Rarity, string> = {
   'ultra-rare': 'reveal',
   rare: 'reveal',

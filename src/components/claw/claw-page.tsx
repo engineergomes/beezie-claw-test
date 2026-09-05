@@ -16,8 +16,7 @@ import { TopItems } from './top-items'
 export function ClawPage() {
   const machine = useCurrentMachine()
   useResumePull()
-  // TODO(quality): Expose loading/error from useCurrentMachine and render a retry state instead of
-  // a blank page on query failure; keep operation recovery available while machine data is unavailable.
+  // TODO: show an error with a retry instead of a blank page when machines fail to load.
   if (!machine) return null
   return (
     <motion.main

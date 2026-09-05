@@ -4,7 +4,7 @@ import { readJsonObject } from '@/lib/request'
 
 export async function POST(req: Request) {
   try {
-    // TODO(quality): Validate paymentMethod, active status and a shared domain qty limit.
+    // TODO: also check paymentMethod and that the machine is active.
     const body = await readJsonObject(req)
     if (!body) return NextResponse.json({ error: 'invalid request' }, { status: 400 })
     const qty = Number(body.qty)

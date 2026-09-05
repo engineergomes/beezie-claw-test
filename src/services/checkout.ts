@@ -5,8 +5,7 @@ import type { PaymentMethod, PrepareStage } from '@/lib/types'
 //                   → confirmTransaction({ signature, blockhash, lastValidBlockHeight }, 'confirmed')
 //   beezie/card     → server-side charge, no popup.
 // Resolves with the payment signature the backend needs to fulfil the pull.
-// TODO(quality): Reject an already-aborted signal and remove its listener on normal settlement;
-// test both early cancellation and cancellation between signing and confirming.
+// TODO: handle a signal that is already aborted, and drop the listener once the wait resolves.
 const wait = (ms: number, signal?: AbortSignal) =>
   new Promise<void>((resolve, reject) => {
     const id = setTimeout(resolve, ms)
@@ -37,7 +36,7 @@ export async function payWithWallet(
 // The signature is the only link between the payment and the pull. Once it exists, keep it until
 // the pull result is back, so a reload can resume instead of orphaning the payment.
 const KEY = 'beezie.pendingPull'
-// TODO(quality): Reuse PullRequest instead of maintaining an identical persisted request shape.
+// TODO: this is the same shape as PullRequest; reuse it.
 export type PendingPull = {
   machineId: string
   qty: number

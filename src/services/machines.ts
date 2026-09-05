@@ -9,8 +9,7 @@ export const fetchMachines = () => fetchJson<Machine[]>('/api/machines')
 // described in services/pulls.ts: `pull` and `restock` events carry the updated Machine, and the
 // client swaps it into this query with setQueryData (invalidate only on reconnect).
 export const machinesOptions = queryOptions({
-  // TODO(perf): Pause decorative odds polling while overlays hide the machine panel, then refresh
-  // when visible again; profile request/render counts before adding SSE or a new cache layer.
+  // TODO: stop polling while a modal hides the odds.
   queryKey: ['machines'],
   queryFn: fetchMachines,
   refetchInterval: 5_000,

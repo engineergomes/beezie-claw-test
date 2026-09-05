@@ -9,10 +9,8 @@ import { useWallet } from '@/hooks/queries/use-wallet'
 export type PaymentTab = 'wallet' | 'card'
 
 export function usePaymentMethod(machine: Machine) {
-  // TODO(perf): Derive this once in PaymentModal and pass the view model to its four consumers;
-  // CSS-hidden mobile/desktop children still install duplicate query observers and fallback effects.
-  // TODO(quality): Expose loading/error separately from insufficient funds and block wallet confirm
-  // until the balance is known; undefined data currently counts as sufficient.
+  // TODO: call this once in PaymentModal and pass the result down; four children run it today.
+  // TODO: while the wallet is still loading, don't let the user confirm with it.
   const { data: wallet } = useWallet()
   const { total } = useOrderSummary(machine)
   const method = useClawStore((state) => state.paymentMethod)

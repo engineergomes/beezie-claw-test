@@ -16,9 +16,8 @@ export function useRevealVideo() {
   useEffect(() => {
     const video = ref.current
     if (!video) return
-    // TODO(perf): Reload only when the actual source changes; otherwise rewind currentTime.
-    // Track readiness per source so load() does not invalidate the buffer the checkout just waited for.
     // load() re-reads <source> children, which React swaps when the rarity changes.
+    // TODO: only load() when the source actually changed; otherwise just rewind.
     if (active) {
       video.load()
     } else {

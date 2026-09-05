@@ -202,22 +202,20 @@ export function getWallet(): Wallet {
 
 // Keyed by payment signature so a client that reloads mid-fulfilment gets the same items back
 // instead of a second draw for one payment. Real backend: same rule, persisted.
-// TODO(perf): Bound completed-operation retention together with finished; both registries grow for
-// the process lifetime. Preserve pending/recoverable pulls when applying expiration or a size limit.
+// TODO: this map and `finished` grow forever; expire old entries if the mock runs for long.
 const pullsBySignature: Map<string, PullResult> = ((
   globalThis as { __mockPulls?: Map<string, PullResult> }
 ).__mockPulls ??= new Map())
 
 export const hasPull = (signature: string) => pullsBySignature.has(signature)
 
-// TODO(perf): Index by pullId if this registry grows; share retention with the signature lookup.
+// TODO: index by pullId if this ever gets big.
 export const getPull = (pullId: string) => [...pullsBySignature.values()].find((result) => result.pullId === pullId)
 
 export function createPull(machineId: string, qty: number, signature: string): PullResult {
   const existing = pullsBySignature.get(signature)
   if (existing) return existing
-  // TODO(quality): Use Fisher-Yates with injectable randomness; a random sort comparator is biased
-  // and does not provide the uniform demo draw described above. Cover uniqueness and seeded results.
+  // TODO: random sort isn't a fair shuffle; use Fisher-Yates.
   const pool = [...ITEMS].sort(() => Math.random() - 0.5)
   const result: PullResult = {
     pullId: crypto.randomUUID(),

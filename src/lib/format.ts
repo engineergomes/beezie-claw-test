@@ -2,8 +2,7 @@ import type { Item, Rarity } from './types'
 
 export const usd = (value: number) => `$${value.toLocaleString('en-US')}`
 export const pct = (value: number) => `${value.toFixed(2)}%`
-// TODO(quality): Before supporting fractional prices, define a cents-based rounding policy shared
-// with checkout and CountUp; rounding totals to whole dollars currently discards cents.
+// TODO: prices are whole dollars for now; work in cents before supporting decimals.
 export const computeTotal = (price: number, qty: number, discount = 0) => Math.round(price * qty * (1 - discount))
 
 export const RARITY_ORDER: Rarity[] = ['ultra-rare', 'rare', 'uncommon', 'common', 'base']
