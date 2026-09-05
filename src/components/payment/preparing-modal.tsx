@@ -25,8 +25,16 @@ function Slide({ item }: { item: Item }) {
   const glow = rarityColor(item.rarity)
   return (
     <div className="relative w-full">
-      <span key={`glow-${item.id}`} aria-hidden className="glow-pulse absolute inset-[-12%] -z-10 rounded-full blur-2xl" style={{ background: `radial-gradient(closest-side, ${glow}, transparent 70%)` }} />
-      <div className="relative mx-auto aspect-square w-[min(100%,40dvh)] overflow-hidden rounded-md bg-white" style={{ perspective: 900 }}>
+      <span
+        key={`glow-${item.id}`}
+        aria-hidden
+        className="glow-pulse absolute inset-[-12%] -z-10 rounded-full blur-2xl"
+        style={{ background: `radial-gradient(closest-side, ${glow}, transparent 70%)` }}
+      />
+      <div
+        className="relative mx-auto aspect-square w-[min(100%,40dvh)] overflow-hidden rounded-md bg-white"
+        style={{ perspective: 900 }}
+      >
         <AnimatePresence initial={false}>
           <motion.div
             key={item.id}
@@ -39,7 +47,10 @@ function Slide({ item }: { item: Item }) {
             <Image src={item.image} alt="" fill sizes="320px" className="float-y object-contain p-4" />
           </motion.div>
         </AnimatePresence>
-        <span aria-hidden className="holo-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent mix-blend-overlay" />
+        <span
+          aria-hidden
+          className="holo-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent mix-blend-overlay"
+        />
       </div>
       <motion.p
         key={`chip-${item.id}`}
@@ -48,9 +59,15 @@ function Slide({ item }: { item: Item }) {
         transition={{ ...spring.bouncy, delay: 0.2 }}
         className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-full bg-secondary px-3 py-1 text-xs font-medium"
       >
-        <span className="font-semibold" style={{ color: glow }}>{RARITY_LABEL[item.rarity]}</span>
-        <span aria-hidden className="text-muted-foreground">·</span>
-        <span>Approx market value: <CountUp value={item.fmv} /></span>
+        <span className="font-semibold" style={{ color: glow }}>
+          {RARITY_LABEL[item.rarity]}
+        </span>
+        <span aria-hidden className="text-muted-foreground">
+          ·
+        </span>
+        <span>
+          Approx market value: <CountUp value={item.fmv} />
+        </span>
       </motion.p>
     </div>
   )
@@ -78,9 +95,19 @@ export function PreparingModal() {
         {open && (
           <DialogPrimitive.Portal forceMount>
             <DialogPrimitive.Overlay asChild forceMount>
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs" />
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs"
+              />
             </DialogPrimitive.Overlay>
-            <DialogPrimitive.Content asChild forceMount onEscapeKeyDown={(event) => !canClose && event.preventDefault()} onInteractOutside={(event) => !canClose && event.preventDefault()}>
+            <DialogPrimitive.Content
+              asChild
+              forceMount
+              onEscapeKeyDown={(event) => !canClose && event.preventDefault()}
+              onInteractOutside={(event) => !canClose && event.preventDefault()}
+            >
               <motion.div
                 initial={{ opacity: 0, y: 24, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -90,11 +117,24 @@ export function PreparingModal() {
               >
                 <DialogPrimitive.Title className="text-sm font-semibold">What you can pull</DialogPrimitive.Title>
                 {canClose && (
-                  <DialogPrimitive.Close aria-label="Close" className="absolute top-4 right-4 z-10 text-foreground/70 hover:text-foreground"><X className="size-4" /></DialogPrimitive.Close>
+                  <DialogPrimitive.Close
+                    aria-label="Close"
+                    className="absolute top-4 right-4 z-10 text-foreground/70 hover:text-foreground"
+                  >
+                    <X className="size-4" />
+                  </DialogPrimitive.Close>
                 )}
                 {item && <Slide item={item} />}
-                <ProgressButton pending duration={MIN_DWELL_MS} className="mt-1 h-12 w-full rounded-md text-sm font-semibold">Do Not Refresh</ProgressButton>
-                <DialogPrimitive.Description aria-live="polite" className="text-xs text-secondary-foreground">{CAPTION[stage]}</DialogPrimitive.Description>
+                <ProgressButton
+                  pending
+                  duration={MIN_DWELL_MS}
+                  className="mt-1 h-12 w-full rounded-md text-sm font-semibold"
+                >
+                  Do Not Refresh
+                </ProgressButton>
+                <DialogPrimitive.Description aria-live="polite" className="text-xs text-secondary-foreground">
+                  {CAPTION[stage]}
+                </DialogPrimitive.Description>
               </motion.div>
             </DialogPrimitive.Content>
           </DialogPrimitive.Portal>

@@ -13,7 +13,11 @@ export function PaymentTabs({ machine }: { machine: Machine }) {
   const { tab: activeTab, setTab, wallets } = usePaymentMethod(machine)
   const noWallet = wallets.every((wallet) => wallet.disabled) // nothing can cover the total: only card works
   return (
-    <div className="flex h-12 rounded-lg border border-border bg-card p-1 md:hidden" role="tablist" aria-label="Payment type">
+    <div
+      className="flex h-12 rounded-lg border border-border bg-card p-1 md:hidden"
+      role="tablist"
+      aria-label="Payment type"
+    >
       {(['wallet', 'card'] as const).map((tab) => (
         <button
           key={tab}
@@ -39,7 +43,10 @@ export function PaymentMethodPicker({ machine }: { machine: Machine }) {
       <h3 className="text-sm font-semibold">Pay with</h3>
       <RadioGroup value={method} onValueChange={(value) => setMethod(value as PaymentMethod)} className="gap-2.5">
         {wallets.map((option) => (
-          <label key={option.value} className={`${OPTION} ${option.disabled ? DISABLED : method === option.value ? ON : OFF}`}>
+          <label
+            key={option.value}
+            className={`${OPTION} ${option.disabled ? DISABLED : method === option.value ? ON : OFF}`}
+          >
             <RadioGroupItem value={option.value} aria-label={option.label} disabled={option.disabled} />
             <span className="flex-1 text-sm font-medium">{option.label}</span>
             <span className="text-sm font-semibold">{option.amount}</span>
@@ -64,9 +71,16 @@ export function WalletPicker({ machine }: { machine: Machine }) {
   return (
     <section className="flex flex-col gap-2.5 md:hidden">
       <h3 className="text-sm font-medium">Choose Wallet</h3>
-      <RadioGroup value={method} onValueChange={(value) => setMethod(value as PaymentMethod)} className="grid grid-cols-2 gap-3">
+      <RadioGroup
+        value={method}
+        onValueChange={(value) => setMethod(value as PaymentMethod)}
+        className="grid grid-cols-2 gap-3"
+      >
         {wallets.map((option) => (
-          <label key={option.value} className={`flex h-16 items-center gap-2 rounded-lg border p-3 ${option.disabled ? 'cursor-not-allowed border-border opacity-40' : method === option.value ? 'cursor-pointer border-primary' : 'cursor-pointer border-border opacity-75'}`}>
+          <label
+            key={option.value}
+            className={`flex h-16 items-center gap-2 rounded-lg border p-3 ${option.disabled ? 'cursor-not-allowed border-border opacity-40' : method === option.value ? 'cursor-pointer border-primary' : 'cursor-pointer border-border opacity-75'}`}
+          >
             <RadioGroupItem value={option.value} aria-label={option.label} disabled={option.disabled} />
             <span className="flex flex-col gap-1 text-sm font-medium">
               <span className={method === option.value ? '' : 'text-secondary-foreground'}>{option.label}</span>

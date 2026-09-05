@@ -19,7 +19,12 @@ export function PaymentModal({ machine }: { machine: Machine }) {
         {open && (
           <DialogPortal forceMount>
             <DialogPrimitive.Overlay asChild forceMount>
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 bg-black/10 backdrop-blur-xs" />
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 z-50 bg-black/10 backdrop-blur-xs"
+              />
             </DialogPrimitive.Overlay>
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
@@ -31,7 +36,9 @@ export function PaymentModal({ machine }: { machine: Machine }) {
               >
                 <DialogHeader className="flex-row items-center justify-between">
                   <DialogTitle className="text-lg font-semibold leading-none">Review &amp; pay</DialogTitle>
-                  <DialogClose aria-label="Close" className="text-foreground/70 hover:text-foreground"><X className="size-5" /></DialogClose>
+                  <DialogClose aria-label="Close" className="text-foreground/70 hover:text-foreground">
+                    <X className="size-5" />
+                  </DialogClose>
                 </DialogHeader>
                 <PaymentTabs machine={machine} />
                 <div className="flex flex-col gap-6 md:grid md:grid-cols-2 md:gap-7">

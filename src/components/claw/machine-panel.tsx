@@ -13,7 +13,10 @@ import { QuantityStepper } from './quantity-stepper'
 export function MachinePanel({ machine }: { machine: Machine }) {
   const { restocking, label, openPayment } = useStartNow(machine)
   return (
-    <motion.div variants={fadeUp} className="card-gradient flex flex-col gap-5 rounded-[14px] border border-border px-4 py-5 md:gap-4 md:rounded-[20px] md:p-5">
+    <motion.div
+      variants={fadeUp}
+      className="card-gradient flex flex-col gap-5 rounded-[14px] border border-border px-4 py-5 md:gap-4 md:rounded-[20px] md:p-5"
+    >
       <div className="flex flex-col gap-4 md:gap-6">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -36,7 +39,12 @@ export function MachinePanel({ machine }: { machine: Machine }) {
         </AnimatePresence>
         <div className="hidden gap-4 md:flex">
           <QuantityStepper />
-          <Button asChild className="h-12 flex-1 rounded-md text-sm font-semibold" disabled={restocking} onClick={openPayment}>
+          <Button
+            asChild
+            className="h-12 flex-1 rounded-md text-sm font-semibold"
+            disabled={restocking}
+            onClick={openPayment}
+          >
             <motion.button {...press}>{label}</motion.button>
           </Button>
         </div>

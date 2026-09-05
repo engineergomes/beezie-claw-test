@@ -6,5 +6,7 @@ import { useCheckout } from '@/hooks/payment/use-confirm-pull'
 // localStorage lets us re-ask the backend for the same pull on the next mount.
 export function useResumePull() {
   const { resume } = useCheckout()
-  useEffect(() => { resume() }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    resume()
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 }

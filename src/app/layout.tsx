@@ -12,12 +12,27 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000',
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : 'http://localhost:3000',
   ),
   title,
   description,
-  openGraph: { title, description, siteName: 'Beezie', type: 'website', images: [{ url: '/images/og-claw-platinum.webp', width: 1200, height: 630 }] },
-  twitter: { card: 'summary_large_image', site: '@beezie', creator: '@beezie', title, description, images: ['/images/og-claw-platinum.webp'] },
+  openGraph: {
+    title,
+    description,
+    siteName: 'Beezie',
+    type: 'website',
+    images: [{ url: '/images/og-claw-platinum.webp', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@beezie',
+    creator: '@beezie',
+    title,
+    description,
+    images: ['/images/og-claw-platinum.webp'],
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

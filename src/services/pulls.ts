@@ -18,4 +18,8 @@ export const postFinish = (pullId: string) => postJson<{ recorded: boolean }>('/
 // Payload is the normal path (one hop, no extra request). Invalidate both queries once on EventSource
 // `open` so a reconnect heals any events missed while offline. Share Pull/Machine types with the REST
 // routes so cache and stream never diverge. Real site caches odds for 5 min and has no live odds.
-export const recentPullsOptions = queryOptions({ queryKey: ['recent-pulls'], queryFn: fetchRecentPulls, refetchInterval: 10_000 })
+export const recentPullsOptions = queryOptions({
+  queryKey: ['recent-pulls'],
+  queryFn: fetchRecentPulls,
+  refetchInterval: 10_000,
+})

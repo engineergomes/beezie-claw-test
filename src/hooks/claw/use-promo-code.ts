@@ -31,7 +31,13 @@ export function usePromoCode() {
     promo,
     invalid: !!apply.data && !apply.data.valid,
     canSubmit: !!code && !apply.isPending,
-    submit: (event: React.FormEvent) => { event.preventDefault(); apply.mutate(code) },
-    cancel: () => { setPromo(null); apply.reset() },
+    submit: (event: React.FormEvent) => {
+      event.preventDefault()
+      apply.mutate(code)
+    },
+    cancel: () => {
+      setPromo(null)
+      apply.reset()
+    },
   }
 }

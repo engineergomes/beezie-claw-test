@@ -12,7 +12,13 @@ export function TopItems() {
   const seen = useInView(ref, inView)
   return (
     <GalleryCard title="Top Items">
-      <motion.ul ref={ref} variants={stagger()} initial="hidden" animate={seen ? 'show' : 'hidden'} className="grid grid-cols-2 gap-3.5 p-3 md:grid-cols-3">
+      <motion.ul
+        ref={ref}
+        variants={stagger()}
+        initial="hidden"
+        animate={seen ? 'show' : 'hidden'}
+        className="grid grid-cols-2 gap-3.5 p-3 md:grid-cols-3"
+      >
         {items.map((it) => (
           <motion.li key={it.id} variants={pop} {...press}>
             <ItemCard item={it} />

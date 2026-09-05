@@ -28,7 +28,12 @@ export function ProgressButton({ pending, duration = 3000, children, className =
       )}
       <span className="relative flex items-center gap-2">
         {pending && (
-          <motion.span aria-hidden className="flex" animate={{ rotate: 360 }} transition={{ repeat: Infinity, ease: 'linear', duration: 1 }}>
+          <motion.span
+            aria-hidden
+            className="flex"
+            animate={{ rotate: 360 }}
+            transition={{ repeat: Infinity, ease: 'linear', duration: 1 }}
+          >
             <Loader2 className="size-4" />
           </motion.span>
         )}

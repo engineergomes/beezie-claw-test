@@ -61,7 +61,11 @@ export const useClawStore = create<State & Actions>()((set) => ({
   startVideo: (pull) => set({ flow: 'video', pull, selected: [] }),
   showReveal: () => set({ flow: 'reveal' }),
   toggleSelect: (id) =>
-    set((state) => ({ selected: state.selected.includes(id) ? state.selected.filter((selectedId) => selectedId !== id) : [...state.selected, id] })),
+    set((state) => ({
+      selected: state.selected.includes(id)
+        ? state.selected.filter((selectedId) => selectedId !== id)
+        : [...state.selected, id],
+    })),
   selectAll: (ids) => set({ selected: ids }),
   clearSelection: () => set({ selected: [] }),
   reset: () => set({ flow: 'idle', pull: null, selected: [], qty: 1, promo: null }),

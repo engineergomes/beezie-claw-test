@@ -31,7 +31,14 @@ export function Confetti({ rarity }: { rarity: Rarity }) {
         <span
           key={i}
           className={`confetti-fall absolute -top-4 ${p.round ? 'rounded-full' : 'rounded-[1px]'}`}
-          style={{ left: p.left, width: p.size, height: p.round ? p.size : p.size * 1.6, background: p.color, animationDelay: p.delay, animationDuration: p.duration }}
+          style={{
+            left: p.left,
+            width: p.size,
+            height: p.round ? p.size : p.size * 1.6,
+            background: p.color,
+            animationDelay: p.delay,
+            animationDuration: p.duration,
+          }}
         />
       ))}
     </div>,

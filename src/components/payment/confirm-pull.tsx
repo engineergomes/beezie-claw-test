@@ -8,7 +8,11 @@ export function ConfirmPull({ machine }: { machine: Machine }) {
   const { insufficient } = usePaymentMethod(machine)
   const { pending, confirm } = useConfirmPull(machine)
   return (
-    <Button className="h-12 w-full rounded-md text-sm font-semibold md:mx-auto md:h-10 md:w-[362px]" disabled={pending || insufficient} onClick={confirm}>
+    <Button
+      className="h-12 w-full rounded-md text-sm font-semibold md:mx-auto md:h-10 md:w-[362px]"
+      disabled={pending || insufficient}
+      onClick={confirm}
+    >
       Confirm
     </Button>
   )
