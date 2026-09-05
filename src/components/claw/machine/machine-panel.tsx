@@ -6,9 +6,9 @@ import { usd } from '@/lib/format'
 import { fadeUp, press, spring } from '@/lib/motion'
 import type { Machine } from '@/types'
 import { MachineSwitcher } from './machine-switcher'
-import { OddsGrid } from './odds-grid'
-import { PromoCode } from './promo-code'
-import { QuantityStepper } from './quantity-stepper'
+import { OddsGrid } from '@/components/claw/odds/odds-grid'
+import { PromoCode } from '@/components/claw/promo-code'
+import { QuantityStepper } from '@/components/claw/quantity-stepper'
 
 export function MachinePanel({ machine }: { machine: Machine }) {
   const { isRestocking, label, openPayment } = useStartNow(machine)

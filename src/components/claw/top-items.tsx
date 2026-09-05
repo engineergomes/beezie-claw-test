@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import { useTopItems } from '@/hooks/queries/use-top-items'
 import { inView, pop, press, stagger } from '@/lib/motion'
 import { GalleryCard } from './gallery-card'
-import { ItemCard } from './item-card'
+import { ItemCard } from '@/components/claw/item/item-card'
 
 export function TopItems() {
   const { data: items = [] } = useTopItems()

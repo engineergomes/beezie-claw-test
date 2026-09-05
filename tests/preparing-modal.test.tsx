@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { PreparingModal } from '@/components/payment/preparing-modal'
+import { PreparingModal } from '@/components/payment/preparing/preparing-modal'
 import { ITEMS } from '@/lib/mock-data'
 import { useClawStore } from '@/lib/store'
 import { topItemsOptions } from '@/services/items'
