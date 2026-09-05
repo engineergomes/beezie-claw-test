@@ -2,10 +2,16 @@
 import { useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { rarityColor } from '@/lib/format'
-import type { Rarity } from '@/lib/types'
+import { Rarity } from '@/lib/types'
 
 // More pieces the rarer the pull; none for base so the screen stays honest about a $30 hit.
-const COUNT: Record<Rarity, number> = { 'ultra-rare': 90, rare: 60, uncommon: 36, common: 18, base: 0 }
+const COUNT: Record<Rarity, number> = {
+  [Rarity.UltraRare]: 90,
+  [Rarity.Rare]: 60,
+  [Rarity.Uncommon]: 36,
+  [Rarity.Common]: 18,
+  [Rarity.Base]: 0,
+}
 
 /**
  * Falling confetti in the rarity colour plus white and gold. Pure CSS, one-shot, off under reduced motion.

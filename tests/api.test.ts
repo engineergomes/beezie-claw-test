@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { Rarity } from '@/lib/types'
 import { NextResponse } from 'next/server'
 import { POST as pull } from '@/app/api/pull/route'
 import { POST as finish } from '@/app/api/pull/finish/route'
@@ -139,11 +140,11 @@ describe('api', () => {
     for (const body of [{}, { code: 123 }, { code: null }]) expect((await promo(post(body))).status).toBe(400)
   })
   it('rarityFor derives rarity from odds bands', () => {
-    expect(rarityFor(8001)).toBe('ultra-rare')
-    expect(rarityFor(8000)).toBe('rare')
-    expect(rarityFor(5000)).toBe('uncommon')
-    expect(rarityFor(1500)).toBe('common')
-    expect(rarityFor(500)).toBe('base')
+    expect(rarityFor(8001)).toBe(Rarity.UltraRare)
+    expect(rarityFor(8000)).toBe(Rarity.Rare)
+    expect(rarityFor(5000)).toBe(Rarity.Uncommon)
+    expect(rarityFor(1500)).toBe(Rarity.Common)
+    expect(rarityFor(500)).toBe(Rarity.Base)
   })
   it('every item has swapValue <= fmv and matches its derived rarity', () => {
     for (const item of ITEMS) {
@@ -153,10 +154,10 @@ describe('api', () => {
   })
 
   it('drawItem rolls rarity by the odds table', () => {
-    expect(drawItem(undefined, 0.1).rarity).toBe('ultra-rare')
-    expect(drawItem(undefined, 1).rarity).toBe('rare')
-    expect(drawItem(undefined, 3).rarity).toBe('uncommon')
-    expect(drawItem(undefined, 10).rarity).toBe('common')
-    expect(drawItem(undefined, 99.9).rarity).toBe('base')
+    expect(drawItem(undefined, 0.1).rarity).toBe(Rarity.UltraRare)
+    expect(drawItem(undefined, 1).rarity).toBe(Rarity.Rare)
+    expect(drawItem(undefined, 3).rarity).toBe(Rarity.Uncommon)
+    expect(drawItem(undefined, 10).rarity).toBe(Rarity.Common)
+    expect(drawItem(undefined, 99.9).rarity).toBe(Rarity.Base)
   })
 })

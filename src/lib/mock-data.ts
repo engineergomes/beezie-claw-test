@@ -1,11 +1,11 @@
-import type { Item, Machine, Pull, PullResult, PromoResult, Rarity, Wallet } from './types'
+import { Rarity, type Item, type Machine, type Pull, type PullResult, type PromoResult, type Wallet } from './types'
 
 export function rarityFor(fmv: number): Rarity {
-  if (fmv >= 8001) return 'ultra-rare'
-  if (fmv >= 5001) return 'rare'
-  if (fmv >= 1501) return 'uncommon'
-  if (fmv >= 501) return 'common'
-  return 'base'
+  if (fmv >= 8001) return Rarity.UltraRare
+  if (fmv >= 5001) return Rarity.Rare
+  if (fmv >= 1501) return Rarity.Uncommon
+  if (fmv >= 501) return Rarity.Common
+  return Rarity.Base
 }
 
 const pick = <T>(list: T[]) => list[Math.floor(Math.random() * list.length)]
@@ -46,11 +46,11 @@ export const ITEMS: Item[] = [
 // Monotonic (rarer = less likely) and summing to 100. Only the recent-pulls feed rolls against these;
 // the claw's own draw (createPull) stays uniform so a demo reveal shows the whole spread of items.
 const ODDS: Machine['odds'] = [
-  { rarity: 'ultra-rare', pct: 0.4, range: '$8001+' },
-  { rarity: 'rare', pct: 1.1, range: '$5001 - $8000' },
-  { rarity: 'uncommon', pct: 3.5, range: '$1501 - $5000' },
-  { rarity: 'common', pct: 20, range: '$501 - $1500' },
-  { rarity: 'base', pct: 75, range: 'Up to $500' },
+  { rarity: Rarity.UltraRare, pct: 0.4, range: '$8001+' },
+  { rarity: Rarity.Rare, pct: 1.1, range: '$5001 - $8000' },
+  { rarity: Rarity.Uncommon, pct: 3.5, range: '$1501 - $5000' },
+  { rarity: Rarity.Common, pct: 20, range: '$501 - $1500' },
+  { rarity: Rarity.Base, pct: 75, range: 'Up to $500' },
 ]
 
 const BY_RARITY = Object.groupBy(ITEMS, (item) => item.rarity) as Record<Rarity, Item[]>
@@ -59,7 +59,9 @@ const BY_RARITY = Object.groupBy(ITEMS, (item) => item.rarity) as Record<Rarity,
 // to keep the list lively. Demo-only; the real feed is whatever the backend streams.
 const FEED_ODDS: Machine['odds'] = ODDS.map((odd) => ({
   ...odd,
-  pct: { 'ultra-rare': 1, rare: 2, uncommon: 12, common: 35, base: 50 }[odd.rarity],
+  pct: { [Rarity.UltraRare]: 1, [Rarity.Rare]: 2, [Rarity.Uncommon]: 12, [Rarity.Common]: 35, [Rarity.Base]: 50 }[
+    odd.rarity
+  ],
 }))
 
 /** Rolls a rarity by the odds table, then a random item of that rarity. `roll` is 0-100 (injectable for tests). */

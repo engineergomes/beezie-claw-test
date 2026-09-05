@@ -8,6 +8,7 @@ import { POST as swap } from '@/app/api/swap/route'
 import { POST as finish } from '@/app/api/pull/finish/route'
 import { walletOptions } from '@/services/wallet'
 import { useClawStore } from '@/lib/store'
+import { Rarity } from '@/lib/types'
 import { topRarity } from '@/lib/format'
 
 const wrap = (ui: React.ReactElement) =>
@@ -16,9 +17,9 @@ const future = new Date(Date.now() + 15 * 60_000).toISOString()
 
 describe('topRarity', () => {
   it('picks the highest tier in the pull, base when empty', () => {
-    expect(topRarity([ITEMS[3], ITEMS[0], ITEMS[2]])).toBe('ultra-rare')
+    expect(topRarity([ITEMS[3], ITEMS[0], ITEMS[2]])).toBe(Rarity.UltraRare)
     expect(topRarity([ITEMS[3]])).toBe(ITEMS[3].rarity)
-    expect(topRarity()).toBe('base')
+    expect(topRarity()).toBe(Rarity.Base)
   })
 })
 

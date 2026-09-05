@@ -1,16 +1,16 @@
 'use client'
 import { motion } from 'motion/react'
 import { useRevealVideo } from '@/hooks/reveal/use-reveal-video'
-import type { Rarity } from '@/lib/types'
+import { Rarity } from '@/lib/types'
 
 // One clip per tier, like the reference (white/blue/green/purple/gold).
 // TODO: once there is one clip per tier, decide what to preload; don't download all five on page load.
 const CLIP: Record<Rarity, string> = {
-  'ultra-rare': 'reveal',
-  rare: 'reveal',
-  uncommon: 'reveal',
-  common: 'reveal',
-  base: 'reveal',
+  [Rarity.UltraRare]: 'reveal',
+  [Rarity.Rare]: 'reveal',
+  [Rarity.Uncommon]: 'reveal',
+  [Rarity.Common]: 'reveal',
+  [Rarity.Base]: 'reveal',
 }
 
 // Like the reference: a black curtain dims the page over ~1s, then the clip cuts in and plays from
