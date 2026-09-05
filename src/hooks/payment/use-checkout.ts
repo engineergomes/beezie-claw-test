@@ -21,9 +21,10 @@ let abort: AbortController | null = null
  *
  * `start(req)` pays with the chosen method, saves the payment signature to
  * localStorage, asks `/api/pull` for the items, waits for the reveal clip to
- * buffer, then starts the video. If fetching the items fails after payment, the
- * signature is kept and `resume()` retries without paying again; `resume()` is
- * also what the page calls on mount to recover from a reload. `cancel()` aborts
+ * buffer, then starts the video. The signature is kept until the reveal is
+ * closed: if fetching the items fails, `resume()` retries without paying again,
+ * and the page calls `resume()` on mount so a reload anywhere after payment
+ * brings the same pull back. `cancel()` aborts
  * while the wallet popup is open. Only one checkout can run at a time.
  *
  * Used directly by the preparing modal (cancel) and through `useConfirmPull`
@@ -102,11 +103,9 @@ export function useCheckout() {
         unsubscribe()
       }
     },
-    onSuccess: (result) => {
-      // TODO: clear only after Keep/Swap so a reload during the video or reveal can bring the pull back.
-      clearPending()
-      useClawStore.getState().startVideo(result)
-    },
+    // The pending record stays until Keep/Swap (useFinishReveal clears it), so a reload during the
+    // video or the reveal resumes into the same pull instead of losing it.
+    onSuccess: (result) => useClawStore.getState().startVideo(result),
     onError: (error) => {
       if (error instanceof DOMException && error.name === 'AbortError') return // user closed the popup
 

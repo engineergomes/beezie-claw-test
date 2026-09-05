@@ -5,8 +5,9 @@ import { Dialog as DialogPrimitive } from 'radix-ui'
 import { useEffect, useState } from 'react'
 import { PreparingSlide } from './preparing-slide'
 import { ProgressButton } from '@/components/ui/progress-button'
-import { MIN_DWELL_MS, useCheckout } from '@/hooks/payment/use-confirm-pull'
-import { useTopItems } from '@/hooks/queries/use-top-items'
+import { MIN_DWELL_MS, useCheckout } from '@/hooks/payment/use-checkout'
+import { useQuery } from '@tanstack/react-query'
+import { topItemsOptions } from '@/services/items'
 import { spring } from '@/lib/motion'
 import { useClawStore } from '@/lib/store'
 import type { PrepareStage } from '@/types'
@@ -22,7 +23,7 @@ export function PreparingModal() {
   const isOpen = useClawStore((state) => state.flow === 'preparing')
   const stage = useClawStore((state) => state.stage)
   const { cancel } = useCheckout()
-  const { data: items = [] } = useTopItems()
+  const { data: items = [] } = useQuery(topItemsOptions)
   const [index, setIndex] = useState(0)
   const canClose = stage === 'signing'
 

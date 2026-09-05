@@ -1,6 +1,7 @@
 'use client'
 import { useClawStore } from '@/lib/store'
-import { useMachines } from '@/hooks/queries/use-machines'
+import { useQuery } from '@tanstack/react-query'
+import { machinesOptions } from '@/services/machines'
 
 /**
  * Data for the "switch machine" dropdown in the hero.
@@ -11,7 +12,7 @@ import { useMachines } from '@/hooks/queries/use-machines'
  */
 export function useMachineSwitcher(currentId: string) {
   const setMachine = useClawStore((state) => state.setMachine)
-  const { data: machines = [] } = useMachines()
+  const { data: machines = [] } = useQuery(machinesOptions)
   const others = machines.filter((machine) => machine.id !== currentId)
 
   return { others, setMachine }

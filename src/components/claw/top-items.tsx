@@ -1,13 +1,14 @@
 'use client'
 import { motion, useInView } from 'motion/react'
 import { useRef } from 'react'
-import { useTopItems } from '@/hooks/queries/use-top-items'
+import { useQuery } from '@tanstack/react-query'
+import { topItemsOptions } from '@/services/items'
 import { inView, pop, press, stagger } from '@/lib/motion'
 import { GalleryCard } from './gallery-card'
 import { ItemCard } from '@/components/claw/item/item-card'
 
 export function TopItems() {
-  const { data: items = [] } = useTopItems()
+  const { data: items = [] } = useQuery(topItemsOptions)
   const ref = useRef<HTMLUListElement>(null)
   const isInView = useInView(ref, inView)
 

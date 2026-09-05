@@ -7,6 +7,7 @@ import { createPull, ITEMS } from '@/lib/mock-data'
 import { POST as swap } from '@/app/api/swap/route'
 import { POST as finish } from '@/app/api/pull/finish/route'
 import { walletOptions } from '@/services/wallet'
+import { readPending, savePending } from '@/services/checkout'
 import { useClawStore } from '@/lib/store'
 import { Rarity } from '@/types'
 import { topRarity } from '@/lib/format'
@@ -118,6 +119,7 @@ describe('RevealOverlay', () => {
     })
 
     vi.stubGlobal('fetch', fetchMock)
+    savePending({ machineId: 'gold', quantity: 1, paymentMethod: 'beezie', signature: 'sig' })
     useClawStore.getState().startVideo({ pullId: 'p', items: [ITEMS[0]], expiresAt: future })
     useClawStore.getState().showReveal()
     wrap(<RevealOverlay />)
@@ -132,6 +134,7 @@ describe('RevealOverlay', () => {
     release()
     await waitFor(() => expect(useClawStore.getState().flow).toBe('idle'))
     expect(useClawStore.getState().pull).toBeNull()
+    expect(readPending()).toBeNull() // settled: a reload must not resume this pull again
     // One swap, then one finish (feed entry); the second click while pending must not add a swap.
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
     expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(['/api/swap', '/api/pull/finish'])

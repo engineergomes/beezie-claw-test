@@ -8,7 +8,7 @@ export const postSwap = (body: SwapRequest) => postJson<SwapResult>('/api/swap',
 export const postFinish = (pullId: string) =>
   postJson<{ recorded: boolean }>('/api/pull/finish', { pullId })
 
-// Polls every 10s like the reference site.
+// Polls every 10s like the reference site. Your own pulls enter the feed when the reveal closes.
 // TODO: if the backend can push, one SSE stream (`/api/stream?clawId=`) with typed events and payloads:
 //   event: pull     data: Pull     -> setQueryData(recentPullsOptions.queryKey, prev => dedupe by id, prepend, keep 50)
 //                                     and replace the Machine in machinesOptions (odds move with stock)

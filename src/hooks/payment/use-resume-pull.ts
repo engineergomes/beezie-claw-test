@@ -1,6 +1,6 @@
 'use client'
 import { useEffect } from 'react'
-import { useCheckout } from '@/hooks/payment/use-confirm-pull'
+import { useCheckout } from '@/hooks/payment/use-checkout'
 
 /**
  * Recovers a pull that was paid but never delivered.

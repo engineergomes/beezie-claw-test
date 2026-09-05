@@ -1,6 +1,7 @@
 'use client'
 import { useClawStore } from '@/lib/store'
-import { useMachines } from '@/hooks/queries/use-machines'
+import { useQuery } from '@tanstack/react-query'
+import { machinesOptions } from '@/services/machines'
 
 /**
  * Which claw machine the page is showing right now.
@@ -13,7 +14,7 @@ import { useMachines } from '@/hooks/queries/use-machines'
  */
 export function useCurrentMachine() {
   const machineId = useClawStore((state) => state.machineId)
-  const { data: machines = [] } = useMachines()
+  const { data: machines = [] } = useQuery(machinesOptions)
 
   return machines.find((machine) => machine.id === machineId) ?? machines[0]
 }

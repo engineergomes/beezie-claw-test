@@ -2,13 +2,6 @@
 import { X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
-import {
-  Dialog,
-  DialogClose,
-  DialogHeader,
-  DialogPortal,
-  DialogTitle,
-} from '@/components/ui/dialog'
 import { spring } from '@/lib/motion'
 import { useClawStore } from '@/lib/store'
 import type { Machine } from '@/types'
@@ -23,10 +16,10 @@ export function PaymentModal({ machine }: { machine: Machine }) {
   const close = useClawStore((state) => state.closePayment)
 
   return (
-    <Dialog open={isOpen} onOpenChange={(next) => !next && close()}>
+    <DialogPrimitive.Root open={isOpen} onOpenChange={(next) => !next && close()}>
       <AnimatePresence>
         {isOpen && (
-          <DialogPortal forceMount>
+          <DialogPrimitive.Portal forceMount>
             <DialogPrimitive.Overlay asChild forceMount>
               <motion.div
                 initial={{ opacity: 0 }}
@@ -43,17 +36,17 @@ export function PaymentModal({ machine }: { machine: Machine }) {
                 transition={spring.bouncy}
                 className="fixed z-50 flex w-full flex-col gap-6 rounded-[14px] border border-border-strong bg-card p-6 text-sm outline-none max-md:inset-x-0 max-md:bottom-0 max-md:rounded-b-none md:top-1/2 md:left-1/2 md:max-w-[800px] md:-translate-x-1/2 md:-translate-y-1/2 md:gap-8"
               >
-                <DialogHeader className="flex-row items-center justify-between">
-                  <DialogTitle className="text-lg font-semibold leading-none">
+                <div className="flex items-center justify-between">
+                  <DialogPrimitive.Title className="text-lg font-semibold leading-none">
                     Review &amp; pay
-                  </DialogTitle>
-                  <DialogClose
+                  </DialogPrimitive.Title>
+                  <DialogPrimitive.Close
                     aria-label="Close"
                     className="text-foreground/70 hover:text-foreground"
                   >
                     <X className="size-5" />
-                  </DialogClose>
-                </DialogHeader>
+                  </DialogPrimitive.Close>
+                </div>
                 <PaymentTabs machine={machine} />
                 <div className="flex flex-col gap-6 md:grid md:grid-cols-2 md:gap-7">
                   <PaymentMethodPicker machine={machine} />
@@ -63,9 +56,9 @@ export function PaymentModal({ machine }: { machine: Machine }) {
                 <ConfirmPull machine={machine} />
               </motion.div>
             </DialogPrimitive.Content>
-          </DialogPortal>
+          </DialogPrimitive.Portal>
         )}
       </AnimatePresence>
-    </Dialog>
+    </DialogPrimitive.Root>
   )
 }

@@ -1,6 +1,6 @@
 'use client'
 import { Button } from '@/components/ui/button'
-import { useConfirmPull } from '@/hooks/payment/use-confirm-pull'
+import { useConfirmPull } from '@/hooks/payment/use-checkout'
 import { usePaymentMethod } from '@/hooks/payment/use-payment-method'
 import type { Machine } from '@/types'
 

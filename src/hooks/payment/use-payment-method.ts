@@ -4,7 +4,8 @@ import { usd } from '@/lib/format'
 import { useClawStore } from '@/lib/store'
 import type { Machine, PaymentMethod, PaymentTab } from '@/types'
 import { useOrderSummary } from '@/hooks/payment/use-order-summary'
-import { useWallet } from '@/hooks/queries/use-wallet'
+import { useQuery } from '@tanstack/react-query'
+import { walletOptions } from '@/services/wallet'
 
 /**
  * Picking how to pay: Beezie wallet, external wallet or card.
@@ -15,7 +16,7 @@ import { useWallet } from '@/hooks/queries/use-wallet'
  * removed) it automatically falls back to card so Confirm stays reachable.
  */
 export function usePaymentMethod(machine: Machine) {
-  const { data: wallet } = useWallet()
+  const { data: wallet } = useQuery(walletOptions)
   const { total } = useOrderSummary(machine)
   const method = useClawStore((state) => state.paymentMethod)
   const setMethod = useClawStore((state) => state.setPaymentMethod)

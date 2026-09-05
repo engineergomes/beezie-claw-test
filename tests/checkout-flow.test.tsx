@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { toast } from 'sonner'
-import { MIN_DWELL_MS, VIDEO_TIMEOUT_MS, useCheckout } from '@/hooks/payment/use-confirm-pull'
+import { MIN_DWELL_MS, VIDEO_TIMEOUT_MS, useCheckout } from '@/hooks/payment/use-checkout'
 import { useClawStore } from '@/lib/store'
 import { clearPending, payWithWallet, readPending } from '@/services/checkout'
 import { postPull } from '@/services/pulls'
@@ -77,7 +77,7 @@ it.each(['toast', 'confirm'])(
     expect(vi.mocked(postPull).mock.calls[1][0]).toEqual(vi.mocked(postPull).mock.calls[0][0])
     expect(client.getQueryData(walletOptions.queryKey)).toEqual({ beezie: 2000, external: 50 })
     expect(useClawStore.getState().flow).toBe('video')
-    expect(readPending()).toBeNull()
+    expect(readPending()?.signature).toBe('paid-signature') // kept until the reveal closes
   },
 )
 
@@ -130,7 +130,7 @@ it('warns on unavailable storage and retries the in-memory payment after remount
   expect(payWithWallet).toHaveBeenCalledTimes(1)
   expect(postPull).toHaveBeenCalledTimes(2)
   expect(useClawStore.getState().flow).toBe('video')
-  expect(readPending()).toBeNull()
+  expect(readPending()?.signature).toBe('paid-signature')
 })
 
 it.each(['failure', 'ready', 'timeout'])(

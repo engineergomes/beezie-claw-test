@@ -2,7 +2,8 @@
 import Image from 'next/image'
 import { motion, useInView, type Variants } from 'motion/react'
 import { useRef, useState } from 'react'
-import { useRecentPulls } from '@/hooks/queries/use-recent-pulls'
+import { useQuery } from '@tanstack/react-query'
+import { recentPullsOptions } from '@/services/pulls'
 import { rarityGlow, usd } from '@/lib/format'
 import { inView, press, riseIn, spring, stagger } from '@/lib/motion'
 
@@ -24,7 +25,7 @@ const rowPress = { ...press, whileHover: { scale: 1.01 } }
 import { GalleryCard } from './gallery-card'
 
 export function RecentPulls() {
-  const { data } = useRecentPulls()
+  const { data } = useQuery(recentPullsOptions)
   const pulls = data ?? []
   const ref = useRef<HTMLUListElement>(null)
   const isInView = useInView(ref, inView)

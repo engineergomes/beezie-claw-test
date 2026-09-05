@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { useWallet } from '@/hooks/queries/use-wallet'
+import { useQuery } from '@tanstack/react-query'
+import { walletOptions } from '@/services/wallet'
 
 const GAIN_MS = 2200
 const TOAST_MS = 4500 // sonner's default 4s toast plus its exit; the wallet takes the stage after it
@@ -10,7 +11,7 @@ const TOAST_MS = 4500 // sonner's default 4s toast plus its exit; the wallet tak
  * jumps (and counts up) together with the `gain` window. Drops (payments) show immediately.
  */
 export function useWalletGain() {
-  const { data: wallet } = useWallet()
+  const { data: wallet } = useQuery(walletOptions)
   const balance = wallet?.beezie
   const prev = useRef(balance)
   const [shown, setShown] = useState(balance)
