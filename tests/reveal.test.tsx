@@ -92,22 +92,31 @@ describe('RevealOverlay', () => {
   })
 
   it('swaps once and returns to idle, guarding against double submit', async () => {
-    // TODO(test): Hold the first swap response pending and submit twice; one click does not exercise the guard.
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(JSON.stringify({ ok: true, credited: 100 }), { headers: { 'content-type': 'application/json' } }),
-      )
+    let release!: () => void
+    const held = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url === '/api/swap') await held
+      return new Response(JSON.stringify({ ok: true, credited: 100 }), {
+        headers: { 'content-type': 'application/json' },
+      })
+    })
     vi.stubGlobal('fetch', fetchMock)
     useClawStore.getState().startVideo({ pullId: 'p', items: [ITEMS[0]], expiresAt: future })
     useClawStore.getState().showReveal()
     wrap(<RevealOverlay />)
 
-    await userEvent.click(screen.getByRole('button', { name: 'Swap Now' }))
+    const button = screen.getByRole('button', { name: 'Swap Now' })
+    await userEvent.click(button)
+    await userEvent.click(button)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(useClawStore.getState().flow).toBe('reveal')
 
+    release()
     await waitFor(() => expect(useClawStore.getState().flow).toBe('idle'))
     expect(useClawStore.getState().pull).toBeNull()
-    // One swap, then one finish (feed entry); a double click must not add a second swap.
+    // One swap, then one finish (feed entry); the second click while pending must not add a swap.
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
     expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(['/api/swap', '/api/pull/finish'])
   })

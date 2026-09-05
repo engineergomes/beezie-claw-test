@@ -3,17 +3,21 @@ import { clearPending, payWithWallet, readPending, savePending } from '@/service
 import type { PrepareStage } from '@/lib/types'
 
 describe('payWithWallet', () => {
-  // TODO(test): Use Vitest fake timers instead of waiting through real checkout delays.
-  // Add coordinator regressions for failed fulfillment/retry and concurrent start/resume without repaying.
+  beforeEach(() => vi.useFakeTimers())
+  afterEach(() => vi.useRealTimers())
+
   it('external wallet goes signing → confirming; custodial skips the popup', async () => {
     const stages: PrepareStage[] = []
-    const sig = await payWithWallet('external', (stage) => stages.push(stage))
+    const external = payWithWallet('external', (stage) => stages.push(stage))
+    await vi.advanceTimersByTimeAsync(3500)
+    expect(await external).toMatch(/^sig-/)
     expect(stages).toEqual(['signing', 'confirming'])
-    expect(sig).toMatch(/^sig-/)
     stages.length = 0
-    await payWithWallet('beezie', (stage) => stages.push(stage))
+    const custodial = payWithWallet('beezie', (stage) => stages.push(stage))
+    await vi.advanceTimersByTimeAsync(800)
+    await custodial
     expect(stages).toEqual(['confirming'])
-  }, 10_000)
+  })
 
   it('rejects with the abort reason when the popup is cancelled', async () => {
     const controller = new AbortController()
