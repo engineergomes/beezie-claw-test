@@ -24,6 +24,7 @@ export function PromoCode() {
       >
         <form className="flex min-h-0 gap-2 overflow-hidden" onSubmit={submit}>
           <Input
+            name="promo"
             value={code}
             onChange={(event) => setCode(event.target.value.toUpperCase())}
             placeholder="Enter Code"
