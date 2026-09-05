@@ -87,9 +87,17 @@ describe('RevealOverlay', () => {
 
     await user.click(screen.getByRole('button', { name: /^Swap 1 for/ }))
     await waitFor(() => expect(useClawStore.getState().flow).toBe('idle'))
-    expect(JSON.parse(fetchMock.mock.calls[0][1].body as string)).toEqual({ pullId: result.pullId, itemIds: [item.id] })
-    expect(client.getQueryData(walletOptions.queryKey)).toEqual({ beezie: 100 + item.swapValue, external: 50 })
-    await waitFor(() => expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(['/api/swap', '/api/pull/finish']))
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body as string)).toEqual({
+      pullId: result.pullId,
+      itemIds: [item.id],
+    })
+    expect(client.getQueryData(walletOptions.queryKey)).toEqual({
+      beezie: 100 + item.swapValue,
+      external: 50,
+    })
+    await waitFor(() =>
+      expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(['/api/swap', '/api/pull/finish']),
+    )
   })
 
   it('swaps once and returns to idle, guarding against double submit', async () => {

@@ -11,7 +11,13 @@ export async function POST(req: Request) {
     const quantity = Number(body.quantity)
     const machine = MACHINES.find((machine) => machine.id === body.machineId)
     const signature = typeof body.signature === 'string' ? body.signature : ''
-    if (!machine || !signature || !Number.isInteger(quantity) || quantity < 1 || quantity > MAX_QUANTITY) {
+    if (
+      !machine ||
+      !signature ||
+      !Number.isInteger(quantity) ||
+      quantity < 1 ||
+      quantity > MAX_QUANTITY
+    ) {
       return NextResponse.json({ error: 'invalid request' }, { status: 400 })
     }
     return NextResponse.json(createPull(machine.id, quantity, signature))

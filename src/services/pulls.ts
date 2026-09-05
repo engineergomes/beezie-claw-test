@@ -5,7 +5,8 @@ import { fetchJson, postJson } from './http'
 export const fetchRecentPulls = () => fetchJson<Pull[]>('/api/pulls/recent')
 export const postPull = (body: PullRequest) => postJson<PullResult>('/api/pull', body)
 export const postSwap = (body: SwapRequest) => postJson<SwapResult>('/api/swap', body)
-export const postFinish = (pullId: string) => postJson<{ recorded: boolean }>('/api/pull/finish', { pullId })
+export const postFinish = (pullId: string) =>
+  postJson<{ recorded: boolean }>('/api/pull/finish', { pullId })
 
 // Polls every 10s like the reference site.
 // TODO: if the backend can push, one SSE stream (`/api/stream?clawId=`) with typed events and payloads:

@@ -13,7 +13,13 @@ import { useOrderSummary } from '@/hooks/payment/use-order-summary'
 export const MIN_DWELL_MS = 5000
 export const VIDEO_TIMEOUT_MS = 8000
 
-type Checkout = { machineId: string; quantity: number; paymentMethod: PaymentMethod; total: number; signature?: string }
+type Checkout = {
+  machineId: string
+  quantity: number
+  paymentMethod: PaymentMethod
+  total: number
+  signature?: string
+}
 
 // One checkout at a time, so one module-level controller shared by every caller (confirm button, modal close).
 let abort: AbortController | null = null
@@ -37,13 +43,20 @@ export function useCheckout() {
     mutationFn: async (req: Checkout) => {
       const { setStage } = useClawStore.getState()
       // A resumed pull (signature from localStorage) already paid; skip straight to fulfilment.
-      const signature = req.signature ?? (await payWithWallet(req.paymentMethod, setStage, abort?.signal))
+      const signature =
+        req.signature ?? (await payWithWallet(req.paymentMethod, setStage, abort?.signal))
       setStage('fulfilling')
       if (
-        !savePending({ machineId: req.machineId, quantity: req.quantity, paymentMethod: req.paymentMethod, signature })
+        !savePending({
+          machineId: req.machineId,
+          quantity: req.quantity,
+          paymentMethod: req.paymentMethod,
+          signature,
+        })
       ) {
         toast.warning('Recovery could not be saved', {
-          description: 'Keep this page open. Your payment can still be retried here without paying again.',
+          description:
+            'Keep this page open. Your payment can still be retried here without paying again.',
         })
       }
       // Payment succeeded even if fulfillment fails; a signature-only retry must not debit again.
@@ -71,7 +84,12 @@ export function useCheckout() {
           videoTimer = setTimeout(done, VIDEO_TIMEOUT_MS)
         })
         const [result] = await Promise.all([
-          postPull({ machineId: req.machineId, quantity: req.quantity, paymentMethod: req.paymentMethod, signature }),
+          postPull({
+            machineId: req.machineId,
+            quantity: req.quantity,
+            paymentMethod: req.paymentMethod,
+            signature,
+          }),
           new Promise<void>((resolve) => {
             dwellTimer = setTimeout(resolve, MIN_DWELL_MS)
           }),
@@ -122,7 +140,9 @@ export function useCheckout() {
   function start(req: Checkout) {
     if (useClawStore.getState().flow === 'preparing' || resume()) return
     abort = new AbortController()
-    useClawStore.getState().startPreparing(req.paymentMethod === 'external' ? 'signing' : 'confirming')
+    useClawStore
+      .getState()
+      .startPreparing(req.paymentMethod === 'external' ? 'signing' : 'confirming')
     checkout.mutate(req)
   }
 

@@ -104,7 +104,12 @@ export function RevealSingle({ item, isBusy, onFinish }: Props) {
           ))}
         </motion.h2>
 
-        <motion.div variants={fadeList} initial="hidden" animate={restOn ? 'show' : 'hidden'} className="contents">
+        <motion.div
+          variants={fadeList}
+          initial="hidden"
+          animate={restOn ? 'show' : 'hidden'}
+          className="contents"
+        >
           <motion.div variants={fade} className="flex flex-col gap-2.5">
             <p className="text-sm font-medium text-secondary-foreground md:text-base">Swap Value</p>
             <p className="text-4xl font-semibold leading-none text-primary md:text-[clamp(2.5rem,7vh,3.75rem)]">

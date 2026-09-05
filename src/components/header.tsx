@@ -43,7 +43,15 @@ function useWalletGain() {
 }
 
 /** Wallet pill: primary fill, shaking icon, pulsing glow and a counting number while `isGaining` is set. */
-function WalletPill({ balance, isGaining, from }: { balance?: number; isGaining: boolean; from?: number }) {
+function WalletPill({
+  balance,
+  isGaining,
+  from,
+}: {
+  balance?: number
+  isGaining: boolean
+  from?: number
+}) {
   return (
     <div
       className={`relative isolate flex h-10 min-w-[7.5rem] items-center justify-between gap-2.5 rounded-[7px] px-4 text-sm font-medium transition-colors duration-300 ${isGaining ? 'bg-primary text-black' : 'bg-card'}`}
@@ -75,7 +83,14 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 flex h-16 bg-background items-center justify-between px-4 md:h-21 md:px-[50px]">
       <Link href="/" aria-label="Beezie home">
-        <Image src="/images/icons/logo.svg" alt="" width={94} height={40} className="h-8 w-auto md:h-10" priority />
+        <Image
+          src="/images/icons/logo.svg"
+          alt=""
+          width={94}
+          height={40}
+          className="h-8 w-auto md:h-10"
+          priority
+        />
       </Link>
       <nav className="hidden items-center text-base font-medium md:flex">
         {NAV.map((label) => (
@@ -84,14 +99,22 @@ export function Header() {
             href="#"
             className={`flex h-10 items-center gap-[5px] px-5 ${label === 'Claw' ? 'bg-gradient-to-b from-[#ffb000] via-[#ffca28] to-[#ffe082] bg-clip-text text-transparent' : 'text-white'}`}
           >
-            {label === 'Claw' && <Image src="/images/icons/sparkles.svg" alt="" width={16} height={16} />}
+            {label === 'Claw' && (
+              <Image src="/images/icons/sparkles.svg" alt="" width={16} height={16} />
+            )}
             {label}
           </Link>
         ))}
       </nav>
       <div className="hidden items-center gap-6 md:flex">
         <WalletPill balance={balance} isGaining={!!gain} />
-        <Image src="/images/avatar.webp" alt="Your avatar" width={40} height={40} className="size-10 rounded-full" />
+        <Image
+          src="/images/avatar.webp"
+          alt="Your avatar"
+          width={40}
+          height={40}
+          className="size-10 rounded-full"
+        />
       </div>
       {/* Mobile has no wallet in the header: drop a banner from the top for the gain, then tuck it away. */}
       <AnimatePresence>

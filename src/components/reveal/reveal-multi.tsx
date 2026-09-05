@@ -21,11 +21,18 @@ const DEAL_STAGGER = 0.14
 // Cards are dealt onto the table: rise from below with a slight tilt and a loose spring.
 const deal: Variants = {
   hidden: { opacity: 0, y: 40, rotate: -3, scale: 0.9 },
-  show: { opacity: 1, y: 0, rotate: 0, scale: 1, transition: { type: 'spring', stiffness: 220, damping: 18 } },
+  show: {
+    opacity: 1,
+    y: 0,
+    rotate: 0,
+    scale: 1,
+    transition: { type: 'spring', stiffness: 220, damping: 18 },
+  },
 }
 
 export function RevealMulti({ items, expiresAt, isBusy, onFinish }: Props) {
-  const { selected, isSelected, toggle, isAllSelected, toggleAll, total } = useRevealSelection(items)
+  const { selected, isSelected, toggle, isAllSelected, toggleAll, total } =
+    useRevealSelection(items)
   const left = useCountdown(expiresAt)
   const [isDealt, setIsDealt] = useState(false)
   const scrollProps = useScrolling()
@@ -71,7 +78,10 @@ export function RevealMulti({ items, expiresAt, isBusy, onFinish }: Props) {
                 <span
                   aria-hidden
                   className="holo-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent mix-blend-overlay"
-                  style={{ animationDelay: `${index * DEAL_STAGGER + 0.3}s`, animationDuration: '7s' }}
+                  style={{
+                    animationDelay: `${index * DEAL_STAGGER + 0.3}s`,
+                    animationDuration: '7s',
+                  }}
                 />
                 <span
                   className="absolute top-2 left-2 rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-black"
@@ -101,7 +111,9 @@ export function RevealMulti({ items, expiresAt, isBusy, onFinish }: Props) {
                 </motion.button>
               </div>
               <div className="flex flex-col gap-3 px-2 py-2.5 md:gap-6">
-                <h4 className="line-clamp-2 min-h-10 text-xs font-semibold leading-5 md:text-sm">{item.name}</h4>
+                <h4 className="line-clamp-2 min-h-10 text-xs font-semibold leading-5 md:text-sm">
+                  {item.name}
+                </h4>
                 <Button
                   className="h-10 w-full rounded-md text-xs font-semibold md:text-sm"
                   aria-label={`${isChecked ? 'Deselect' : 'Select'} ${item.name} for swap`}
@@ -120,7 +132,12 @@ export function RevealMulti({ items, expiresAt, isBusy, onFinish }: Props) {
         <p className="text-sm font-semibold text-muted-foreground">
           Expires in: <span className="text-foreground">{left}</span>
         </p>
-        <button type="button" className="text-sm font-medium md:ml-auto" onClick={toggleAll} disabled={isBusy}>
+        <button
+          type="button"
+          className="text-sm font-medium md:ml-auto"
+          onClick={toggleAll}
+          disabled={isBusy}
+        >
           {isAllSelected ? 'Clear all' : 'Select all'}
         </button>
         <div className="flex w-full items-center gap-2 md:w-auto">

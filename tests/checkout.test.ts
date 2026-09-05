@@ -22,7 +22,9 @@ describe('payWithWallet', () => {
   it('rejects at once when the signal is already aborted', async () => {
     const controller = new AbortController()
     controller.abort(new DOMException('Cancelled', 'AbortError'))
-    await expect(payWithWallet('external', () => {}, controller.signal)).rejects.toMatchObject({ name: 'AbortError' })
+    await expect(payWithWallet('external', () => {}, controller.signal)).rejects.toMatchObject({
+      name: 'AbortError',
+    })
   })
 
   it('rejects with the abort reason when the popup is cancelled', async () => {
@@ -42,7 +44,12 @@ describe('pending pull storage', () => {
     clearPending()
   })
   it('reports save failure and keeps the paid request available in memory', () => {
-    const pending = { machineId: 'gold', quantity: 2, paymentMethod: 'external' as const, signature: 'paid' }
+    const pending = {
+      machineId: 'gold',
+      quantity: 2,
+      paymentMethod: 'external' as const,
+      signature: 'paid',
+    }
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('quota exceeded')
     })
@@ -52,7 +59,12 @@ describe('pending pull storage', () => {
     expect(readPending()).toBeNull()
   })
   it('rejects incomplete, malformed and out-of-range pending requests', () => {
-    const valid = { machineId: 'gold', quantity: 2, paymentMethod: 'external', signature: 'sig-valid' }
+    const valid = {
+      machineId: 'gold',
+      quantity: 2,
+      paymentMethod: 'external',
+      signature: 'sig-valid',
+    }
     for (const invalid of [
       null,
       [],
@@ -68,7 +80,12 @@ describe('pending pull storage', () => {
   })
   it('round-trips and ignores garbage', () => {
     expect(readPending()).toBeNull()
-    const pending = { machineId: 'gold', quantity: 2, paymentMethod: 'external' as const, signature: 'sig-1' }
+    const pending = {
+      machineId: 'gold',
+      quantity: 2,
+      paymentMethod: 'external' as const,
+      signature: 'sig-1',
+    }
     savePending(pending)
     expect(readPending()).toEqual(pending)
     localStorage.setItem('beezie.pendingPull', '{"nope":1}')

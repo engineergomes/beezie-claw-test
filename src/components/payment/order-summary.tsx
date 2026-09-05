@@ -20,7 +20,9 @@ export function OrderSummary({ machine }: { machine: Machine }) {
           />
           <div className="flex flex-1 items-center justify-between">
             <div className="flex flex-col gap-1.5">
-              <p className="text-sm font-semibold leading-none md:text-base md:leading-6">{machine.name}</p>
+              <p className="text-sm font-semibold leading-none md:text-base md:leading-6">
+                {machine.name}
+              </p>
               <p className="text-xs font-medium leading-none text-secondary-foreground">
                 <span className="md:hidden">Quantity: {quantity}</span>
                 <span className="hidden md:inline">{usd(machine.price)}</span>

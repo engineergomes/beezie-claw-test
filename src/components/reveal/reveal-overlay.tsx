@@ -45,7 +45,12 @@ export function RevealOverlay() {
             {items.length === 1 ? (
               <RevealSingle item={items[0]} isBusy={isBusy} onFinish={finish} />
             ) : (
-              <RevealMulti items={items} expiresAt={pull.expiresAt} isBusy={isBusy} onFinish={finish} />
+              <RevealMulti
+                items={items}
+                expiresAt={pull.expiresAt}
+                isBusy={isBusy}
+                onFinish={finish}
+              />
             )}
           </motion.div>
         </Dialog.Content>

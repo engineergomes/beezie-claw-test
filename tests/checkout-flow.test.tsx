@@ -55,7 +55,8 @@ it.each(['toast', 'confirm'])(
     expect(readPending()?.signature).toBe('paid-signature')
     expect(client.getQueryData(walletOptions.queryKey)).toEqual({ beezie: 2000, external: 50 })
     const action = vi.mocked(toast.error).mock.calls[0][1]?.action
-    if (!action || typeof action !== 'object' || !('onClick' in action)) throw new Error('Expected a retry action')
+    if (!action || typeof action !== 'object' || !('onClick' in action))
+      throw new Error('Expected a retry action')
     first.unmount() // PaymentModal remounts its confirmation control on return to payment.
     const next = renderHook(useCheckout, { wrapper })
 
@@ -147,8 +148,12 @@ it.each(['failure', 'ready', 'timeout'])(
       await vi.advanceTimersByTimeAsync(10)
     })
     const videoTimer =
-      schedule.mock.results[schedule.mock.calls.findIndex(([, delay]) => delay === VIDEO_TIMEOUT_MS)].value
-    const dwellTimer = schedule.mock.results[schedule.mock.calls.findIndex(([, delay]) => delay === MIN_DWELL_MS)].value
+      schedule.mock.results[
+        schedule.mock.calls.findIndex(([, delay]) => delay === VIDEO_TIMEOUT_MS)
+      ].value
+    const dwellTimer =
+      schedule.mock.results[schedule.mock.calls.findIndex(([, delay]) => delay === MIN_DWELL_MS)]
+        .value
     if (outcome === 'ready') {
       act(() => useClawStore.getState().setVideoReady())
       expect(cancel).toHaveBeenCalledWith(videoTimer)

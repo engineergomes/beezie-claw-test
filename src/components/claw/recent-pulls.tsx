@@ -11,7 +11,11 @@ import { inView, press, riseIn, spring, stagger } from '@/lib/motion'
 const ROW_STAGGER = 0.2
 const row: Variants = {
   hidden: riseIn.hidden,
-  show: (fresh: number) => ({ opacity: 1, y: 0, transition: { ...spring.bouncy, delay: fresh * ROW_STAGGER } }),
+  show: (fresh: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { ...spring.bouncy, delay: fresh * ROW_STAGGER },
+  }),
 }
 
 // Rows are ~600px wide, so 2% would be 6px a side; 1% keeps the lift subtle and inside the list padding.
@@ -61,7 +65,9 @@ export function RecentPulls() {
                 <p className="line-clamp-2 text-xs font-medium leading-[1.2] md:text-base md:font-semibold md:leading-6">
                   {pull.item.name}
                 </p>
-                <p className="text-xs leading-none text-secondary-foreground md:text-sm">{pull.user}</p>
+                <p className="text-xs leading-none text-secondary-foreground md:text-sm">
+                  {pull.user}
+                </p>
               </div>
               <p className="shrink-0 pl-2 text-sm font-semibold md:text-lg">{usd(pull.item.fmv)}</p>
             </div>

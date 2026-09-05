@@ -1,4 +1,10 @@
-import { MAX_QUANTITY, PAYMENT_METHODS, type PaymentMethod, type PendingPull, type PrepareStage } from '@/types'
+import {
+  MAX_QUANTITY,
+  PAYMENT_METHODS,
+  type PaymentMethod,
+  type PendingPull,
+  type PrepareStage,
+} from '@/types'
 
 // Mock of the Solana checkout. Real one, same shape:
 //   external wallet → build tx (recentBlockhash) → wallet.signTransaction → sendRawTransaction
@@ -58,7 +64,8 @@ export function clearPending() {
   } catch {}
 }
 
-const isNonEmptyString = (value: unknown): value is string => typeof value === 'string' && value.trim() !== ''
+const isNonEmptyString = (value: unknown): value is string =>
+  typeof value === 'string' && value.trim() !== ''
 
 /** True when a value read from storage is a complete, in-range pending pull. */
 function isPendingPull(value: unknown): value is PendingPull {
@@ -66,7 +73,10 @@ function isPendingPull(value: unknown): value is PendingPull {
   const { signature, machineId, quantity, paymentMethod } = value as Record<string, unknown>
   const hasIds = isNonEmptyString(signature) && isNonEmptyString(machineId)
   const hasQuantity =
-    typeof quantity === 'number' && Number.isInteger(quantity) && quantity >= 1 && quantity <= MAX_QUANTITY
+    typeof quantity === 'number' &&
+    Number.isInteger(quantity) &&
+    quantity >= 1 &&
+    quantity <= MAX_QUANTITY
   const hasMethod = PAYMENT_METHODS.includes(paymentMethod as PaymentMethod)
   return hasIds && hasQuantity && hasMethod
 }

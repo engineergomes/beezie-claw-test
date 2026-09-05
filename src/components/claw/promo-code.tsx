@@ -5,7 +5,8 @@ import { Input } from '@/components/ui/input'
 import { usePromoCode } from '@/hooks/claw/use-promo-code'
 
 export function PromoCode() {
-  const { isOpen, toggleOpen, code, setCode, promo, isInvalid, canSubmit, submit, cancel } = usePromoCode()
+  const { isOpen, toggleOpen, code, setCode, promo, isInvalid, canSubmit, submit, cancel } =
+    usePromoCode()
   return (
     <section className="flex flex-col gap-2.5">
       <button
@@ -15,7 +16,9 @@ export function PromoCode() {
         aria-expanded={isOpen}
       >
         Apply promo code{' '}
-        <ChevronDown className={`size-3 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown
+          className={`size-3 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+        />
       </button>
       <p className="hidden text-xs font-medium leading-none md:block">Apply promo code</p>
       {/* CSS grid-rows collapse: no JS, animates height on mobile; always open on desktop. */}

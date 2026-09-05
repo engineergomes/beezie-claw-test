@@ -5,7 +5,8 @@ import { useState } from 'react'
 import { useQuantity } from '@/hooks/claw/use-quantity'
 import { spring } from '@/lib/motion'
 
-const stepButton = 'flex size-8 items-center justify-center rounded-md text-foreground disabled:opacity-40'
+const stepButton =
+  'flex size-8 items-center justify-center rounded-md text-foreground disabled:opacity-40'
 const tap = { whileTap: { scale: 0.8 }, transition: spring.snappy }
 
 export function QuantityStepper() {
@@ -26,7 +27,10 @@ export function QuantityStepper() {
       >
         <Minus className="size-5" />
       </motion.button>
-      <output aria-live="polite" className="relative h-6 w-6 overflow-hidden text-center text-base font-semibold">
+      <output
+        aria-live="polite"
+        className="relative h-6 w-6 overflow-hidden text-center text-base font-semibold"
+      >
         <AnimatePresence initial={false} custom={direction}>
           <motion.span
             key={quantity}

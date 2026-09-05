@@ -9,7 +9,14 @@ type Props = React.ComponentProps<typeof Button> & { pending?: boolean; duration
  * Primary button that, while pending, starts dimmed and fills back to its full colour from left
  * to right over `duration` ms (then stays full), with a spinner before its label.
  */
-export function ProgressButton({ pending, duration = 3000, children, className = '', disabled, ...props }: Props) {
+export function ProgressButton({
+  pending,
+  duration = 3000,
+  children,
+  className = '',
+  disabled,
+  ...props
+}: Props) {
   return (
     <Button
       className={`relative overflow-hidden ${pending ? 'bg-primary/40 disabled:opacity-100' : ''} ${className}`}

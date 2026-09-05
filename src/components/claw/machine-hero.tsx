@@ -55,7 +55,11 @@ export function MachineHero({ machine }: { machine: Machine }) {
           aria-pressed={isPaused}
           className="absolute right-3 bottom-3 z-10 flex size-9 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/80 md:right-4 md:bottom-4"
         >
-          {isPaused ? <Play className="size-4 fill-current" /> : <Pause className="size-4 fill-current" />}
+          {isPaused ? (
+            <Play className="size-4 fill-current" />
+          ) : (
+            <Pause className="size-4 fill-current" />
+          )}
         </button>
       )}
       {machine.status === 'restocking' && (

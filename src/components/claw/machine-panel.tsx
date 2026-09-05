@@ -29,11 +29,15 @@ export function MachinePanel({ machine }: { machine: Machine }) {
           >
             <div className="flex flex-col gap-1">
               <h1 className="text-xl font-semibold md:text-2xl">{machine.name}</h1>
-              <p className="hidden text-sm font-medium text-secondary-foreground md:block">{machine.description}</p>
+              <p className="hidden text-sm font-medium text-secondary-foreground md:block">
+                {machine.description}
+              </p>
             </div>
             <p className="flex items-center gap-2 md:gap-1.5">
               <span className="text-xl font-semibold md:text-2xl">{usd(machine.price)}</span>
-              <span className="text-xs font-semibold text-primary md:text-sm">+{machine.points} points</span>
+              <span className="text-xs font-semibold text-primary md:text-sm">
+                +{machine.points} points
+              </span>
             </p>
           </motion.div>
         </AnimatePresence>

@@ -47,7 +47,9 @@ export function usePaymentMethod(machine: Machine) {
   const tab: PaymentTab = method === 'card' ? 'card' : 'wallet'
   // Switching to the wallet tab picks the first wallet that can pay.
   const setTab = (next: PaymentTab) =>
-    setMethod(next === 'card' ? 'card' : (wallets.find((wallet) => !wallet.disabled)?.value ?? 'card'))
+    setMethod(
+      next === 'card' ? 'card' : (wallets.find((wallet) => !wallet.disabled)?.value ?? 'card'),
+    )
 
   return {
     method,

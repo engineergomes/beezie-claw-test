@@ -44,7 +44,13 @@ function Slide({ item }: { item: Item }) {
             transition={spring.bouncy}
             className="absolute inset-0"
           >
-            <Image src={item.image} alt="" fill sizes="320px" className="float-y object-contain p-4" />
+            <Image
+              src={item.image}
+              alt=""
+              fill
+              sizes="320px"
+              className="float-y object-contain p-4"
+            />
           </motion.div>
         </AnimatePresence>
         <span
@@ -115,7 +121,9 @@ export function PreparingModal() {
                 transition={spring.bouncy}
                 className="fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-[360px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-4 overflow-hidden rounded-[14px] border border-border-strong bg-card p-5 text-sm outline-none"
               >
-                <DialogPrimitive.Title className="text-sm font-semibold">What you can pull</DialogPrimitive.Title>
+                <DialogPrimitive.Title className="text-sm font-semibold">
+                  What you can pull
+                </DialogPrimitive.Title>
                 {canClose && (
                   <DialogPrimitive.Close
                     aria-label="Close"
@@ -132,7 +140,10 @@ export function PreparingModal() {
                 >
                   Do Not Refresh
                 </ProgressButton>
-                <DialogPrimitive.Description aria-live="polite" className="text-xs text-secondary-foreground">
+                <DialogPrimitive.Description
+                  aria-live="polite"
+                  className="text-xs text-secondary-foreground"
+                >
                   {CAPTION[stage]}
                 </DialogPrimitive.Description>
               </motion.div>

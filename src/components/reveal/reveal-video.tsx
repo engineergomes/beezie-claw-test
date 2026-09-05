@@ -22,7 +22,8 @@ const SHOWN = { opacity: 1, visibility: 'visible' } as const
 
 // Mounted once on page load so the file is fetched before the user ever pulls.
 export function RevealVideo() {
-  const { ref, isActive, isDimmed, rarity, showReveal, onCanPlayThrough, onDimEnd, onKeyDown } = useRevealVideo()
+  const { ref, isActive, isDimmed, rarity, showReveal, onCanPlayThrough, onDimEnd, onKeyDown } =
+    useRevealVideo()
   const clip = `/video/${CLIP[rarity]}`
   return (
     <>

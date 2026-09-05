@@ -1,4 +1,12 @@
-import { Rarity, type Item, type Machine, type Pull, type PullResult, type PromoResult, type Wallet } from '@/types'
+import {
+  Rarity,
+  type Item,
+  type Machine,
+  type Pull,
+  type PullResult,
+  type PromoResult,
+  type Wallet,
+} from '@/types'
 
 export function rarityFor(fmv: number): Rarity {
   if (fmv >= 8001) return Rarity.UltraRare
@@ -20,13 +28,31 @@ const card = (id: string, name: string, file: string, fmv: number, swapValue: nu
 })
 
 export const ITEMS: Item[] = [
-  card('pikachu-poncho', '2016 Japanese Promo Poncho Wear Pikachu #231 PSA 10', 'pikachu-poncho', 14200, 3500),
+  card(
+    'pikachu-poncho',
+    '2016 Japanese Promo Poncho Wear Pikachu #231 PSA 10',
+    'pikachu-poncho',
+    14200,
+    3500,
+  ),
   card('mewtwo', '2002 Legendary Collection Mewtwo #29 CGC 10', 'mewtwo', 4200, 3800),
   card('umbreon', '2021 Evolving Skies Umbreon VMAX #215 PSA 10', 'umbreon', 1800, 900),
-  card('togepi', '2019 Cosmic Eclipse Togepi & Cleffa & Igglybuff GX #143 PSA 10', 'togepi', 600, 200),
+  card(
+    'togepi',
+    '2019 Cosmic Eclipse Togepi & Cleffa & Igglybuff GX #143 PSA 10',
+    'togepi',
+    600,
+    200,
+  ),
   card('rayquaza', '2021 Evolving Skies Rayquaza VMAX #218 PSA 10', 'rayquaza', 1200, 600),
   card('gengar', '2021 Fusion Strike Gengar VMAX #271 PSA 10', 'gengar', 900, 450),
-  card('karen-umbreon', "2001 Japanese VS 1st Edition Karen's Umbreon #91 PSA 9", 'karen-umbreon', 2500, 1200),
+  card(
+    'karen-umbreon',
+    "2001 Japanese VS 1st Edition Karen's Umbreon #91 PSA 9",
+    'karen-umbreon',
+    2500,
+    1200,
+  ),
   card('mega-etb', 'Pokemon Mega Evolution Elite Trainer Box', 'mega-evolution-etb', 120, 60),
   card('garchomp', '2024 Paldean Fates Garchomp EX #260 PSA 9', 'garchomp', 100, 50),
   card('pikachu-art', '2023 Pokemon SV-P Pikachu Art Rare PSA 10', 'pikachu-art', 800, 400),
@@ -36,10 +62,28 @@ export const ITEMS: Item[] = [
   card('nba-hoops', '2020-21 Panini NBA Hoops Hobby Box', 'nba-hoops', 250, 125),
   card('topps', '2021 Topps Heritage Baseball Blaster Box', 'topps-baseball', 80, 40),
   // Higher grades of the same cards, so the rare/ultra-rare tiers show up in Top Items and the feed.
-  card('karen-umbreon-10', "2001 Japanese VS 1st Edition Karen's Umbreon #91 PSA 10", 'karen-umbreon', 12000, 9500),
+  card(
+    'karen-umbreon-10',
+    "2001 Japanese VS 1st Edition Karen's Umbreon #91 PSA 10",
+    'karen-umbreon',
+    12000,
+    9500,
+  ),
   card('mewtwo-psa10', '2002 Legendary Collection Mewtwo #29 PSA 10', 'mewtwo', 9500, 8000),
-  card('gengar-pristine', '2021 Fusion Strike Gengar VMAX #271 CGC 10 Pristine', 'gengar', 6200, 5000),
-  card('rayquaza-pristine', '2021 Evolving Skies Rayquaza VMAX #218 CGC 10 Pristine', 'rayquaza', 5600, 4500),
+  card(
+    'gengar-pristine',
+    '2021 Fusion Strike Gengar VMAX #271 CGC 10 Pristine',
+    'gengar',
+    6200,
+    5000,
+  ),
+  card(
+    'rayquaza-pristine',
+    '2021 Evolving Skies Rayquaza VMAX #218 CGC 10 Pristine',
+    'rayquaza',
+    5600,
+    4500,
+  ),
   card('umbreon-cgc', '2021 Evolving Skies Umbreon VMAX #215 CGC 10', 'umbreon', 2200, 1100),
 ]
 
@@ -59,9 +103,13 @@ const BY_RARITY = Object.groupBy(ITEMS, (item) => item.rarity) as Record<Rarity,
 // to keep the list lively. Demo-only; the real feed is whatever the backend streams.
 const FEED_ODDS: Machine['odds'] = ODDS.map((odd) => ({
   ...odd,
-  pct: { [Rarity.UltraRare]: 1, [Rarity.Rare]: 2, [Rarity.Uncommon]: 12, [Rarity.Common]: 35, [Rarity.Base]: 50 }[
-    odd.rarity
-  ],
+  pct: {
+    [Rarity.UltraRare]: 1,
+    [Rarity.Rare]: 2,
+    [Rarity.Uncommon]: 12,
+    [Rarity.Common]: 35,
+    [Rarity.Base]: 50,
+  }[odd.rarity],
 }))
 
 /** Rolls a rarity by the odds table, then a random item of that rarity. `roll` is 0-100 (injectable for tests). */
@@ -75,7 +123,8 @@ export const MACHINES: Machine[] = [
   {
     id: 'gold',
     name: 'Pokémon Gold Claw',
-    description: "Every pull is a statement piece, every grail secured with Brink's and tokenized on Beezie.",
+    description:
+      "Every pull is a statement piece, every grail secured with Brink's and tokenized on Beezie.",
     price: 500,
     points: 250,
     image: '/images/machine-gold.webp',
@@ -233,7 +282,8 @@ export function createPull(machineId: string, quantity: number, signature: strin
 
 // Feed entry happens when the reveal is closed (finish), not at payment, so your items rise into the
 // list while you're looking at it. Once per pullId; a reload-and-finish again is a no-op.
-const finished: Set<string> = ((globalThis as { __mockFinished?: Set<string> }).__mockFinished ??= new Set())
+const finished: Set<string> = ((globalThis as { __mockFinished?: Set<string> }).__mockFinished ??=
+  new Set())
 export function finishPull(pullId: string): boolean {
   const pull = getPull(pullId)
   if (!pull || finished.has(pullId)) return false
@@ -243,5 +293,7 @@ export function finishPull(pullId: string): boolean {
 }
 
 export function applyPromo(code: string): PromoResult {
-  return code.trim().toUpperCase() === 'RAFA10' ? { valid: true, code: 'RAFA10', discount: 0.1 } : { valid: false }
+  return code.trim().toUpperCase() === 'RAFA10'
+    ? { valid: true, code: 'RAFA10', discount: 0.1 }
+    : { valid: false }
 }

@@ -24,7 +24,9 @@ export function usePromoCode() {
     onSuccess: (result) => {
       if (result.valid) {
         setPromo({ code: result.code, discount: result.discount })
-        toast.success(`${result.code} applied`, { description: `${result.discount * 100}% off your pull` })
+        toast.success(`${result.code} applied`, {
+          description: `${result.discount * 100}% off your pull`,
+        })
       } else {
         setPromo(null)
         toast.error('Invalid code', { description: 'Check the code and try again.' })

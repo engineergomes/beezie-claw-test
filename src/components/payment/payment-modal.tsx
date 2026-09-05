@@ -2,7 +2,13 @@
 import { X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
-import { Dialog, DialogClose, DialogHeader, DialogPortal, DialogTitle } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogClose,
+  DialogHeader,
+  DialogPortal,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { spring } from '@/lib/motion'
 import { useClawStore } from '@/lib/store'
 import type { Machine } from '@/types'
@@ -35,8 +41,13 @@ export function PaymentModal({ machine }: { machine: Machine }) {
                 className="fixed z-50 flex w-full flex-col gap-6 rounded-[14px] border border-border-strong bg-card p-6 text-sm outline-none max-md:inset-x-0 max-md:bottom-0 max-md:rounded-b-none md:top-1/2 md:left-1/2 md:max-w-[800px] md:-translate-x-1/2 md:-translate-y-1/2 md:gap-8"
               >
                 <DialogHeader className="flex-row items-center justify-between">
-                  <DialogTitle className="text-lg font-semibold leading-none">Review &amp; pay</DialogTitle>
-                  <DialogClose aria-label="Close" className="text-foreground/70 hover:text-foreground">
+                  <DialogTitle className="text-lg font-semibold leading-none">
+                    Review &amp; pay
+                  </DialogTitle>
+                  <DialogClose
+                    aria-label="Close"
+                    className="text-foreground/70 hover:text-foreground"
+                  >
                     <X className="size-5" />
                   </DialogClose>
                 </DialogHeader>

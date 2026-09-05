@@ -6,7 +6,13 @@ export const pct = (value: number) => `${value.toFixed(2)}%`
 export const computeTotal = (price: number, quantity: number, discount = 0) =>
   Math.round(price * quantity * (1 - discount))
 
-export const RARITY_ORDER: Rarity[] = [Rarity.UltraRare, Rarity.Rare, Rarity.Uncommon, Rarity.Common, Rarity.Base]
+export const RARITY_ORDER: Rarity[] = [
+  Rarity.UltraRare,
+  Rarity.Rare,
+  Rarity.Uncommon,
+  Rarity.Common,
+  Rarity.Base,
+]
 
 /** Highest tier among the items; base when empty. */
 export function topRarity(items: Item[] = []): Rarity {
@@ -34,4 +40,6 @@ export const rarityColor = (rarity: Rarity) => `var(--rarity-${rarity})`
 
 /** Colour for the `rarity-glow` utility (--glow) for uncommon and up; undefined (no glow) for common/base. */
 export const rarityGlow = (rarity: Rarity) =>
-  rarity === Rarity.UltraRare || rarity === Rarity.Rare || rarity === Rarity.Uncommon ? rarityColor(rarity) : undefined
+  rarity === Rarity.UltraRare || rarity === Rarity.Rare || rarity === Rarity.Uncommon
+    ? rarityColor(rarity)
+    : undefined

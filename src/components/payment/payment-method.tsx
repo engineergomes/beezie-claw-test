@@ -41,13 +41,21 @@ export function PaymentMethodPicker({ machine }: { machine: Machine }) {
   return (
     <section className="hidden flex-col gap-4 md:flex">
       <h3 className="text-sm font-semibold">Pay with</h3>
-      <RadioGroup value={method} onValueChange={(value) => setMethod(value as PaymentMethod)} className="gap-2.5">
+      <RadioGroup
+        value={method}
+        onValueChange={(value) => setMethod(value as PaymentMethod)}
+        className="gap-2.5"
+      >
         {wallets.map((option) => (
           <label
             key={option.value}
             className={`${OPTION} ${option.disabled ? DISABLED : method === option.value ? ON : OFF}`}
           >
-            <RadioGroupItem value={option.value} aria-label={option.label} disabled={option.disabled} />
+            <RadioGroupItem
+              value={option.value}
+              aria-label={option.label}
+              disabled={option.disabled}
+            />
             <span className="flex-1 text-sm font-medium">{option.label}</span>
             <span className="text-sm font-semibold">{option.amount}</span>
           </label>
@@ -56,7 +64,9 @@ export function PaymentMethodPicker({ machine }: { machine: Machine }) {
           <RadioGroupItem value="card" aria-label="Credit / Debit" />
           <span className="flex flex-col gap-1">
             <span className="text-sm font-medium">Credit / Debit</span>
-            <span className="text-xs font-medium italic text-secondary-foreground">Processing fees may apply</span>
+            <span className="text-xs font-medium italic text-secondary-foreground">
+              Processing fees may apply
+            </span>
           </span>
         </label>
       </RadioGroup>
@@ -81,9 +91,15 @@ export function WalletPicker({ machine }: { machine: Machine }) {
             key={option.value}
             className={`flex h-16 items-center gap-2 rounded-lg border p-3 ${option.disabled ? 'cursor-not-allowed border-border opacity-40' : method === option.value ? 'cursor-pointer border-primary' : 'cursor-pointer border-border opacity-75'}`}
           >
-            <RadioGroupItem value={option.value} aria-label={option.label} disabled={option.disabled} />
+            <RadioGroupItem
+              value={option.value}
+              aria-label={option.label}
+              disabled={option.disabled}
+            />
             <span className="flex flex-col gap-1 text-sm font-medium">
-              <span className={method === option.value ? '' : 'text-secondary-foreground'}>{option.label}</span>
+              <span className={method === option.value ? '' : 'text-secondary-foreground'}>
+                {option.label}
+              </span>
               <span>{option.amount}</span>
             </span>
           </label>
